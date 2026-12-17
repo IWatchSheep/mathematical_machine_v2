@@ -1,6 +1,6 @@
 # Governing sources
 
-**Status: reading guide for this repository.** The governing passages quoted for PROJECT-01 are in [`PROJECT_01_GOVERNING_PASSAGES.md`](PROJECT_01_GOVERNING_PASSAGES.md). The passages for the exact-exchange design are in [`INFRA_01_GOVERNING_PASSAGES.md`](INFRA_01_GOVERNING_PASSAGES.md). The rest of the study stays in the original Mathematical Machine README. It is not copied here.
+**Status: reading guide for this repository.** The governing passages quoted for PROJECT-01 are in [`PROJECT_01_GOVERNING_PASSAGES.md`](PROJECT_01_GOVERNING_PASSAGES.md). The passages for the exact-exchange design are in [`INFRA_01_GOVERNING_PASSAGES.md`](INFRA_01_GOVERNING_PASSAGES.md). The passages for the accepted process-runner design are in [`INFRA_02_GOVERNING_PASSAGES.md`](INFRA_02_GOVERNING_PASSAGES.md). The rest of the study stays in the original Mathematical Machine README. It is not copied here.
 
 ## Where the text is
 
@@ -24,7 +24,7 @@ Historical acceptance recorded in the original README, including PROJECT-01 thro
 | Sections A–D | How to read the specification, working rules, the ten-project roadmap, and the completion-record fields |
 | Section C, PROJECT-01 row | The active contract for the first slice. Quoted in the passages file |
 | Section F.3, PROJECT-01 paragraph | Names sources 05 §§1–3 and 05a P2. The sentence that an old interface is frozen is historical |
-| Section G | Later integration architecture. Not a source of PROJECT-01's mathematics. Where the exact-exchange design reads §F and §G together, §G governs, as §G states |
+| Section G | Later integration architecture. Not a source of PROJECT-01's mathematics. Where the exact-exchange design or the process-runner design reads §F and §G together, §G governs, as §G states |
 | 06 §§1 and 8 | Notation, and the common-language summary. Quoted in the passages file |
 | 05 §§1–3 | The unit chain, compositions, equal partitions, and refinement. Quoted in the passages file |
 | 05a P2 | The order correction. It governs the earlier "order isomorphism" wording. Quoted in the passages file |

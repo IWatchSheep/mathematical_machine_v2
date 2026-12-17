@@ -1,0 +1,10 @@
+# Frozen INFRA-02 design fingerprints
+
+Recorded after the Assignment 11 path amendment and before implementation.
+The Assignment 10B bytes are in machine_runner/design/previous/assignment-10b/.
+
+504d77bcb22aaba64e0f41192af0b65b53663ceb84c2b3164911789adc9e6770  machine_runner/design/REQUIREMENTS.md
+91eea594b43fcac7030fa37f1e3ddc249a5241a93fa3643073b6c8dc3bebf4ae  machine_runner/design/PSEUDOCODE.md
+d1bb27a50fa912060dc6f65e0a42f654e03620d9fd316e568471c2fdd2f5ee37  machine_runner/design/FLOWCHART.md
+5377f0c6f1c02ccea139ee0a0bca5902d22c7ef260657a742567d93b9939dfc2  machine_runner/design/CONSISTENCY.md
+b606a1cc8a789934eb5661b5faa8dc7fd198f2dc090d9f1dea8146c82dde4b80  machine_runner/design/EXPECTED_RESULTS.md

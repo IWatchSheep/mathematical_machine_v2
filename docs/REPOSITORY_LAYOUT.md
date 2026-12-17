@@ -1,6 +1,6 @@
 # Repository layout
 
-**Status: the PROJECT-01 core is published as commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`, and the reproducibility correction is commit `5840e1a9927460993178adb9d2cbfa02b7cfff4b`.** That first commit's file list is [`PUBLICATION_PROPOSAL.md`](PUBLICATION_PROPOSAL.md). The INFRA-01 exact exchange is accepted and published. Its file list is [`INFRA_01_PUBLICATION.md`](INFRA_01_PUBLICATION.md). This file does not authorize a runner, a sorter, or PROJECT-02.
+**Status: the PROJECT-01 core is published as commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`, and the reproducibility correction is commit `5840e1a9927460993178adb9d2cbfa02b7cfff4b`.** That first commit's file list is [`PUBLICATION_PROPOSAL.md`](PUBLICATION_PROPOSAL.md). The INFRA-01 exact exchange is accepted and published. Its file list is [`INFRA_01_PUBLICATION.md`](INFRA_01_PUBLICATION.md). The INFRA-02 process runner is accepted and published. Its file list is [`INFRA_02_PUBLICATION.md`](INFRA_02_PUBLICATION.md). This file does not authorize INFRA-03, a sorter, or PROJECT-02.
 
 ## What is here now
 
@@ -17,6 +17,8 @@ docs/
   BACKUP.md
   COMPLETION_RECORD_TEMPLATE.md
   PUBLICATION_PROPOSAL.md
+  INFRA_01_PUBLICATION.md
+  INFRA_02_PUBLICATION.md
 reference/
   GOVERNING_SOURCES.md
   INFRA_01_GOVERNING_PASSAGES.md
@@ -24,6 +26,28 @@ reference/
   PROJECT_01_MATHEMATICS.md
   SETUP_DECISIONS.md
   ROADMAP.md
+  INFRA_02_GOVERNING_PASSAGES.md
+machine_runner/
+  design/
+    REQUIREMENTS.md
+    PSEUDOCODE.md
+    FLOWCHART.md
+    CONSISTENCY.md
+    EXPECTED_RESULTS.md
+    previous/
+  evidence/
+    DESIGN_FINGERPRINTS.txt
+    ACCEPTED_FINGERPRINTS.txt
+    PUBLISHED_FINGERPRINTS.txt
+  __init__.py
+  core.py
+  paths.py
+  process.py
+  demo.py
+  INTERFACE.md
+  TRACEABILITY.md
+  COMPLETION_RECORD.md
+  tests/
 machine_exchange/
   design/
     REQUIREMENTS.md
@@ -63,8 +87,8 @@ There is no executable and no command-line program.
 
 The directory name is an engineering label for PROJECT-01, whose subject is ordered units. No file from the original implementation is copied into it.
 
-The exact-exchange component is the only infrastructure implemented. A runner, a sorter, and executables appear only when the Author authorizes that stage.
+The exact exchange and the process runner are accepted and published. The runner design was frozen before the Python. `FLOWCHART.md` begins with ChatGPT's independent diagrams. The Assignment 10A, 10B, and 11 revisions are recorded after them. A sorter and executables appear only when the Author authorizes that stage.
 
 ## Commit
 
-The published PROJECT-01 commit is `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`, the forty-three-file list in [`PUBLICATION_PROPOSAL.md`](PUBLICATION_PROPOSAL.md). The INFRA-01 publication is the commit that adds `machine_exchange/`. Its parent is `5840e1a9927460993178adb9d2cbfa02b7cfff4b`, and its file list is [`INFRA_01_PUBLICATION.md`](INFRA_01_PUBLICATION.md). `review/` and zip archives are not in either commit. Private local paths are not written in `docs/`, `reference/`, `machine_exchange/`, or `project01_ordered_units/`. The acceptance fingerprints and the published blob fingerprints for the exchange are in `machine_exchange/evidence/`. A runner, a sorter, and PROJECT-02 are not authorized by this file.
+The published PROJECT-01 commit is `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`, the forty-three-file list in [`PUBLICATION_PROPOSAL.md`](PUBLICATION_PROPOSAL.md). The INFRA-01 publication is the commit that adds `machine_exchange/`. Its parent is `5840e1a9927460993178adb9d2cbfa02b7cfff4b`, and its file list is [`INFRA_01_PUBLICATION.md`](INFRA_01_PUBLICATION.md). `review/` and zip archives are not in either commit. Private local paths are not written in `docs/`, `reference/`, `machine_exchange/`, or `project01_ordered_units/`. The acceptance fingerprints and the published blob fingerprints for the exchange are in `machine_exchange/evidence/`. The process runner publication is the commit that adds `machine_runner/`. Its parent is `c7d63887af2b6ad21c2684f767e96224d0cd72c5`, and its file list is [`INFRA_02_PUBLICATION.md`](INFRA_02_PUBLICATION.md). The acceptance fingerprints and the published blob fingerprints for the runner are in `machine_runner/evidence/`. INFRA-03, a sorter, and PROJECT-02 are not authorized by this file.

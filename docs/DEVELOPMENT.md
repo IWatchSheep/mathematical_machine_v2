@@ -23,7 +23,7 @@ Dependencies import a finished component. They do not copy its body. PROJECT-01 
 
 Shared infrastructure for process execution and packaging is supporting engineering from the active plan. It is not an eleventh mathematical project, and it is not part of the first slice. The mathematical core is accepted before any command-line wrapper, executable, or shared codec. That sequencing is the engineering decision recorded as Q5.
 
-The mathematical core is published. The exact exchange in `machine_exchange/` is accepted and published. The safe process runner, the sorter, a command-line program, an executable, and PROJECT-02 are later components. This file does not authorize those later components.
+The mathematical core is published. The exact exchange in `machine_exchange/` is accepted and published. The Author approved the INFRA-02 path amendment and authorized the process-runner implementation on 2026-12-17. ChatGPT and the Author accepted that implementation the same day. It is published from parent `c7d63887af2b6ad21c2684f767e96224d0cd72c5`. INFRA-03, the sorter, a command-line program, an executable, and PROJECT-02 are later components. This file does not authorize those later components.
 
 ## Design before code
 

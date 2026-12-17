@@ -1,0 +1,6 @@
+Archive 281 entries, 769290 bytes, SHA256 9b4bea39cbf141138debc019dbb54ff16abb8af35cfaab22cb704ea3e21bf355; ZIP CRC passed; 280 manifest hashes matched; 58 protected paths unchanged; git fsck passed; HEAD c7d63887af2b6ad21c2684f767e96224d0cd72c5. CPython 3.13.5 Linux: 75 tests passed in 2.311s; both demos, extended 511 chains/87381 pairs/3 boundary rejections, both reference scripts passed; 6 witnesses/6 positions matched. Fixture byte counts and digests (run, xxx, run!, manifest, output):
+3 acba25512100f80b56fc3ccd14c65be55d94800cda77585c5f41a887e398f9be
+3 cd2eb0837c9b4c962c22d2ff8b5441b7b45805887f051d39bf133b583baf6860
+4 12a0f00cc6726d584c0c9df97fe16e8ab8e0150e4aadc36412d20115f7ba8b24
+401 fb5ab9c8510a16407a7cc7ff96f657a6ca5c7e7c2400768c761d14224f8abfe7
+366 35316971acceffa1cf244297a91affd5d30eccb31a46c4a959b7674dd41dda46
