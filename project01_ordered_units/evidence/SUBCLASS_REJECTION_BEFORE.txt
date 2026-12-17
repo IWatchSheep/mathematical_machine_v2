@@ -1,0 +1,17 @@
+test_integer_subclasses_cannot_enter_a_chain (project01_ordered_units.tests.test_project01.TestMalformed.test_integer_subclasses_cannot_enter_a_chain)
+An int subclass is not an exact integer. ... FAIL
+
+======================================================================
+FAIL: test_integer_subclasses_cannot_enter_a_chain (project01_ordered_units.tests.test_project01.TestMalformed.test_integer_subclasses_cannot_enter_a_chain)
+An int subclass is not an exact integer.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "project01_ordered_units\tests\test_project01.py", line 582, in test_integer_subclasses_cannot_enter_a_chain
+    self.assertFalse(core.exact_integer(bad_n))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

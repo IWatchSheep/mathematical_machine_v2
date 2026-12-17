@@ -1,0 +1,26 @@
+PROJECT-01 accepted mathematical core
+Date: 2026-12-17
+Accepted archive: 69 entries, 139352 bytes
+SHA-256: 6d23fba4102096825735758522f6d7668809a9103a63e33e3038d8cf9c78b8af
+
+These digests are the bytes ChatGPT accepted. Assignment 05 did not edit core.py, the package init, the demonstration, the tests, the traceability file, or the five design documents. Each digest below matches that archive and the file on disk at acceptance registration.
+
+494505d612b88d87e8101a83a9221a4e099000336167f418088d7963b959896e  project01_ordered_units/core.py
+6e26484f21cfa6b1aa3b6c646b42565a05b5ba6eff40dc88eefb17cd06235784  project01_ordered_units/__init__.py
+2f31b31d51bf3171cca49e2c9a6f63691548ef0c411af70edabf91480bfbb7dd  project01_ordered_units/demo.py
+b344c92597af6d1f95de19a47e746fc2c3d92ea9690ad295870a6e4a361919ca  project01_ordered_units/TRACEABILITY.md
+1a76efd34aeafe77cdef774394374fb2c5d7ba2a522893031bfd60255fcbbb38  project01_ordered_units/tests/test_project01.py
+bebb75e02474d6401264af3b36ac4a6e3646488175849704c6d58b0d89239cc9  project01_ordered_units/tests/oracle.py
+5c69e3cd4b6c32f810534225880fc3c021a492a22c6ee30ae77004109e499f9b  project01_ordered_units/tests/__init__.py
+348bc7bc78fb1926c5a752a12e9907afc4df51816e9909836eaec37e3ab47ac0  project01_ordered_units/design/REQUIREMENTS.md
+1b570566296598276929c38b17c62dfb07a01a2c07ac9bb2cf566eae49145a90  project01_ordered_units/design/PSEUDOCODE.md
+66ddfd6a6aa37aedd200da13dd7e756822826438ab6c64c1e0b556bc565826aa  project01_ordered_units/design/FLOWCHART.md
+1bbe292371564c2639a4155ca07f744f231519cb2ab5978ceccd4d798d540f02  project01_ordered_units/design/CONSISTENCY.md
+4538cdd44dbce821d983b378ecc26fdfad8fb7f71d6e6cc54efe2ef0b8d205ad  project01_ordered_units/design/EXPECTED_RESULTS.md
+
+INTERFACE.md in the accepted archive, before the acceptance-status sentence:
+630ba75593816ad6f67c315377b111eef66320b195456ae209768ef2333b37bc  project01_ordered_units/INTERFACE.md
+
+Assignment 05 changed only that file's status sentence. The contract tables were not changed. Digest after that sentence:
+
+a84cebff736311a9981607b78523d38de23824d5cc1719db71d5534e2390570e  project01_ordered_units/INTERFACE.md

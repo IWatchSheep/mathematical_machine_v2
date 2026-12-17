@@ -1,0 +1,84 @@
+# Roadmap
+
+**Status in this repository: the Author and ChatGPT accepted the PROJECT-01 mathematical core on 2026-12-17.** PROJECT-02 through PROJECT-10 are not started. No commit is authorized.
+
+The ten projects below are the active plan's sequence. Each row's source, dependency, and gate are the plan's. Publication commits named in the old candidate belong to that candidate's history. They are not commits of this repository, and they do not accept code that has not been written here.
+
+A project starts only after every project it depends on has been accepted here. The dependency names mean projects in this repository.
+
+## PROJECT-01 — Ordered units and partitions
+
+- **Here:** the approved design in [`../project01_ordered_units/design/`](../project01_ordered_units/design/) and the accepted implementation in [`../project01_ordered_units/`](../project01_ordered_units/). The reading guide is [`PROJECT_01_MATHEMATICS.md`](PROJECT_01_MATHEMATICS.md). ChatGPT's independent technical acceptance and the Author's acceptance are registered in the completion record.
+- **Source named in section C:** 06 §§1, 8; 05 §§2–3.
+- **Depends on:** none.
+- **Inputs:** a positive integer `N` and an internal cut set, or a positive composition of `N`.
+- **Outputs named in section C:** ordered consecutive block lengths, the inverse cut set, equal-partition classification, the refinement relation.
+- **Invariants:** cuts in `1 .. N − 1`; positive lengths summing to `N`; inverse maps round-trip; `2^(N − 1)` partitions; `tau(N)` equal partitions.
+- **Gate:** documented interface, standalone demonstration, the independent checks in [`../docs/VERIFICATION.md`](../docs/VERIFICATION.md), limitations recorded, source and evidence reviewed, Author accepts the component.
+
+## PROJECT-02 — Independent uniform column fitting
+
+- **Here:** not started.
+- **Source:** 06 §3; 02 Props. 2–4; 02a.
+- **Depends on:** 01, for the finite unit representation only.
+- **Gate:** the same kind of gate as PROJECT-01, using its own independent divisor and scaling checks. Rational exact fitting only. No inference of rhythm.
+
+## PROJECT-03 — Common subdivisions and cycles
+
+- **Here:** not started.
+- **Source:** 06 §§3, 8; 02 Props. 7–10; 05 Prop. 6.1.
+- **Depends on:** 01, 02.
+- This is the project that reads the two joins as the historical boundary union, M1, and M2. Those names are not given to PROJECT-01.
+
+## PROJECT-04 — Row 1 and boundary preservation
+
+- **Here:** not started.
+- **Source:** 06 §3; 02 Def. 14, Prop. 11; 02a K4–K5.
+- **Depends on:** 02, 03.
+- Coverage stays distinct from occupancy. Source coordinates are not altered.
+
+## PROJECT-05 — Polygon and staircase trajectories
+
+- **Here:** not started.
+- **Source:** 06 §4; 02 Props. 12–18; 02a; 03a L1.
+- **Depends on:** 01, 04.
+- Affine, convex, concave, and mixed are properties of the trajectory representations, not of PROJECT-01's equal-partition test.
+
+## PROJECT-06 — Divisibility and counting identities
+
+- **Here:** not started.
+- **Source:** 06 §§5–6; 03, 03a; 04a M11.
+- **Depends on:** 01, 05.
+- Prime classification, factor pairs, coprime pairs, and the square-factor decomposition live here. Infinite zeta identities are reference, not a finite test and not a claim about the Riemann hypothesis.
+
+## PROJECT-07 — Main and terminal journeys
+
+- **Here:** not started.
+- **Source:** 06 §7; 04, 04a.
+- **Depends on:** 01, 04, 05.
+- The component validates a supplied path. It does not generate stories.
+
+## PROJECT-08 — Goals, outcomes and catalogue logic
+
+- **Here:** not started.
+- **Source:** 06 §7; 04a M4–M6; 05 §11, 05a P5.
+- **Depends on:** 05, 07.
+- Outcome and shape stay independent unless a later definition links them. A catalogue implication is not a universal truth.
+
+## PROJECT-09 — Common mathematical representations
+
+- **Here:** not started.
+- **Source:** 06 §§8–9; 05, 05a.
+- **Depends on:** 01–08.
+- Skeleton bijections stay distinct from many-to-one projections of full objects.
+
+## PROJECT-10 — Integration of verified components
+
+- **Here:** not started.
+- **Source:** 06 §§3–10 and 13–16; the corrected study documents.
+- **Depends on:** 01–09 accepted in this repository.
+- Integration consumes the documented interfaces. It does not rewrite an accepted component without a reviewed change. Its scope is the abstract model. Audio, narrative meaning, and further engineering need a separate approved scope.
+
+## What this roadmap refuses
+
+Rewriting PROJECT-01 through PROJECT-10 in one pass. Treating the old candidate's Stage 2 preparation as work to resume here. Copying the old source tree in as the starting code.

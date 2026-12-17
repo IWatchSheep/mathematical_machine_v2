@@ -1,0 +1,29 @@
+.idea/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+Thumbs.db
+Desktop.ini
+
+# Local review artifacts and private records. Not part of the proposed commit.
+review/
+
+# Local review archives. Publishing one requires the Author's explicit decision.
+*.zip
+
+# Packaging specs, if a later authorized stage adds a build.
+*.spec

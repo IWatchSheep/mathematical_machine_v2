@@ -1,0 +1,16 @@
+PROJECT-01 approved design fingerprints
+Recorded 2026-12-17 before implementation, from the bytes on disk.
+These five files are the design contract. Implementation must not change them.
+ChatGPT's final design archive SHA-256, recorded with these fingerprints:
+a1d474795429b8c0a83669b453458d0155828fd08910ac1284983daabce89ba4
+That archive is 76,862 bytes and 29 entries.
+
+348bc7bc78fb1926c5a752a12e9907afc4df51816e9909836eaec37e3ab47ac0  project01_ordered_units/design/REQUIREMENTS.md
+1b570566296598276929c38b17c62dfb07a01a2c07ac9bb2cf566eae49145a90  project01_ordered_units/design/PSEUDOCODE.md
+66ddfd6a6aa37aedd200da13dd7e756822826438ab6c64c1e0b556bc565826aa  project01_ordered_units/design/FLOWCHART.md
+1bbe292371564c2639a4155ca07f744f231519cb2ab5978ceccd4d798d540f02  project01_ordered_units/design/CONSISTENCY.md
+4538cdd44dbce821d983b378ecc26fdfad8fb7f71d6e6cc54efe2ef0b8d205ad  project01_ordered_units/design/EXPECTED_RESULTS.md
+
+FLOWCHART.md matches review/received/FLOWCHART.md byte for byte.
+review/independent_check.py matches review/received/independent_check.py byte for byte.
+The independent script is review evidence. It is not a module of this component.

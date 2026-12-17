@@ -1,0 +1,8 @@
+Assignment 04A independent review
+Candidate SHA-256: 6d23fba4102096825735758522f6d7668809a9103a63e33e3038d8cf9c78b8af
+CPython 3.13.5 Linux
+From extracted candidate root, run PYTHONPATH=. python /path/to/extended_check.py (or set PYTHONPATH to repository root in PowerShell).
+Observed: chains 511 pairs 87381; 3 targeted boundary rejections passed.
+python -m unittest discover -v: 37 tests, 0.533s, OK
+python -m project01_ordered_units.demo: passed
+python review/independent_check.py <archive>: 255 compositions, 20 equal partitions, both digests matched, 509 divisor pairs, 21845 Boolean pairs.

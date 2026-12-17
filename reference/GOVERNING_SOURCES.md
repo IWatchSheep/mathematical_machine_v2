@@ -1,0 +1,77 @@
+# Governing sources
+
+**Status: reading guide for this repository.** The governing passages quoted for PROJECT-01 are in [`PROJECT_01_GOVERNING_PASSAGES.md`](PROJECT_01_GOVERNING_PASSAGES.md). The rest of the study stays in the original Mathematical Machine README. It is not copied here.
+
+## Where the text is
+
+The independent reference is the original Mathematical Machine README supplied to ChatGPT.
+
+| Identity | Value |
+|---|---|
+| Size | 541,060 bytes |
+| SHA-256 | `7e8cf5a9951339df2f4f1049026642aecf66f4db343fd5df20deb47cde4d0e78` |
+
+Setup Assignment 02 found no difference between that fingerprint and the local reference copy. The file was not modified. Local paths and commit checks for that copy are kept in the local review record, not in this guide.
+
+A second local copy, the old candidate README, matches this file through line 970. From section H through the end, the embedded study is the same text. SHA-256 of that study portion: `8fc0bdf39bbbb91bde940d73247a780118ab52159d301e460ed6d16f1216e279`. The candidate is longer by 38 lines, all inside section G, from later PROJECT-10 notes. Those notes do not change the PROJECT-01 statements.
+
+The published mathematical study at `9a514bd102e96cff7be01a06b848f616cc34263a` is a reference. That repository is not modified.
+
+Historical acceptance recorded in the original README, including PROJECT-01 through PROJECT-09 and PROJECT-10 Stage 1, is the original machine's record. It is not acceptance of Mathematical Machine V2.
+
+| Part | Role here |
+|---|---|
+| Sections A–D | How to read the specification, working rules, the ten-project roadmap, and the completion-record fields |
+| Section C, PROJECT-01 row | The active contract for the first slice. Quoted in the passages file |
+| Section F.3, PROJECT-01 paragraph | Names sources 05 §§1–3 and 05a P2. The sentence that an old interface is frozen is historical |
+| Section G | Later integration architecture. Not the first slice |
+| 06 §§1 and 8 | Notation, and the common-language summary. Quoted in the passages file |
+| 05 §§1–3 | The unit chain, compositions, equal partitions, and refinement. Quoted in the passages file |
+| 05a P2 | The order correction. It governs the earlier "order isomorphism" wording. Quoted in the passages file |
+
+Later original clarifications govern earlier wording. The mathematical correction notes and the final summary govern their base documents. Historical passages, old commands, and old approval instructions are reference. They are not instructions to execute in this repository.
+
+The combined source list, the order of governance, and the container rules are recorded in [`SETUP_DECISIONS.md`](SETUP_DECISIONS.md).
+
+## Reading order before any PROJECT-01 code
+
+1. [`SETUP_DECISIONS.md`](SETUP_DECISIONS.md), then the verbatim passages.
+2. Active plan, section C, the PROJECT-01 row, then sections A, B, and D for the rules around it.
+3. Final summary, sections 1 and 8.
+4. Study document 05, sections 2 and 3, after Definition 1.1 in section 1, because sections 2 and 3 are stated about the unit chain defined there.
+5. Correction P2, wherever section 3 or the summary's phrase "order isomorphism" is in play.
+6. Section F.3's PROJECT-01 paragraph, to see the interface the integration plan expected, and to keep the source-list difference visible.
+
+## Which wording wins
+
+When two mathematical wordings conflict, use this order:
+
+1. The Author's source statements, with later clarifications governing earlier ones. Statements 23 and 28–30 govern earlier wording where they speak to the same point.
+2. The correction notes and the final summary, where they correct the detailed study.
+3. The detailed study.
+4. Engineering decisions of this repository, which may choose names, error types, and file layout, and may not change a theorem or a source statement.
+
+## The source-list difference
+
+Two places in the active specification name PROJECT-01's sources, and they do not use the same list.
+
+| Place | Sources named |
+|---|---|
+| Section C, PROJECT-01 | 06 §§1, 8; 05 §§2–3 |
+| Section F.3, PROJECT-01 | 05 §§1–3; 05a P2 |
+
+Section 8 of the final summary also contains correspondences that section C assigns to later projects: affine endings, coprime pairs, factor pairs, episodes, and the two-joins theorem (05 Proposition 6.1). Section C gives PROJECT-03 the two-joins theorem explicitly, and gives PROJECT-09 the whole of the common language.
+
+ChatGPT accepted the combined reading on 2026-12-16: Definition 1.1, Bijection 2.1, Bijection 3.1, Definition 3.2, and Proposition 3.3 as corrected by P2, together with the notation and the order convention in 06 §§1 and 8. P2 and the final summary govern earlier wording. The musical names in 06 §8 for the two joins stay with PROJECT-03. The record is [`SETUP_DECISIONS.md`](SETUP_DECISIONS.md), Q1 and Q2. That technical acceptance is not the Author's approval of the PROJECT-01 design.
+
+## Labels
+
+| Label | Meaning in documents written here |
+|---|---|
+| Definition, Fact, Proposition, Theorem, Conditional theorem | Used as the study uses them. A restatement in this repository cites the study item and does not offer a second proof |
+| Engineering decision | Chosen for this repository. It is not a theorem |
+| Ambiguity | A gap or a conflict in the sources. Left open until the Author and the reviewer settle it |
+| Historical | True of the earlier repository. Not a status of this one |
+| I guess | A speculative interpretation. This setup does not add new ones. Where the study already marks a sentence "I guess", that mark stays |
+
+Formalization in the study is not empirical validation. Nothing in this repository tests a claim about music, emotion, or stories.

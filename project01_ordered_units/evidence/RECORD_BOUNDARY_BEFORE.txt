@@ -1,0 +1,83 @@
+test_comparison_override_cannot_supply_n (project01_ordered_units.tests.test_project01.TestMalformed.test_comparison_override_cannot_supply_n)
+An int subclass that replaces comparisons is not an exact integer. ... ok
+test_tuple_subclass_cannot_be_a_stored_cut_tuple (project01_ordered_units.tests.test_project01.TestMalformed.test_tuple_subclass_cannot_be_a_stored_cut_tuple)
+The stored cuts are a builtin tuple. ... 
+  test_tuple_subclass_cannot_be_a_stored_cut_tuple (project01_ordered_units.tests.test_project01.TestMalformed.test_tuple_subclass_cannot_be_a_stored_cut_tuple) [flip constructor]
+The stored cuts are a builtin tuple. ... FAIL
+  test_tuple_subclass_cannot_be_a_stored_cut_tuple (project01_ordered_units.tests.test_project01.TestMalformed.test_tuple_subclass_cannot_be_a_stored_cut_tuple) [lie constructor]
+The stored cuts are a builtin tuple. ... FAIL
+  test_tuple_subclass_cannot_be_a_stored_cut_tuple (project01_ordered_units.tests.test_project01.TestMalformed.test_tuple_subclass_cannot_be_a_stored_cut_tuple) [forged record]
+The stored cuts are a builtin tuple. ... FAIL
+  test_tuple_subclass_cannot_be_a_stored_cut_tuple (project01_ordered_units.tests.test_project01.TestMalformed.test_tuple_subclass_cannot_be_a_stored_cut_tuple) [invariants]
+The stored cuts are a builtin tuple. ... FAIL
+test_tuple_subclass_cannot_be_a_stored_cut_tuple (project01_ordered_units.tests.test_project01.TestMalformed.test_tuple_subclass_cannot_be_a_stored_cut_tuple)
+The stored cuts are a builtin tuple. ... FAIL
+test_chain_subclass_cannot_pass_the_record_check (project01_ordered_units.tests.test_project01.TestMalformed.test_chain_subclass_cannot_pass_the_record_check)
+A chain record is an instance whose type is Chain. ... FAIL
+test_input_container_subclass_is_copied_before_it_is_stored (project01_ordered_units.tests.test_project01.TestMalformed.test_input_container_subclass_is_copied_before_it_is_stored)
+A caller collection is copied once and is not the stored record. ... ok
+
+======================================================================
+FAIL: test_tuple_subclass_cannot_be_a_stored_cut_tuple (project01_ordered_units.tests.test_project01.TestMalformed.test_tuple_subclass_cannot_be_a_stored_cut_tuple) [flip constructor]
+The stored cuts are a builtin tuple.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "project01_ordered_units\tests\test_project01.py", line 698, in test_tuple_subclass_cannot_be_a_stored_cut_tuple
+    self.assertIsNone(returned)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: Chain(N=4, cuts=(0,)) is not None
+
+======================================================================
+FAIL: test_tuple_subclass_cannot_be_a_stored_cut_tuple (project01_ordered_units.tests.test_project01.TestMalformed.test_tuple_subclass_cannot_be_a_stored_cut_tuple) [lie constructor]
+The stored cuts are a builtin tuple.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "project01_ordered_units\tests\test_project01.py", line 705, in test_tuple_subclass_cannot_be_a_stored_cut_tuple
+    self.assertIsNone(constructed)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Chain(N=4, cuts=(1,)) is not None
+
+======================================================================
+FAIL: test_tuple_subclass_cannot_be_a_stored_cut_tuple (project01_ordered_units.tests.test_project01.TestMalformed.test_tuple_subclass_cannot_be_a_stored_cut_tuple) [forged record]
+The stored cuts are a builtin tuple.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "project01_ordered_units\tests\test_project01.py", line 716, in test_tuple_subclass_cannot_be_a_stored_cut_tuple
+    self.assertIsNone(observed)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: ((4,), True) is not None
+
+======================================================================
+FAIL: test_tuple_subclass_cannot_be_a_stored_cut_tuple (project01_ordered_units.tests.test_project01.TestMalformed.test_tuple_subclass_cannot_be_a_stored_cut_tuple) [invariants]
+The stored cuts are a builtin tuple.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "project01_ordered_units\tests\test_project01.py", line 718, in test_tuple_subclass_cannot_be_a_stored_cut_tuple
+    self.assertFalse(core.chain_invariants_hold(4, Flip(())))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_tuple_subclass_cannot_be_a_stored_cut_tuple (project01_ordered_units.tests.test_project01.TestMalformed.test_tuple_subclass_cannot_be_a_stored_cut_tuple)
+The stored cuts are a builtin tuple.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "project01_ordered_units\tests\test_project01.py", line 720, in test_tuple_subclass_cannot_be_a_stored_cut_tuple
+    with self.assertRaises(TypeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: TypeError not raised
+
+======================================================================
+FAIL: test_chain_subclass_cannot_pass_the_record_check (project01_ordered_units.tests.test_project01.TestMalformed.test_chain_subclass_cannot_pass_the_record_check)
+A chain record is an instance whose type is Chain.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "project01_ordered_units\tests\test_project01.py", line 763, in test_chain_subclass_cannot_pass_the_record_check
+    self.assertIsNone(observed)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: (Block(index=0, left_boundary=0, length=0),) is not None
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+FAILED (failures=6)

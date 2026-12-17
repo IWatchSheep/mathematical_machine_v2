@@ -1,0 +1,48 @@
+# Mathematical Machine
+
+**Status: the Author and ChatGPT accepted the PROJECT-01 mathematical core on 2026-12-17.** The five design documents are unchanged in [`project01_ordered_units/design/`](project01_ordered_units/design/). The accepted core, tests, and demonstration are in [`project01_ordered_units/`](project01_ordered_units/). The interface version is `1` of this repository. Acceptance records in the original Mathematical Machine are not acceptance of this repository. This acceptance does not authorize a commit, a push, a command-line program, an executable, shared infrastructure, or PROJECT-02.
+
+This repository is a new history. It is a place to rebuild the mathematical machine one project at a time, starting with PROJECT-01, from the governing statements. The mathematics already recorded in the study is the reference. Historical acceptance of an earlier implementation is not acceptance of code written here.
+
+## How to read this repository
+
+1. [`AGENTS.md`](AGENTS.md) — permanent authority, the Section A research rule, and working boundaries.
+2. [`reference/SETUP_DECISIONS.md`](reference/SETUP_DECISIONS.md) — the setup answers ChatGPT accepted. They are not an open questionnaire.
+3. [`reference/PROJECT_01_GOVERNING_PASSAGES.md`](reference/PROJECT_01_GOVERNING_PASSAGES.md) — verbatim governing passages, with source identity.
+4. [`reference/GOVERNING_SOURCES.md`](reference/GOVERNING_SOURCES.md) — reading order, which later wording governs, and how labels are used.
+5. [`reference/PROJECT_01_MATHEMATICS.md`](reference/PROJECT_01_MATHEMATICS.md) — the reading of the first project's contract.
+6. [`project01_ordered_units/design/`](project01_ordered_units/design/) — `REQUIREMENTS.md`, `PSEUDOCODE.md`, `FLOWCHART.md`, `CONSISTENCY.md`, and `EXPECTED_RESULTS.md`.
+7. [`reference/ROADMAP.md`](reference/ROADMAP.md) — PROJECT-01 through PROJECT-10, in order. PROJECT-01's mathematical core is accepted. PROJECT-02 through PROJECT-10 are not started.
+8. [`docs/REPOSITORY_LAYOUT.md`](docs/REPOSITORY_LAYOUT.md) — files present now, and the commit boundary.
+9. [`docs/CHATGPT_REVIEW_HANDOVER.md`](docs/CHATGPT_REVIEW_HANDOVER.md) — standing rule for every ChatGPT review: one zip, what it contains, how the previous zip is kept, and how it is checked.
+10. [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) — design before code, then implementation after approval.
+11. [`docs/VERIFICATION.md`](docs/VERIFICATION.md) — what must be checked, including the direct composition enumeration, and what a passing test does not prove.
+12. [`docs/BACKUP.md`](docs/BACKUP.md) — what is already preserved, and how backups of this repository will be arranged.
+13. [`docs/COMPLETION_RECORD_TEMPLATE.md`](docs/COMPLETION_RECORD_TEMPLATE.md) — the blank template. The PROJECT-01 record is [`project01_ordered_units/COMPLETION_RECORD.md`](project01_ordered_units/COMPLETION_RECORD.md). It registers the acceptance of the mathematical core. It does not authorize a commit.
+
+## Authority
+
+- The Author owns the mathematics, decides what the statements mean, and authorizes every implementation stage, commit, and push.
+- The Grok session in this project writes the implementation the Author authorizes and explains it from the governing statements.
+- ChatGPT reviews findings, evidence, interpretations, and proposed changes independently. One reviewer's acceptance does not replace the other's examination, and neither replaces the Author's approval.
+
+## Scope of the work that is authorized now
+
+Repository structure, documentation, mathematical reference material for the first project, development procedure, verification procedure, backup arrangements, the approved PROJECT-01 design, and the PROJECT-01 mathematical core authorized on 2026-12-17.
+
+The slice remains PROJECT-01 only: ordered units and partitions, with a small interface, exact checks, and a record of what was verified. The mathematical core is accepted. The next proposed act is the first commit, listed in [`docs/PUBLICATION_PROPOSAL.md`](docs/PUBLICATION_PROPOSAL.md). This file does not authorize that commit. No command-line program, executable, shared infrastructure, or PROJECT-02 is authorized.
+
+## Working rules carried forward
+
+These restate the active plan. They are rules for this repository.
+
+- Build one small project at a time. Finish it, including its documented interface and exact checks, before a dependent project begins.
+- Use Python integers for the finite counts and cut positions in PROJECT-01. Exact rational arithmetic is the rule for later coordinates that are commensurable. A floating-point value is not proof of exact equality.
+- Separate definitions, theorems, engineering decisions, analogies, and untested hypotheses. An engineering choice is labeled and does not change a theorem or a source statement.
+- Where the sources leave a real ambiguity, record it. Do not invent a resolution.
+- A passing test is not a proof. Acceptance needs an independent expected result, a review of the actual source and evidence, and the Author's acceptance.
+- No audio ingestion, storytelling system, graphical interface, or claim about the Riemann hypothesis is in scope.
+
+## What stays untouched
+
+The original Mathematical Machine, its history, its executables, its evidence, and both permanent backup designations stay as they are. This repository does not copy their implementation. Paths and the rule are in [`docs/BACKUP.md`](docs/BACKUP.md).

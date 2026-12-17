@@ -1,0 +1,73 @@
+# Agent rules
+
+**Status: permanent working rules for Mathematical Machine V2.** ChatGPT accepted the technical setup, including these rules and [`reference/SETUP_DECISIONS.md`](reference/SETUP_DECISIONS.md), on 2026-12-16. That acceptance is not the Author's approval of a design or of an implementation. On 2026-12-17 the Author approved the PROJECT-01 design and authorized its implementation. On the same day ChatGPT gave independent technical acceptance of the mathematical core, and the Author accepted that core. This file does not authorize a commit or a push.
+
+## Authority
+
+- The Author owns the mathematics, decides what the statements mean, and authorizes every design stage, implementation stage, commit, and push.
+- Grok, in this repository, is responsible for the design and the implementation the Author authorizes. Each pseudocode step cites a governing passage or is labeled an engineering decision.
+- ChatGPT reviews the mathematics independently and constructs each flowchart from the governing README before comparing it with the pseudocode. ChatGPT's approval does not replace the Author's approval.
+- Historical acceptance of the original Mathematical Machine is not acceptance of anything in this repository.
+
+## Resolve questions from the README
+
+The original README was written to answer the mathematical and development questions that arise in the work. Section A is the rule. Do not return a documented question to the Author for a fresh explanation.
+
+For every question:
+
+1. Search the complete original README.
+2. Read the relevant original statements.
+3. Read the subsequent clarifications and corrections.
+4. Read the final mathematical summary.
+5. Examine the active specification and the component contracts.
+6. Resolve the question from the governing passages.
+7. Record the answer, the reasoning, and the source references.
+8. Submit that answer to ChatGPT for independent review.
+
+Later clarifications govern earlier wording. The correction notes and the final summary govern their base documents. An engineering decision is proposed, justified, and labeled. It may choose a container, a name, an error type, or a file layout. It does not change a theorem or a source statement.
+
+Where real alternatives remain, compare them and label a conjectural interpretation "I guess". A passing numerical check is not a reason to drop that label.
+
+If the mathematics cannot be resolved confidently, use the Mathematical Fallback and Return Method in [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md). Keep an unresolved mathematical problem unresolved. Do not force a behavior into the pseudocode.
+
+Bring the Author a genuine blocker that the governing documents and a mathematical investigation do not resolve. Do not bring an ordinary engineering choice, and do not bring a question the README already answers. The Author's approval of the resulting design, of implementation, of commits, and of pushes remains required.
+
+## Boundaries
+
+- Do not write Python for a component until that component's complete design package is approved by the Author.
+- Do not copy the original implementation.
+- Do not modify the original Mathematical Machine, its history, its executables, its evidence, or either permanent backup designation: `AUTHOR-BACKUP-DESIGNATION-2026-12-07-01` and `AUTHOR-BACKUP-DESIGNATION-2026-12-07-02`.
+- Do not commit or push unless the Author explicitly authorizes that act.
+- Do not put private local paths into documents proposed for commit. Those paths stay in the local review record, which is not committed.
+- One component at a time. The directory name is `project01_ordered_units/`.
+- The first code slice is the mathematical core. No command-line program, no executable, and no shared infrastructure until a later authorization.
+- The standard library only, until the Author approves a dependency.
+- A passing test is not a proof. A numerical pass does not excuse a deviation from the approved pseudocode or flowchart.
+
+## Design before code
+
+The permanent procedure is [Design before code](docs/DEVELOPMENT.md#design-before-code) in `docs/DEVELOPMENT.md`. The design package is five documents:
+
+1. `REQUIREMENTS.md`
+2. `PSEUDOCODE.md`
+3. `FLOWCHART.md`
+4. `CONSISTENCY.md`
+5. `EXPECTED_RESULTS.md`
+
+`FLOWCHART.md` is ChatGPT's independent reading of the governing statements. `CONSISTENCY.md` compares the README, the pseudocode, and the flowchart. Python follows the approved design and adds no mathematical behavior.
+
+The approved development sequence is: mathematical requirements from the README; commented pseudocode by Grok; independent flowcharts by ChatGPT; comparison and independent expected results; the Author's design approval; Python implementation by Grok; independent verification and acceptance. That sequence is complete for the PROJECT-01 mathematical core. The subsequent stage is named from original README §F.0 in [`docs/PUBLICATION_PROPOSAL.md`](docs/PUBLICATION_PROPOSAL.md). It is not started by this file.
+
+## Independent review
+
+Every new independent review archive, including a documentation-only revision, receives archive-integrity verification and the independent regression testing the original README §B requires. Record the environment, the commands, the passes, the failures, the skips, and every check that was not run. Independently verify the relevant mathematics and compare results between reviewers. Required verification that is incomplete blocks final acceptance. The PROJECT-01 mathematical core was accepted on 2026-12-17 after independent review and the Author's acceptance. A passing test remains not a proof. A later component still needs its own review and the Author's acceptance.
+
+## Mathematics and engineering
+
+Governing passages for PROJECT-01 are quoted in [`reference/PROJECT_01_GOVERNING_PASSAGES.md`](reference/PROJECT_01_GOVERNING_PASSAGES.md), identified by the original README's size and SHA-256. Correction 05a P2 and the final mathematical summary govern earlier wording where they differ.
+
+An engineering decision is labeled. Where the sources do not settle a mathematical point, the pseudocode stops and names the passages. It does not choose a behavior.
+
+## Review handover
+
+Every assignment that asks for ChatGPT's review ends with one `CHATGPT_REVIEW.zip` in the repository root. The rule is `docs/CHATGPT_REVIEW_HANDOVER.md`. The Author uploads that one file.

@@ -1,0 +1,21 @@
+PROJECT-01 demonstration
+N = 4, recurrence order from the expected-results table
+(1, 1, 1, 1): cuts=(1, 2, 3) parts=(1, 1, 1, 1) equal=True block_length=1 count=4
+(1, 1, 2): cuts=(1, 2) parts=(1, 1, 2) equal=False block_length=absent count=3
+(1, 2, 1): cuts=(1, 3) parts=(1, 2, 1) equal=False block_length=absent count=3
+(1, 3): cuts=(1,) parts=(1, 3) equal=False block_length=absent count=2
+(2, 1, 1): cuts=(2, 3) parts=(2, 1, 1) equal=False block_length=absent count=3
+(2, 2): cuts=(2,) parts=(2, 2) equal=True block_length=2 count=2
+(3, 1): cuts=(3,) parts=(3, 1) equal=False block_length=absent count=2
+(4,): cuts=() parts=(4,) equal=True block_length=4 count=1
+refinement: (1,1,1,1) refines (2,2): True ; the reverse: False
+neither (1,3) nor (3,1) refines the other
+(4) is refined by every N=4 chain, and it refines only itself
+joins on [12]
+K_4: cuts=(4, 8) parts=(4, 4, 4) equal=True block_length=4 count=3
+K_3: cuts=(3, 6, 9) parts=(3, 3, 3, 3) equal=True block_length=3 count=4
+Boolean join: cuts=(3, 4, 6, 8, 9) parts=(3, 1, 2, 2, 1, 3) equal=False block_length=absent count=6
+Boolean meet: cuts=() parts=(12,) equal=True block_length=12 count=1
+equal-partition join: cuts=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11) parts=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) equal=True block_length=1 count=12
+widths 2 and 4, and widths 4 and 6, match the expected table
+demonstration agrees with the fixed examples

@@ -1,0 +1,47 @@
+test_blocks_use_the_bijection_endpoints (project01_ordered_units.tests.test_project01.TestConstruction.test_blocks_use_the_bijection_endpoints) ... ok
+test_counts_and_mask_order (project01_ordered_units.tests.test_project01.TestConstruction.test_counts_and_mask_order) ... ok
+test_input_collections_are_not_mutated (project01_ordered_units.tests.test_project01.TestConstruction.test_input_collections_are_not_mutated) ... ok
+test_n1_and_n4_domain_rows (project01_ordered_units.tests.test_project01.TestConstruction.test_n1_and_n4_domain_rows) ... ok
+test_records_are_immutable (project01_ordered_units.tests.test_project01.TestConstruction.test_records_are_immutable) ... ok
+test_round_trip_for_every_composition_and_every_cut_subset (project01_ordered_units.tests.test_project01.TestConstruction.test_round_trip_for_every_composition_and_every_cut_subset) ... ok
+test_same_chain_from_set_list_and_tuple (project01_ordered_units.tests.test_project01.TestConstruction.test_same_chain_from_set_list_and_tuple) ... ok
+test_unequal_compositions_are_accepted (project01_ordered_units.tests.test_project01.TestConstruction.test_unequal_compositions_are_accepted) ... ok
+test_approved_design_bytes (project01_ordered_units.tests.test_project01.TestDesignPreservation.test_approved_design_bytes) ... ok
+test_core_imports_only_the_standard_library (project01_ordered_units.tests.test_project01.TestDesignPreservation.test_core_imports_only_the_standard_library) ... ok
+test_equal_join_does_not_call_boolean_join (project01_ordered_units.tests.test_project01.TestDesignPreservation.test_equal_join_does_not_call_boolean_join) ... ok
+test_flowchart_matches_the_supplied_text (project01_ordered_units.tests.test_project01.TestDesignPreservation.test_flowchart_matches_the_supplied_text) ... ok
+test_independent_script_matches_the_supplied_text (project01_ordered_units.tests.test_project01.TestDesignPreservation.test_independent_script_matches_the_supplied_text) ... ok
+test_partition_count_does_not_call_a_power_function (project01_ordered_units.tests.test_project01.TestDesignPreservation.test_partition_count_does_not_call_a_power_function) ... ok
+test_binary_operands_are_checked_left_then_right (project01_ordered_units.tests.test_project01.TestMalformed.test_binary_operands_are_checked_left_then_right) ... ok
+test_chain_subclass_cannot_pass_the_record_check (project01_ordered_units.tests.test_project01.TestMalformed.test_chain_subclass_cannot_pass_the_record_check)
+A chain record is an instance whose type is Chain. ... ok
+test_comparison_override_cannot_supply_n (project01_ordered_units.tests.test_project01.TestMalformed.test_comparison_override_cannot_supply_n)
+An int subclass that replaces comparisons is not an exact integer. ... ok
+test_input_container_subclass_is_copied_before_it_is_stored (project01_ordered_units.tests.test_project01.TestMalformed.test_input_container_subclass_is_copied_before_it_is_stored)
+A caller collection is copied once and is not the stored record. ... ok
+test_integer_subclasses_cannot_enter_a_chain (project01_ordered_units.tests.test_project01.TestMalformed.test_integer_subclasses_cannot_enter_a_chain)
+An int subclass is not an exact integer. ... ok
+test_invalid_construction_and_forged_records (project01_ordered_units.tests.test_project01.TestMalformed.test_invalid_construction_and_forged_records) ... ok
+test_non_integers (project01_ordered_units.tests.test_project01.TestMalformed.test_non_integers) ... ok
+test_parts_are_checked_before_explicit_n (project01_ordered_units.tests.test_project01.TestMalformed.test_parts_are_checked_before_explicit_n) ... ok
+test_rejected_containers (project01_ordered_units.tests.test_project01.TestMalformed.test_rejected_containers) ... ok
+test_tuple_subclass_cannot_be_a_stored_cut_tuple (project01_ordered_units.tests.test_project01.TestMalformed.test_tuple_subclass_cannot_be_a_stored_cut_tuple)
+The stored cuts are a builtin tuple. ... ok
+test_value_errors (project01_ordered_units.tests.test_project01.TestMalformed.test_value_errors) ... ok
+test_published_digests (project01_ordered_units.tests.test_project01.TestOracleListings.test_published_digests) ... ok
+test_recurrence_matches_length_and_sum_and_cut_subsets (project01_ordered_units.tests.test_project01.TestOracleListings.test_recurrence_matches_length_and_sum_and_cut_subsets) ... ok
+test_boolean_operations_match_the_set_lattice (project01_ordered_units.tests.test_project01.TestRefinementAndJoins.test_boolean_operations_match_the_set_lattice) ... ok
+test_different_n_is_value_error (project01_ordered_units.tests.test_project01.TestRefinementAndJoins.test_different_n_is_value_error) ... ok
+test_divisor_lattice_for_n1_through_30 (project01_ordered_units.tests.test_project01.TestRefinementAndJoins.test_divisor_lattice_for_n1_through_30) ... ok
+test_euclid_matches_an_independent_gcd (project01_ordered_units.tests.test_project01.TestRefinementAndJoins.test_euclid_matches_an_independent_gcd) ... ok
+test_n4_equal_join_and_meet_identity (project01_ordered_units.tests.test_project01.TestRefinementAndJoins.test_n4_equal_join_and_meet_identity) ... ok
+test_n4_refinement_direction (project01_ordered_units.tests.test_project01.TestRefinementAndJoins.test_n4_refinement_direction) ... ok
+test_partition_count_is_exact_for_a_larger_n (project01_ordered_units.tests.test_project01.TestRefinementAndJoins.test_partition_count_is_exact_for_a_larger_n) ... ok
+test_refinement_direction_on_n1_through_8 (project01_ordered_units.tests.test_project01.TestRefinementAndJoins.test_refinement_direction_on_n1_through_8) ... ok
+test_undefined_equal_join_is_not_boolean_union (project01_ordered_units.tests.test_project01.TestRefinementAndJoins.test_undefined_equal_join_is_not_boolean_union) ... ok
+test_worked_joins_on_12 (project01_ordered_units.tests.test_project01.TestRefinementAndJoins.test_worked_joins_on_12) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.412s
+
+OK
