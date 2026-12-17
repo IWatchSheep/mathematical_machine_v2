@@ -1,10 +1,11 @@
 # Repository layout
 
-**Status: description of the working tree after acceptance of the PROJECT-01 mathematical core on 2026-12-17.** No commit is authorized. The first commit is proposed in [`PUBLICATION_PROPOSAL.md`](PUBLICATION_PROPOSAL.md).
+**Status: the PROJECT-01 core is published as commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`.** That commit's file list is [`PUBLICATION_PROPOSAL.md`](PUBLICATION_PROPOSAL.md). Assignment 06A proposes `.gitattributes` and the verification files named below. This file does not authorize that proposal as a commit.
 
 ## What is here now
 
 ```
+.gitattributes
 AGENTS.md
 README.md
 .gitignore
@@ -53,4 +54,4 @@ Later projects, shared exchange code, a runner, fixtures, and executables appear
 
 ## Commit
 
-No commit is authorized. The proposed file list is [`PUBLICATION_PROPOSAL.md`](PUBLICATION_PROPOSAL.md). `review/` and zip archives stay out of that proposal. Private local paths are not written in `docs/`, `reference/`, or `project01_ordered_units/`. The acceptance fingerprints and the acceptance-suite log are in `project01_ordered_units/evidence/`, so they remain in the proposed tree. The gitignored review archive is not their only copy.
+The published commit is `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`, the forty-three-file list in [`PUBLICATION_PROPOSAL.md`](PUBLICATION_PROPOSAL.md). `review/` and zip archives are not in that commit. Private local paths are not written in `docs/`, `reference/`, or `project01_ordered_units/`. The acceptance fingerprints, the published blob fingerprints, the supplied independent script, and the acceptance-suite log are in `project01_ordered_units/evidence/`. A further commit is not authorized by this file.

@@ -1,6 +1,6 @@
 # Agent rules
 
-**Status: permanent working rules for Mathematical Machine V2.** ChatGPT accepted the technical setup, including these rules and [`reference/SETUP_DECISIONS.md`](reference/SETUP_DECISIONS.md), on 2026-12-16. That acceptance is not the Author's approval of a design or of an implementation. On 2026-12-17 the Author approved the PROJECT-01 design and authorized its implementation. On the same day ChatGPT gave independent technical acceptance of the mathematical core, and the Author accepted that core. This file does not authorize a commit or a push.
+**Status: permanent working rules for Mathematical Machine V2.** ChatGPT accepted the technical setup, including these rules and [`reference/SETUP_DECISIONS.md`](reference/SETUP_DECISIONS.md), on 2026-12-16. That acceptance is not the Author's approval of a design or of an implementation. On 2026-12-17 the Author approved the PROJECT-01 design and authorized its implementation. On the same day ChatGPT gave independent technical acceptance of the mathematical core, and the Author accepted that core. That core is published as commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`. This file does not authorize a further commit or a push.
 
 ## Authority
 

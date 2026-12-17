@@ -1,6 +1,6 @@
 # PROJECT-01 completion record
 
-**Status: mathematical core accepted.** A passing test is not a proof. The Author approved the design and authorized the implementation on 2026-12-17. ChatGPT gave independent technical acceptance of Assignment 04A and of the mathematical core on 2026-12-17. The Author accepted the mathematical core the same day. No commit is authorized.
+**Status: mathematical core accepted and published.** A passing test is not a proof. The Author approved the design and authorized the implementation on 2026-12-17. ChatGPT gave independent technical acceptance of Assignment 04A and of the mathematical core on 2026-12-17. The Author accepted the mathematical core the same day. The published commit is `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`. Assignment 06A proposes a verification correction. This record does not authorize that correction as a commit.
 
 ## 1. Identity
 
@@ -56,7 +56,7 @@ Fingerprints recorded before implementation, and unchanged after it:
 ```
 python -m unittest -v project01_ordered_units.tests.test_project01
 python -m project01_ordered_units.demo
-python review/independent_check.py CHATGPT_REVIEW.zip
+python project01_ordered_units/evidence/independent_check.py CHATGPT_REVIEW.zip
 ```
 
 - Expected results: the fixed tables, the two published listing digests, and the counts 255, 20, 509, and 21,845.
@@ -64,7 +64,7 @@ python review/independent_check.py CHATGPT_REVIEW.zip
 - Failures kept in the record: two. Before `exact_integer` required type `int`, that check accepted a subclass of `int`. That single-test run exited 1. The log is `evidence/SUBCLASS_REJECTION_BEFORE.txt`. Before stored cuts required type `tuple` and a chain record required type `Chain`, the boundary run accepted `Chain(N=4, cuts=(0,))`, accepted a forged tuple subclass, and returned a block of length 0. That run exited 1. The log is `evidence/RECORD_BOUNDARY_BEFORE.txt`. Neither log was replaced by the later success. The reported `BadInt(0)` comparison override was already rejected by the integer-type check; the regression test reproduces that script.
 - Acceptance rerun: `python -m unittest -v project01_ordered_units.tests.test_project01` on CPython 3.15.2. 37 tests, exit code 0, 0.442 seconds. The log is `evidence/ACCEPTANCE_SUITE.txt`. Failures: none. Skips: none.
 - Extended check: `python project01_ordered_units/evidence/extended_check.py` on CPython 3.15.2, with `PYTHONPATH` set to the repository root. Exit code 0, 1.011 seconds. Observed `chains 511 pairs 87381` and `3 targeted boundary rejections passed`. The log is `evidence/EXTENDED_CHECK_RUN.txt`. The script and ChatGPT's result note are `evidence/extended_check.py` and `evidence/REVIEW_RESULTS.txt`. Failures: none. Skips: none.
-- Checks not run: a commit-pinned rerun, because there is no commit; `all_segmented_chains` for `N` above 9 was not added; any test imported from the original Mathematical Machine. The original machine was not run and was not copied. The extended script does build every chain for `N = 9`.
+- Checks not run at acceptance: a commit-pinned rerun, because no commit existed yet; `all_segmented_chains` for `N` above 9 was not added; any test imported from the original Mathematical Machine. The original machine was not run and was not copied. The extended script does build every chain for `N = 9`. The publication commit and the blob reconstruction are in section 8.
 
 The preserved script does not import the component. Its pass is not this suite's pass.
 
@@ -79,4 +79,14 @@ The preserved script does not import the component. Its pass is not this suite's
 - ChatGPT's reported execution, CPython 3.13.5, Linux: 37/37 source tests in 0.533 seconds; demonstration passed; 255 compositions; 20 equal partitions; 509 divisor pairs; 21,845 Boolean pairs; both listing digests matched; 511 extended chain checks; 87,381 extended binary-operation pairs; 3 targeted subclass checks. Failures: zero. Skips: zero. The local extended run agrees on 511 chains, 87,381 pairs, and the three rejections. The record is `evidence/EXTENDED_CHECK.md`.
 - Author's decision: the Author explicitly accepted the PROJECT-01 mathematical core on 2026-12-17, after ChatGPT's technical acceptance.
 - Accepted fingerprints: `evidence/ACCEPTED_FINGERPRINTS.txt`. `core.py` and the five design documents are the accepted bytes.
-- Authorized commit: none. The proposal is `docs/PUBLICATION_PROPOSAL.md`.
+- Published commit: `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`. The file list is `docs/PUBLICATION_PROPOSAL.md`. A further commit is not authorized by this record.
+
+## 8. Publication and reproducible checks
+
+The Author authorized the first commit and the push. ChatGPT verified that commit from the supplied Git objects. A directory built only from those objects ran 37 tests: 34 passed, 1 failed, and 2 errored. The failure is `test_approved_design_bytes`. The errors are `test_flowchart_matches_the_supplied_text` and `test_independent_script_matches_the_supplied_text`. The demonstration and the extended check passed on that source: 511 chains, 87,381 pairs, and three boundary rejections.
+
+The mathematics and `core.py` are unchanged. The five design documents are unchanged. Their accepted working-tree digests remain `evidence/ACCEPTED_FINGERPRINTS.txt` and `evidence/DESIGN_FINGERPRINTS.txt`. The published blob digests are `evidence/PUBLISHED_FINGERPRINTS.txt`. For 13 paths the two byte strings are equal. For 30 paths the blob is the accepted byte string with each CRLF reduced to LF.
+
+Assignment 06A keeps both digests. A file matches only when its bytes are one of those two strings, and when the two strings differ they must be that CRLF reduction. The supplied flowchart remains the LF byte string `66ddfd6a6aa37aedd200da13dd7e756822826438ab6c64c1e0b556bc565826aa`. Converting that file to CRLF produces `e782a87b96ed5dc8c31e00cadb8f74c7fef4d032a911167536223b74fba6ba68`, which is not accepted. The supplied independent script is `evidence/independent_check.py`, SHA-256 `497884fa039b9fe17640254fb7b43b312f25a56915c5f8522d0fb37a8765a915`. The checks do not read `review/`.
+
+Engineering decision: `.gitattributes` stores text as LF and checks it out as LF. That rule is not in commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`. This correction is proposed. It is not a second commit.

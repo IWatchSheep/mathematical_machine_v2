@@ -1,6 +1,6 @@
 # Mathematical Machine
 
-**Status: the Author and ChatGPT accepted the PROJECT-01 mathematical core on 2026-12-17.** The five design documents are unchanged in [`project01_ordered_units/design/`](project01_ordered_units/design/). The accepted core, tests, and demonstration are in [`project01_ordered_units/`](project01_ordered_units/). The interface version is `1` of this repository. Acceptance records in the original Mathematical Machine are not acceptance of this repository. This acceptance does not authorize a commit, a push, a command-line program, an executable, shared infrastructure, or PROJECT-02.
+**Status: the PROJECT-01 mathematical core is published.** Commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529` is on `main`. The five design documents are unchanged in [`project01_ordered_units/design/`](project01_ordered_units/design/). The accepted core, tests, and demonstration are in [`project01_ordered_units/`](project01_ordered_units/). The interface version is `1` of this repository. Acceptance records in the original Mathematical Machine are not acceptance of this repository. Assignment 06A proposes a verification correction so a checkout of the committed bytes passes the suite. This file does not authorize that correction as a commit or a push. No command-line program, executable, shared infrastructure, or PROJECT-02 is authorized.
 
 This repository is a new history. It is a place to rebuild the mathematical machine one project at a time, starting with PROJECT-01, from the governing statements. The mathematics already recorded in the study is the reference. Historical acceptance of an earlier implementation is not acceptance of code written here.
 
@@ -18,7 +18,7 @@ This repository is a new history. It is a place to rebuild the mathematical mach
 10. [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) — design before code, then implementation after approval.
 11. [`docs/VERIFICATION.md`](docs/VERIFICATION.md) — what must be checked, including the direct composition enumeration, and what a passing test does not prove.
 12. [`docs/BACKUP.md`](docs/BACKUP.md) — what is already preserved, and how backups of this repository will be arranged.
-13. [`docs/COMPLETION_RECORD_TEMPLATE.md`](docs/COMPLETION_RECORD_TEMPLATE.md) — the blank template. The PROJECT-01 record is [`project01_ordered_units/COMPLETION_RECORD.md`](project01_ordered_units/COMPLETION_RECORD.md). It registers the acceptance of the mathematical core. It does not authorize a commit.
+13. [`docs/COMPLETION_RECORD_TEMPLATE.md`](docs/COMPLETION_RECORD_TEMPLATE.md) — the blank template. The PROJECT-01 record is [`project01_ordered_units/COMPLETION_RECORD.md`](project01_ordered_units/COMPLETION_RECORD.md). It registers the acceptance of the mathematical core and the published commit. It does not authorize a further commit.
 
 ## Authority
 
@@ -30,7 +30,7 @@ This repository is a new history. It is a place to rebuild the mathematical mach
 
 Repository structure, documentation, mathematical reference material for the first project, development procedure, verification procedure, backup arrangements, the approved PROJECT-01 design, and the PROJECT-01 mathematical core authorized on 2026-12-17.
 
-The slice remains PROJECT-01 only: ordered units and partitions, with a small interface, exact checks, and a record of what was verified. The mathematical core is accepted. The next proposed act is the first commit, listed in [`docs/PUBLICATION_PROPOSAL.md`](docs/PUBLICATION_PROPOSAL.md). This file does not authorize that commit. No command-line program, executable, shared infrastructure, or PROJECT-02 is authorized.
+The slice remains PROJECT-01 only: ordered units and partitions, with a small interface, exact checks, and a record of what was verified. The mathematical core is published as commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`. The file list of that commit is [`docs/PUBLICATION_PROPOSAL.md`](docs/PUBLICATION_PROPOSAL.md). Assignment 06A proposes the verification correction described there. This file does not authorize that correction as a commit. No command-line program, executable, shared infrastructure, or PROJECT-02 is authorized.
 
 ## Working rules carried forward
 

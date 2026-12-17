@@ -17,11 +17,11 @@
 | `platform.python_implementation()` | `CPython` |
 | `platform.python_compiler()` | `MSC v.1951 64 bit (AMD64)` |
 
-There is no commit. The source identity is the SHA-256 manifest in the review archive.
+The published commit is `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`. Before that commit, the source identity was the SHA-256 manifest in the review archive.
 
 ## Design fingerprints
 
-Recorded before implementation and checked again by `TestDesignPreservation`. The five design files were not edited. `FLOWCHART.md` matches the supplied flowchart byte for byte. `review/independent_check.py` matches the supplied script byte for byte.
+Recorded before implementation and checked again by `TestDesignPreservation`. The five design files were not edited. `FLOWCHART.md` is the supplied flowchart. Its digest is the LF byte string below. The supplied independent script is `independent_check.py` in this evidence directory.
 
 | File | SHA-256 |
 |---|---|
@@ -90,7 +90,7 @@ Command:
 python review/independent_check.py CHATGPT_REVIEW.zip
 ```
 
-This script does not import `project01_ordered_units`. It reads `EXPECTED_RESULTS.md` from the zip and rebuilds the listings, the divisor pairs, and the Boolean pairs on its own.
+That command is the run recorded above. The same bytes are now `independent_check.py` in this evidence directory, SHA-256 `497884fa039b9fe17640254fb7b43b312f25a56915c5f8522d0fb37a8765a915`. Current checks use that tracked file. This script does not import `project01_ordered_units`. It reads `EXPECTED_RESULTS.md` from the zip and rebuilds the listings, the divisor pairs, and the Boolean pairs on its own.
 
 It was run on the final design archive before this handover was built:
 
@@ -115,7 +115,7 @@ These items were open when that archive was built. Assignment 05 records ChatGPT
 - ChatGPT's review of the Assignment 04A correction. Closed by the acceptance in the completion record.
 - ChatGPT's additional check for `N = 1` through `9` (511 chains and 87,381 ordered pairs). That script is not in this repository and was not rerun here.
 - The Author's acceptance of the implementation. Closed by the Author's acceptance on 2026-12-17.
-- A rerun pinned to a git commit. No commit exists.
+- A rerun pinned to a git commit. No commit existed at the Assignment 04A handover. The published commit is recorded below.
 - `all_segmented_chains` for any `N` above 8. `partition_count` was checked at `N = 60` without building the set.
 - Tests or source from the original Mathematical Machine.
 - PROJECT-02.
@@ -162,7 +162,17 @@ Failures: none. Skips: none. The log is `EXTENDED_CHECK_RUN.txt`. The narrative 
 
 ## Not run in Assignment 05
 
-- A commit-pinned rerun. No commit exists.
+- A commit-pinned rerun. No commit existed during Assignment 05. Section "Publication reproducibility" records the later commit.
 - The demonstration was not required again by this assignment and was not rerun. Its earlier exit code 0 remains `DEMO_RUN.txt`.
 - PROJECT-02, an executable, and a command-line program.
 - `all_segmented_chains` for any `N` above 9. The extended script covers `N = 1` through `9`.
+
+## Publication reproducibility
+
+Commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529` was checked by building a directory from its blobs and from `git archive`. Neither directory contains `review/`.
+
+Raw blobs, which are the LF objects in the commit: 37 tests, 34 passed, 1 failure, 2 errors. `test_approved_design_bytes` observed `3a5cdfbc59e0bf1b0355acf83035875629f9ee32ff9754523972a3ec0ad0d141` for `REQUIREMENTS.md` and required the accepted CRLF digest `348bc7bc78fb1926c5a752a12e9907afc4df51816e9909836eaec37e3ab47ac0`. The flowchart and independent-script tests raised `FileNotFoundError` for the gitignored paths.
+
+`git archive` on this Windows checkout, where `core.autocrlf` is true, smudged LF files to CRLF. The same three tests failed. `FLOWCHART.md` was observed as `e782a87b96ed5dc8c31e00cadb8f74c7fef4d032a911167536223b74fba6ba68` instead of the supplied LF digest. That CRLF string is rejected by the corrected check.
+
+The corrected suite accepts only the accepted working-tree digest or the published blob digest, and it requires the CRLF-to-LF relation when they differ. It reads `PUBLISHED_FINGERPRINTS.txt` and `independent_check.py` from this directory. `.gitattributes` proposes LF checkout. The correction is not part of the published commit. `core.py` and the five design documents were not edited for it.

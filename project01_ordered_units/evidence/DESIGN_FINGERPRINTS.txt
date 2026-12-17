@@ -11,6 +11,7 @@ That archive is 76,862 bytes and 29 entries.
 1bbe292371564c2639a4155ca07f744f231519cb2ab5978ceccd4d798d540f02  project01_ordered_units/design/CONSISTENCY.md
 4538cdd44dbce821d983b378ecc26fdfad8fb7f71d6e6cc54efe2ef0b8d205ad  project01_ordered_units/design/EXPECTED_RESULTS.md
 
-FLOWCHART.md matches review/received/FLOWCHART.md byte for byte.
-review/independent_check.py matches review/received/independent_check.py byte for byte.
-The independent script is review evidence. It is not a module of this component.
+FLOWCHART.md is the supplied flowchart. Its accepted digest and its published blob digest are the same byte string.
+The supplied independent script is project01_ordered_units/evidence/independent_check.py.
+Its SHA-256 is 497884fa039b9fe17640254fb7b43b312f25a56915c5f8522d0fb37a8765a915.
+It does not import the component. Verification reads that tracked file, not review/.

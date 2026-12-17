@@ -35,4 +35,4 @@ Failures: none. Skips: none. The script raised no assertion.
 
 ## Comparison with ChatGPT
 
-`REVIEW_RESULTS.txt` records ChatGPT's Linux CPython 3.13.5 run: chains 511, pairs 87381, and the three boundary rejections passed. The local counts are the same. The machines and interpreters differ. The preserved script `review/independent_check.py` is a different check. It does not import the component.
+`REVIEW_RESULTS.txt` records ChatGPT's Linux CPython 3.13.5 run: chains 511, pairs 87381, and the three boundary rejections passed. The local counts are the same. The machines and interpreters differ. The preserved script `project01_ordered_units/evidence/independent_check.py` is a different check. It does not import the component.

@@ -1,0 +1,7 @@
+# Engineering decision, Assignment 06A.
+# Text is stored as LF. A checkout materializes those LF bytes.
+# The accepted working-tree fingerprints remain in
+# project01_ordered_units/evidence/ACCEPTED_FINGERPRINTS.txt.
+# The published blob fingerprints are in
+# project01_ordered_units/evidence/PUBLISHED_FINGERPRINTS.txt.
+* text=auto eol=lf

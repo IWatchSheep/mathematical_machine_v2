@@ -1,7 +1,7 @@
 # PROJECT-01 publication proposal
 
 **Date:** 2026-12-17  
-**Status: proposal only.** No commit has been made. No push has been made. This file does not authorize either act.
+**Status: the list below is the published commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`.** The sentences under "What the commit would contain" are the proposal text that was committed. Assignment 06A, at the end of this file, proposes a verification correction. This file does not authorize that correction as a commit or a push.
 
 The proposed commit is the first commit of this repository. It publishes the accepted PROJECT-01 mathematical core. That is original README §F.0 step 1 for this repository. The historical commit `5a4fe40` belongs to the original machine. It is not a commit here.
 
@@ -81,6 +81,18 @@ Original README §F.0 is the governing sequence. This proposal is step 1, public
 Step 2 of that sequence, consolidating the plan into the README, is already this repository's setup. It is not repeated.
 
 The subsequent stage §F.0 names after that publication is step 3: shared infrastructure. Q5 keeps shared infrastructure, the command-line program, and the executable outside the accepted core. Assignment 05 does not start them. PROJECT-02 design is the next mathematical project under Design before code, and it also waits for a separate authorization. Acceptance of the core is the gate those later stages required. It is not itself the authorization to open them.
+
+## Assignment 06A
+
+The published commit remains `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`. A directory built from its blobs does not pass `test_approved_design_bytes`, because `REQUIREMENTS.md` and `PSEUDOCODE.md` are stored as LF while the recorded fingerprints are the accepted CRLF bytes. The same directory has no `review/` files, so the flowchart and independent-script comparisons fail. The proposed correction:
+
+- records both fingerprints in `project01_ordered_units/evidence/PUBLISHED_FINGERPRINTS.txt`;
+- accepts a file only when its bytes are one of those two strings and the strings differ only by CRLF reduced to LF;
+- places the supplied independent script at `project01_ordered_units/evidence/independent_check.py`;
+- identifies the supplied flowchart by its published digest, and rejects the CRLF conversion of that LF file;
+- adds `.gitattributes` so a checkout materializes LF.
+
+`core.py` and the five design documents are not part of the correction. This section does not authorize the correction as a commit.
 
 ## Commit message, if the Author authorizes the commit
 

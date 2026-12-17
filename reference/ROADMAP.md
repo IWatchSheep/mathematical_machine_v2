@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status in this repository: the Author and ChatGPT accepted the PROJECT-01 mathematical core on 2026-12-17.** PROJECT-02 through PROJECT-10 are not started. No commit is authorized.
+**Status in this repository: the Author and ChatGPT accepted the PROJECT-01 mathematical core on 2026-12-17, and it is published as commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`.** PROJECT-02 through PROJECT-10 are not started. A further commit is not authorized.
 
 The ten projects below are the active plan's sequence. Each row's source, dependency, and gate are the plan's. Publication commits named in the old candidate belong to that candidate's history. They are not commits of this repository, and they do not accept code that has not been written here.
 

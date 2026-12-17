@@ -1,6 +1,6 @@
 # PROJECT-01 interface
 
-**Status: interface version 1 of this repository.** The Author approved the design on 2026-12-17. ChatGPT gave independent technical acceptance of this mathematical core on 2026-12-17, and the Author accepted it the same day. This version is not the historical command-line version 1.0.0 or 1.1.0. This file does not authorize a commit.
+**Status: interface version 1 of this repository.** The Author approved the design on 2026-12-17. ChatGPT gave independent technical acceptance of this mathematical core on 2026-12-17, and the Author accepted it the same day. The core is published as commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`. This version is not the historical command-line version 1.0.0 or 1.1.0. This file does not authorize a further commit.
 
 The contract is the approved design in [`design/`](design/). This file names the Python spelling. Exception text is not part of the contract. Acceptance matches `TypeError` or `ValueError`, and it matches the fields of the two result records.
 
@@ -77,7 +77,7 @@ From the repository root, with the project virtual environment:
 ```
 python -m unittest -v project01_ordered_units.tests.test_project01
 python -m project01_ordered_units.demo
-python review/independent_check.py CHATGPT_REVIEW.zip
+python project01_ordered_units/evidence/independent_check.py CHATGPT_REVIEW.zip
 ```
 
 The third command is the preserved mathematical script. It does not import this package. A pass of that script is not implementation acceptance. The recorded run is [`evidence/VERIFICATION_RECORD.md`](evidence/VERIFICATION_RECORD.md).

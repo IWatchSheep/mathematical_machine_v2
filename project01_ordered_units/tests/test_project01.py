@@ -69,6 +69,35 @@ DESIGN_SHA256 = {
         "4538cdd44dbce821d983b378ecc26fdfad8fb7f71d6e6cc54efe2ef0b8d205ad"
     ),
 }
+PUBLISHED_DESIGN_SHA256 = {
+    "REQUIREMENTS.md": (
+        "3a5cdfbc59e0bf1b0355acf83035875629f9ee32ff9754523972a3ec0ad0d141"
+    ),
+    "PSEUDOCODE.md": (
+        "a2eb7a08e56a3239f6e5a3d5a6cadae96657ed8c229846bbd765000a26e9bd35"
+    ),
+    "FLOWCHART.md": (
+        "66ddfd6a6aa37aedd200da13dd7e756822826438ab6c64c1e0b556bc565826aa"
+    ),
+    "CONSISTENCY.md": (
+        "1bbe292371564c2639a4155ca07f744f231519cb2ab5978ceccd4d798d540f02"
+    ),
+    "EXPECTED_RESULTS.md": (
+        "4538cdd44dbce821d983b378ecc26fdfad8fb7f71d6e6cc54efe2ef0b8d205ad"
+    ),
+}
+CORE_ACCEPTED_SHA256 = (
+    "494505d612b88d87e8101a83a9221a4e099000336167f418088d7963b959896e"
+)
+CORE_PUBLISHED_SHA256 = (
+    "49c02885d57f7ddba0aa5325be165c1444eafc22bb6988a51b1f4ef613361e3d"
+)
+SUPPLIED_INDEPENDENT_CHECK_SHA256 = (
+    "497884fa039b9fe17640254fb7b43b312f25a56915c5f8522d0fb37a8765a915"
+)
+REJECTED_FLOWCHART_CRLF_SHA256 = (
+    "e782a87b96ed5dc8c31e00cadb8f74c7fef4d032a911167536223b74fba6ba68"
+)
 NON_INTEGERS = (True, False, 1.5, "4", None, 1j)
 COUNTS = {
     1: (1, 1, (1,)),
@@ -113,20 +142,113 @@ def calls_in(function: object) -> set[str]:
     return found
 
 
+def published_fingerprint_rows() -> dict[str, tuple[str, str, str]]:
+    """Rows of evidence/PUBLISHED_FINGERPRINTS.txt. The file is tracked evidence."""
+
+    path = ROOT / "project01_ordered_units" / "evidence" / "PUBLISHED_FINGERPRINTS.txt"
+    found: dict[str, tuple[str, str, str]] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        parts = line.split()
+        if (
+            len(parts) == 4
+            and len(parts[0]) == 64
+            and len(parts[1]) == 64
+            and parts[2] in {"identical", "crlf_to_lf"}
+        ):
+            found[parts[3]] = (parts[0], parts[1], parts[2])
+    return found
+
+
+def assert_exact_recorded_bytes(
+    test: unittest.TestCase,
+    payload: bytes,
+    accepted: str,
+    published: str,
+) -> None:
+    """Accept only the accepted working-tree bytes or the published blob bytes.
+
+    When those two digests differ, each is the other with CRLF reduced to LF
+    or restored. Any other byte string fails.
+    """
+
+    digest = hashlib.sha256(payload).hexdigest()
+    test.assertIn(digest, {accepted, published})
+    if accepted == published:
+        test.assertNotIn(b"\r", payload)
+        test.assertEqual(digest, accepted)
+        return
+    if b"\r" in payload:
+        test.assertEqual(payload.count(b"\r"), payload.count(b"\r\n"))
+        normalized = payload.replace(b"\r\n", b"\n")
+        test.assertNotIn(b"\r", normalized)
+        test.assertEqual(hashlib.sha256(payload).hexdigest(), accepted)
+        test.assertEqual(hashlib.sha256(normalized).hexdigest(), published)
+        return
+    restored = payload.replace(b"\n", b"\r\n")
+    test.assertEqual(digest, published)
+    test.assertEqual(hashlib.sha256(restored).hexdigest(), accepted)
+
+
 class TestDesignPreservation(unittest.TestCase):
     def test_approved_design_bytes(self) -> None:
-        for name, digest in DESIGN_SHA256.items():
-            payload = (DESIGN / name).read_bytes()
-            self.assertEqual(hashlib.sha256(payload).hexdigest(), digest)
+        recorded = published_fingerprint_rows()
+        for name, accepted in DESIGN_SHA256.items():
+            published = PUBLISHED_DESIGN_SHA256[name]
+            working_tree, blob, relation = recorded[
+                f"project01_ordered_units/design/{name}"
+            ]
+            self.assertEqual(working_tree, accepted)
+            self.assertEqual(blob, published)
+            self.assertEqual(
+                relation,
+                "identical" if accepted == published else "crlf_to_lf",
+            )
+            assert_exact_recorded_bytes(
+                self, (DESIGN / name).read_bytes(), accepted, published
+            )
+
+    def test_published_core_bytes(self) -> None:
+        working_tree, blob, relation = published_fingerprint_rows()[
+            "project01_ordered_units/core.py"
+        ]
+        self.assertEqual((working_tree, blob, relation), (
+            CORE_ACCEPTED_SHA256,
+            CORE_PUBLISHED_SHA256,
+            "crlf_to_lf",
+        ))
+        assert_exact_recorded_bytes(
+            self,
+            (ROOT / "project01_ordered_units" / "core.py").read_bytes(),
+            CORE_ACCEPTED_SHA256,
+            CORE_PUBLISHED_SHA256,
+        )
 
     def test_flowchart_matches_the_supplied_text(self) -> None:
-        supplied = ROOT / "review" / "received" / "FLOWCHART.md"
-        self.assertEqual((DESIGN / "FLOWCHART.md").read_bytes(), supplied.read_bytes())
+        payload = (DESIGN / "FLOWCHART.md").read_bytes()
+        digest = hashlib.sha256(payload).hexdigest()
+        self.assertEqual(digest, DESIGN_SHA256["FLOWCHART.md"])
+        self.assertEqual(digest, PUBLISHED_DESIGN_SHA256["FLOWCHART.md"])
+        self.assertNotIn(b"\r", payload)
+        converted = hashlib.sha256(payload.replace(b"\n", b"\r\n")).hexdigest()
+        self.assertEqual(converted, REJECTED_FLOWCHART_CRLF_SHA256)
+        self.assertNotEqual(converted, digest)
 
     def test_independent_script_matches_the_supplied_text(self) -> None:
-        kept = (ROOT / "review" / "independent_check.py").read_bytes()
-        supplied = (ROOT / "review" / "received" / "independent_check.py").read_bytes()
-        self.assertEqual(kept, supplied)
+        payload = (
+            ROOT / "project01_ordered_units" / "evidence" / "independent_check.py"
+        ).read_bytes()
+        self.assertEqual(
+            hashlib.sha256(payload).hexdigest(),
+            SUPPLIED_INDEPENDENT_CHECK_SHA256,
+        )
+        tree = ast.parse(payload)
+        modules: set[str] = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                modules.update(alias.name.split(".")[0] for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                modules.add(node.module.split(".")[0])
+        self.assertNotIn("project01_ordered_units", modules)
 
     def test_core_imports_only_the_standard_library(self) -> None:
         tree = ast.parse(inspect.getsource(core))

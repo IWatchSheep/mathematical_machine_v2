@@ -83,3 +83,9 @@ Checked on 2026-12-16 with the project virtual environment:
 | `pip list` | `pip` 26.2.2 only |
 
 The virtual environment is `.venv` in this project, already created by the Author. No third-party mathematical library is installed. `pip` is present because the environment was created with it. It is not a dependency of the machine.
+
+## Committed bytes
+
+Commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529` stores text as LF. Thirty of its files were accepted on disk as CRLF. Thirteen were already LF, including `FLOWCHART.md`, `CONSISTENCY.md`, and `EXPECTED_RESULTS.md`. Both byte strings are recorded in `project01_ordered_units/evidence/PUBLISHED_FINGERPRINTS.txt`. The accepted working-tree digests remain in `ACCEPTED_FINGERPRINTS.txt` and `DESIGN_FINGERPRINTS.txt`.
+
+A check of those files passes only when the bytes on disk are one of the two recorded strings. When the strings differ, each must be the other with CRLF reduced to LF. A third encoding, including a CRLF copy of the supplied LF flowchart, fails. The suite reads `project01_ordered_units/evidence/independent_check.py` and does not read `review/`. `.gitattributes` tells Git to check text out as LF. That attributes file is proposed with Assignment 06A. It is not part of the published commit.
