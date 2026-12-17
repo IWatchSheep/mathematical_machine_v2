@@ -1,6 +1,18 @@
 # Roadmap
 
-**Status in this repository: the Author and ChatGPT accepted the PROJECT-01 mathematical core on 2026-12-17, and it is published as commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`.** PROJECT-02 through PROJECT-10 are not started. A further commit is not authorized.
+**Status in this repository: the Author and ChatGPT accepted the PROJECT-01 mathematical core on 2026-12-17.** It is published as commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`, with the reproducibility correction `5840e1a9927460993178adb9d2cbfa02b7cfff4b`. On the same day ChatGPT and the Author accepted the INFRA-01 exact exchange, and the Author authorized its publication. That publication commit adds `machine_exchange/` and its parent is `5840e1a9927460993178adb9d2cbfa02b7cfff4b`. PROJECT-02 through PROJECT-10 are not started. A runner, a sorter, and PROJECT-02 are not authorized.
+
+## Shared infrastructure
+
+Original README §F.0 places this engineering after the PROJECT-01 core and before PROJECT-02. It is not an eleventh mathematical project. Where §G differs from §F, §G governs. The build order is:
+
+1. Exact exchange, `machine_exchange/`. Documents, exact numbers, canonical form, and fingerprints. ChatGPT and the Author accepted the implementation on 2026-12-17. The five approved design documents are unchanged. `core.py` follows them.
+2. Safe process runner, `machine_runner/`. Manifest check and process isolation. Not designed.
+3. Universal sorter and section store. Not designed.
+4. A PROJECT-01 command-line program and executable, with the accepted core unchanged. Not authorized.
+5. PROJECT-02, only after that pattern.
+
+Historical "Done" records and commit identifiers in the original README belong to the original machine. They are not files in this repository.
 
 The ten projects below are the active plan's sequence. Each row's source, dependency, and gate are the plan's. Publication commits named in the old candidate belong to that candidate's history. They are not commits of this repository, and they do not accept code that has not been written here.
 

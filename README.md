@@ -1,6 +1,6 @@
 # Mathematical Machine
 
-**Status: the PROJECT-01 mathematical core is published.** Commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529` is on `main`. The five design documents are unchanged in [`project01_ordered_units/design/`](project01_ordered_units/design/). The accepted core, tests, and demonstration are in [`project01_ordered_units/`](project01_ordered_units/). The interface version is `1` of this repository. Acceptance records in the original Mathematical Machine are not acceptance of this repository. Assignment 06A proposes a verification correction so a checkout of the committed bytes passes the suite. This file does not authorize that correction as a commit or a push. No command-line program, executable, shared infrastructure, or PROJECT-02 is authorized.
+**Status: the PROJECT-01 mathematical core is published.** The publication commit is `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`. The reproducibility correction is `5840e1a9927460993178adb9d2cbfa02b7cfff4b` on `main`. The five design documents are unchanged in [`project01_ordered_units/design/`](project01_ordered_units/design/). The accepted core, tests, and demonstration are in [`project01_ordered_units/`](project01_ordered_units/). The interface version is `1` of this repository. Acceptance records in the original Mathematical Machine are not acceptance of this repository. The INFRA-01 exact exchange is accepted and published in [`machine_exchange/`](machine_exchange/). ChatGPT gave independent technical acceptance on 2026-12-17, and the Author accepted that implementation the same day. The publication commit adds that directory and its parent is `5840e1a9927460993178adb9d2cbfa02b7cfff4b`. The file list is [`docs/INFRA_01_PUBLICATION.md`](docs/INFRA_01_PUBLICATION.md). This file does not authorize a process runner, a sorter, a command-line program, an executable, or PROJECT-02.
 
 This repository is a new history. It is a place to rebuild the mathematical machine one project at a time, starting with PROJECT-01, from the governing statements. The mathematics already recorded in the study is the reference. Historical acceptance of an earlier implementation is not acceptance of code written here.
 
@@ -12,7 +12,7 @@ This repository is a new history. It is a place to rebuild the mathematical mach
 4. [`reference/GOVERNING_SOURCES.md`](reference/GOVERNING_SOURCES.md) — reading order, which later wording governs, and how labels are used.
 5. [`reference/PROJECT_01_MATHEMATICS.md`](reference/PROJECT_01_MATHEMATICS.md) — the reading of the first project's contract.
 6. [`project01_ordered_units/design/`](project01_ordered_units/design/) — `REQUIREMENTS.md`, `PSEUDOCODE.md`, `FLOWCHART.md`, `CONSISTENCY.md`, and `EXPECTED_RESULTS.md`.
-7. [`reference/ROADMAP.md`](reference/ROADMAP.md) — PROJECT-01 through PROJECT-10, in order. PROJECT-01's mathematical core is accepted. PROJECT-02 through PROJECT-10 are not started.
+7. [`reference/ROADMAP.md`](reference/ROADMAP.md) — PROJECT-01 through PROJECT-10, then the infrastructure order. PROJECT-01's mathematical core is accepted. The exact exchange is accepted. PROJECT-02 through PROJECT-10 are not started.
 8. [`docs/REPOSITORY_LAYOUT.md`](docs/REPOSITORY_LAYOUT.md) — files present now, and the commit boundary.
 9. [`docs/CHATGPT_REVIEW_HANDOVER.md`](docs/CHATGPT_REVIEW_HANDOVER.md) — standing rule for every ChatGPT review: one zip, what it contains, how the previous zip is kept, and how it is checked.
 10. [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) — design before code, then implementation after approval.
@@ -30,7 +30,7 @@ This repository is a new history. It is a place to rebuild the mathematical mach
 
 Repository structure, documentation, mathematical reference material for the first project, development procedure, verification procedure, backup arrangements, the approved PROJECT-01 design, and the PROJECT-01 mathematical core authorized on 2026-12-17.
 
-The slice remains PROJECT-01 only: ordered units and partitions, with a small interface, exact checks, and a record of what was verified. The mathematical core is published as commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`. The file list of that commit is [`docs/PUBLICATION_PROPOSAL.md`](docs/PUBLICATION_PROPOSAL.md). Assignment 06A proposes the verification correction described there. This file does not authorize that correction as a commit. No command-line program, executable, shared infrastructure, or PROJECT-02 is authorized.
+The published slice remains the PROJECT-01 mathematical core: ordered units and partitions, with a small interface, exact checks, and a record of what was verified. That core is commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`. The file list of that commit is [`docs/PUBLICATION_PROPOSAL.md`](docs/PUBLICATION_PROPOSAL.md). The reproducibility correction is commit `5840e1a9927460993178adb9d2cbfa02b7cfff4b`. The exact exchange is accepted and published with that core. Its file list is [`docs/INFRA_01_PUBLICATION.md`](docs/INFRA_01_PUBLICATION.md). No command-line program, executable, process runner, sorter, or PROJECT-02 is authorized.
 
 ## Working rules carried forward
 

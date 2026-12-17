@@ -1,6 +1,6 @@
 # Agent rules
 
-**Status: permanent working rules for Mathematical Machine V2.** ChatGPT accepted the technical setup, including these rules and [`reference/SETUP_DECISIONS.md`](reference/SETUP_DECISIONS.md), on 2026-12-16. That acceptance is not the Author's approval of a design or of an implementation. On 2026-12-17 the Author approved the PROJECT-01 design and authorized its implementation. On the same day ChatGPT gave independent technical acceptance of the mathematical core, and the Author accepted that core. That core is published as commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`. This file does not authorize a further commit or a push.
+**Status: permanent working rules for Mathematical Machine V2.** ChatGPT accepted the technical setup, including these rules and [`reference/SETUP_DECISIONS.md`](reference/SETUP_DECISIONS.md), on 2026-12-16. That acceptance is not the Author's approval of a design or of an implementation. On 2026-12-17 the Author approved the PROJECT-01 design and authorized its implementation. On the same day ChatGPT gave independent technical acceptance of the mathematical core, and the Author accepted that core. That core is published as commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`. The reproducibility correction is commit `5840e1a9927460993178adb9d2cbfa02b7cfff4b`. On 2026-12-17 ChatGPT gave independent technical acceptance of the INFRA-01 exact exchange, and the Author accepted that implementation and authorized its publication. The publication commit adds `machine_exchange/` and its parent is `5840e1a9927460993178adb9d2cbfa02b7cfff4b`. This file does not authorize a runner, a sorter, a command-line program, an executable, or PROJECT-02.
 
 ## Authority
 
@@ -39,8 +39,8 @@ Bring the Author a genuine blocker that the governing documents and a mathematic
 - Do not modify the original Mathematical Machine, its history, its executables, its evidence, or either permanent backup designation: `AUTHOR-BACKUP-DESIGNATION-2026-12-07-01` and `AUTHOR-BACKUP-DESIGNATION-2026-12-07-02`.
 - Do not commit or push unless the Author explicitly authorizes that act.
 - Do not put private local paths into documents proposed for commit. Those paths stay in the local review record, which is not committed.
-- One component at a time. The directory name is `project01_ordered_units/`.
-- The first code slice is the mathematical core. No command-line program, no executable, and no shared infrastructure until a later authorization.
+- One component at a time. The PROJECT-01 directory name is `project01_ordered_units/`.
+- The first code slice is the mathematical core. No command-line program and no executable are authorized. The exact exchange in `machine_exchange/` is accepted and published. The process runner, the sorter, and PROJECT-02 are not authorized.
 - The standard library only, until the Author approves a dependency.
 - A passing test is not a proof. A numerical pass does not excuse a deviation from the approved pseudocode or flowchart.
 
@@ -56,7 +56,7 @@ The permanent procedure is [Design before code](docs/DEVELOPMENT.md#design-befor
 
 `FLOWCHART.md` is ChatGPT's independent reading of the governing statements. `CONSISTENCY.md` compares the README, the pseudocode, and the flowchart. Python follows the approved design and adds no mathematical behavior.
 
-The approved development sequence is: mathematical requirements from the README; commented pseudocode by Grok; independent flowcharts by ChatGPT; comparison and independent expected results; the Author's design approval; Python implementation by Grok; independent verification and acceptance. That sequence is complete for the PROJECT-01 mathematical core. The subsequent stage is named from original README §F.0 in [`docs/PUBLICATION_PROPOSAL.md`](docs/PUBLICATION_PROPOSAL.md). It is not started by this file.
+The approved development sequence is: mathematical requirements from the README; commented pseudocode by Grok; independent flowcharts by ChatGPT; comparison and independent expected results; the Author's design approval; Python implementation by Grok; independent verification and acceptance. That sequence is complete for the PROJECT-01 mathematical core and for the INFRA-01 exact exchange. This file does not authorize a runner, a sorter, or PROJECT-02.
 
 ## Independent review
 

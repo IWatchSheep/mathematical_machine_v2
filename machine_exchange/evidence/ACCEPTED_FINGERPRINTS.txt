@@ -1,0 +1,15 @@
+INFRA-01 accepted implementation
+Date: 2026-12-17
+Accepted archive: 221 entries, 532643 bytes
+SHA-256: 7da0395098743e6d0cc81fcc7e5f0a118a79d37676ca1813a1e25b5c7f42c3d3
+
+These digests are the bytes in that archive. Assignment 09 does not edit core.py or the five design documents. Each digest below matches that archive and the file on disk at acceptance registration.
+
+dfb54b018b35321e984bac577c3389cfc676bc0ae5a990774de2c3275ffb18b2  machine_exchange/core.py
+9de1b70d15b7fe1759b39bf64df3301e4065e8bfdcf5c0483d616b3487554f09  machine_exchange/design/REQUIREMENTS.md
+37f5242323b1112bb329ec3fa9034372193f2218b454cec6d99b775fee5edadd  machine_exchange/design/PSEUDOCODE.md
+eb3d432e117a2b56fba30a09ead0f40c74ac1da0109f778f077802adc2030e52  machine_exchange/design/FLOWCHART.md
+5c0d2053c835e6ceaa2553e5059eac55ad09e558bf20064b5671abe6e8257921  machine_exchange/design/CONSISTENCY.md
+1f4f557e065015616f54a14a7d4fffb63d6302489dc36db0ba85710d4e32c9bb  machine_exchange/design/EXPECTED_RESULTS.md
+
+The published blob of a CRLF working-tree file is that file with each CRLF reduced to LF. Those blob digests are in PUBLISHED_FINGERPRINTS.txt.

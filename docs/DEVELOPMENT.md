@@ -23,6 +23,8 @@ Dependencies import a finished component. They do not copy its body. PROJECT-01 
 
 Shared infrastructure for process execution and packaging is supporting engineering from the active plan. It is not an eleventh mathematical project, and it is not part of the first slice. The mathematical core is accepted before any command-line wrapper, executable, or shared codec. That sequencing is the engineering decision recorded as Q5.
 
+The mathematical core is published. The exact exchange in `machine_exchange/` is accepted and published. The safe process runner, the sorter, a command-line program, an executable, and PROJECT-02 are later components. This file does not authorize those later components.
+
 ## Design before code
 
 **Status: permanent procedure, stated by the Author and ChatGPT on 2026-12-16 and accepted by ChatGPT in the technical setup.** It applies to every Mathematical Machine V2 component. Grok writes the design and the later implementation. ChatGPT reviews the mathematics independently and constructs the flowchart. The Author approves the design, and later approves the component.
