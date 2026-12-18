@@ -1,0 +1,14 @@
+ED-25 original proposal fingerprints
+Accepted archive: 473 entries, 1429371 bytes, 5fb3758acdac33501a79392bc7d7f33c6bbf4bc7bd4dd8bc7fcdef69cc10db9f
+Date: 2026-12-18
+
+working_tree is the accepted byte string. blob is that byte string with each CRLF reduced to LF.
+The blob contains no CR. A byte string that matches neither digest is not this proposal.
+The five files were not edited. This file is not one of those five.
+
+working_tree_bytes working_tree_sha256 blob_bytes blob_sha256 path
+9854 d2de0e29959ff3621e9dd56c92584795e8476bee3d0cd8469bba7edadc6126ec 9733 9a209f92b5fb037bff75caf097366f7b5a0ed06746611cf78310b49d78c963da machine_sorter/design/amendments/ed-25/REQUIREMENTS.md
+5085 5bfde7de95da840efce06ed7e391d51e124a7821235467e59e1a8d79da88999e 4962 58bfcc2721c4ddc56c431597027667151ffb85ca1c9bfccd37a3bb1233af10c1 machine_sorter/design/amendments/ed-25/PSEUDOCODE.md
+4081 6b1df851a0a422d013826a27b1cc02ab382324c43d26c83417cb15b444bbf4f8 4019 0835f090f0db6f63225249036ea14ab8e2e5db4dd9b65d2344ef828c7b8ea94d machine_sorter/design/amendments/ed-25/EXPECTED_RESULTS.md
+1396 506187a14d231bad9f1ec83bfb97a38209e25508a79dc49bce60f682728b268c 1381 5212527401409c51be9340f966a4ca1a19bb6a8576151796906b2261a4887a2a machine_sorter/design/amendments/ed-25/CONSISTENCY.md
+1966 6936584ab43eb05e5e67aa6d67853394fbf25095e11a5ba0136e844c97524aa6 1925 594c2a1779a89446821c0af7aaad049a3c607cf88e53b400e35ac012c9ba576a machine_sorter/design/amendments/ed-25/FLOWCHART_COMPARISON.md

@@ -1,0 +1,50 @@
+explicit corpus 38
+.............................................................................................
+----------------------------------------------------------------------
+Ran 93 tests in 5.295s
+
+OK
+total distinct checked source payloads 42
+PASS count-rules 2afb7924e40cb754e89c7af6421aeac4330f011b87717cc4633b7efa34b6661f
+PASS count-arch 4cc817ccdc2ad9b7f1ed548b334aed2bcb8c154dd56304446f1fb9d0ce9b95f4
+PASS chain-rules 86af996baa063eb09366cf35d60f29d34f659e78c8c591654bc5c3087c5628f4
+PASS chain-arch c13e041fd96aace5477605e38c6cb32ea27ef1e46b0a2a1141a8e6dc2b886884
+PASS sound-rules 239519913971a5a9623e7513181e1ce734ada90d2492c24214083e30e867f7ee
+PASS sound-arch b302adb5ce8bd945babe6e40458ae92c1cce470901c5dce1a2adf861a4898c64
+PASS fit-rows-rules e900c71e8b8ab7ea6dce2dfbdc81d33d187e3c200d75f441e0aad11f10e85839
+PASS fit-rows-arch c5fd584a0b12ea70c5fbf5729e70e54681d120b391d1742124fdaf3341e13e08
+PASS boundary-rules f2f5d96919905823da94a41c95ac97b7b8284d5d770491d26ea7bf73560db8c7
+PASS boundary-arch bbaf8d9f150850f26060fed9552762e2b92ee6eca97a7db62866dd8450f9d21f
+PASS edge-table-rules 9e424c38f748fb34b7951de148a2f12f5f803a2440e289e0bc8ca9433a51346b
+PASS edge-table-arch 811d1a7cf256bc2abbd13697877577f04cbc13d965836ca56e2cd9c8edfcccc0
+PASS terminal-rules 002c9f152bd3e915e0f43e5447bfe2d5a3a3f2a586d2a860c4a1c98531f61be4
+PASS terminal-arch df54f6bc1d22463fbb1ac4655ca111ea31f7ad9b3cef62671792ef779ced764b
+PASS lattice-rules e2882e2d10dc43fa3ac25bdb20c6b99ccf9b72dc4100ec084816c8fbbf4aa239
+PASS lattice-arch 4a99350d52cc9dc1cee0f53c4347ec88d28c5ca4d2dee57f7b557a1bbea7f258
+PASS lattice-max-2-rules b824f8ed46d973de5bbc2b4801a6507569649c78b2112bec8c2c2393f848f285
+PASS lattice-max-2-arch 0e2dc11639f6c696103933f9b6977557999c2fcb8df8e6f8a653cb589604ecdb
+PASS group-rules 2ee2a6635faaeeeb0017d8bddc05863b4ddceb8727a6666fe2bd157f1f346064
+PASS group-arch 1d46a75a9e86c9376be50754ec509084df0a640a0b73dd287c30f5a855a7d383
+PASS optional-table-rules 1c6c2d7685341cfae53bb041c19feb2a5502a34d46f50d35427e1ef2b89efa0a
+PASS optional-table-arch 42a7d2d542164f4a17972c483815024f1b5071a4baad89884be8824cf44a6882
+PASS route-rules ff52d4543d5b7cdaf9aed0cc456b2cde5df0edab7ffdd7423b752c4c5e91b246
+PASS route-arch 046773d2adce2be7f1a12eaee89cb9c86136a27cc8647d976b2da5d8f243e6f2
+PASS fixture-io-rules a09c6c209de0bea7656e793476f6839026b0ec9240bbe1bc575741713f3369a6
+PASS fixture-io-arch a45452daf08dd9e690b778a100f519ceb53c7f7bc5059f2561ffe7b9d4256ad6
+PASS i04-rules fef7dee7251901568329ff63348cd5638e68049e3c79e456ecfe2f7bd2f52e4e
+PASS i04-arch de484593d7b77ec6a33a6c0c57c7571cfc4bd3e82f4d2926a42e2854b3b288e8
+PASS fit-set-rules 978f09fade6015a38a4dfe3e465307bfc3f0b759bac48efe06ea9caec4d243da
+PASS fit-set-arch 066c99a315b1a614a1d8ce4accf63c6d59ab050d84afd7e763283d2830b1b830
+PASS class-rules e1fa5e672bfb94e31eec0e750de209eebc333050744d4b6a0445d649e1d0802d
+PASS class-arch b03e496436e04cccc38535d40534afe2d107c9596efef5206eda895bfd7ab2c8
+PASS mark-rules 664f757e272f4ead58eb0cada9369d1902dd735d4013c77ab23abe2de12ebf37
+PASS mark-arch e4935e3f2b9e3bbd829c4be61c71436713f399513f891edd200570ee49afd48d
+PASS mixed-rules 997aa22a8100208169aff64e5afc45e4b499c564edf6fba51090032ef31a873e
+PASS mixed-arch 741536c875b9c6ad9574ea30ea4025e40dcd30a10290f007709959aadee107f8
+PASS meta-rules 4142da6619052314e85a082d4e830f9dbf759e4cba528ec00113ab7433fd6775
+PASS meta-arch 53b632eb3e67ab9868ad602ca385f09898c1c49fd06c24e6f1214aa5932b0ca7
+PASS observed-1aedaf822e13 1aedaf822e1348adec71b2461311407ee0bbd45a4b0f759bc43a9e829310099f
+PASS observed-c0bffb3a5ba4 c0bffb3a5ba4458e6694fed9312072cc8bffd4a973d675048ea17eebaa0ff39a
+PASS observed-2e3900bc5d7e 2e3900bc5d7e7f84411e94728a2f479a2e09eff8e6c46c62a84b0eb2765f9acb
+PASS observed-2c8898d94663 2c8898d946637ecedadaa0160d30884b2c034346b40c1bf889ba004d98129ae5
+all 42 payloads independently equal
