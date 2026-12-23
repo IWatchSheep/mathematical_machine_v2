@@ -1,6 +1,6 @@
 # Repository layout
 
-**Status: the PROJECT-01 core is published as commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`, and the reproducibility correction is commit `5840e1a9927460993178adb9d2cbfa02b7cfff4b`.** That first commit's file list is [`PUBLICATION_PROPOSAL.md`](PUBLICATION_PROPOSAL.md). The INFRA-01 exact exchange is accepted and published. Its file list is [`INFRA_01_PUBLICATION.md`](INFRA_01_PUBLICATION.md). The INFRA-02 process runner is accepted and published. Its file list is [`INFRA_02_PUBLICATION.md`](INFRA_02_PUBLICATION.md). The Author approved the Assignment 14 amendment and authorized the INFRA-03 implementation on 2026-12-17. Assignment 14C corrects the direct-edge and contribution-kind boundaries from the Assignment 14B review. The Author approved the ED-25 amendment, including the four engineering clarifications, and authorized Assignment 14D on 2026-12-18. On 2026-12-18 ChatGPT recommended acceptance of the INFRA-03 implementation, archive 473 entries, 1,429,371 bytes, SHA-256 `5fb3758acdac33501a79392bc7d7f33c6bbf4bc7bd4dd8bc7fcdef69cc10db9f`, and the Author accepted it. Publication is proposed from parent `59ab6b891e69b81302906a5c113db6144f41e15d` and is not yet a commit. PROJECT-10 is not started. This file does not authorize a commit, a push, or PROJECT-02.
+**Status: the PROJECT-01 core is published as commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`, and the reproducibility correction is commit `5840e1a9927460993178adb9d2cbfa02b7cfff4b`.** That first commit's file list is [`PUBLICATION_PROPOSAL.md`](PUBLICATION_PROPOSAL.md). The INFRA-01 exact exchange is accepted and published. Its file list is [`INFRA_01_PUBLICATION.md`](INFRA_01_PUBLICATION.md). The INFRA-02 process runner is accepted and published. Its file list is [`INFRA_02_PUBLICATION.md`](INFRA_02_PUBLICATION.md). The Author approved the Assignment 14 amendment and authorized the INFRA-03 implementation on 2026-12-17. Assignment 14C corrects the direct-edge and contribution-kind boundaries from the Assignment 14B review. The Author approved the ED-25 amendment, including the four engineering clarifications, and authorized Assignment 14D on 2026-12-18. On 2026-12-18 ChatGPT recommended acceptance of the INFRA-03 implementation, archive 473 entries, 1,429,371 bytes, SHA-256 `5fb3758acdac33501a79392bc7d7f33c6bbf4bc7bd4dd8bc7fcdef69cc10db9f`, and the Author accepted it. INFRA-03 is published as commit `1f4160b6feecd831975e5ad2f7a2c68d187f3f50`, parent `59ab6b891e69b81302906a5c113db6144f41e15d`, tree `41670119748be61c330b94569e29c3f6242c0050`. ChatGPT independently confirmed that publication. On 2026-12-22 the Author authorized Assignment 16, the PROJECT-10 design, Assignment 16A, the design revision, Assignment 16B, the contract closure, and Assignment 16C, the final design corrections. On the same day the Author accepted the PROJECT-10 design, including ChatGPT's two binding implementation clarifications, and authorized Assignment 17, the PROJECT-10 coordinator implementation. On 2026-12-22 the Author authorized Assignment 17A, the PROJECT-10 implementation corrections. On 2026-12-22 the Author authorized Assignment 17B, the comprehensive trusted-anchor correction. On 2026-12-22 the Author authorized Assignment 17C, the final trusted-anchor boundary corrections. On 2026-12-22 ChatGPT recommended technical acceptance of the PROJECT-10 Integrated Coordinator implementation as the reviewed fixture-verified coordinator, archive 914 entries, 2,967,332 bytes, SHA-256 `b830cf5f356ee5175cbd5ea79df518cfba7b547bfc0caba920a44c92e9157bd2`. The Author accepted that implementation the same day and authorized Assignment 18, the acceptance and publication proposal. Publication is proposed and is not yet a commit. Fixture verification is not real integration. This file does not authorize a commit, a push, or PROJECT-02.
 
 ## What is here now
 
@@ -19,6 +19,8 @@ docs/
   PUBLICATION_PROPOSAL.md
   INFRA_01_PUBLICATION.md
   INFRA_02_PUBLICATION.md
+  INFRA_03_PUBLICATION.md
+  PROJECT_10_PUBLICATION.md
 reference/
   GOVERNING_SOURCES.md
   INFRA_01_GOVERNING_PASSAGES.md
@@ -28,6 +30,36 @@ reference/
   ROADMAP.md
   INFRA_02_GOVERNING_PASSAGES.md
   INFRA_03_GOVERNING_PASSAGES.md
+  PROJECT_10_GOVERNING_PASSAGES.md
+project10_integration/
+  design/
+    REQUIREMENTS.md
+    PSEUDOCODE.md
+    FLOWCHART.md
+    CONSISTENCY.md
+    EXPECTED_RESULTS.md
+    INDEPENDENT_EXPECTATIONS.md
+    PROGRESSIVE_VERIFICATION.md
+    CONTAINER.md
+    FINGERPRINTS.md
+    data/
+    previous/
+  __init__.py
+  records.py
+  config.py
+  registry.py
+  schedule.py
+  route_stage.py
+  invoke.py
+  verify.py
+  report.py
+  recover.py
+  coordinator.py
+  INTERFACE.md
+  TRACEABILITY.md
+  COMPLETION_RECORD.md
+  evidence/
+  tests/
 machine_sorter/
   design/
     REQUIREMENTS.md
@@ -111,8 +143,8 @@ There is no executable and no command-line program.
 
 The directory name is an engineering label for PROJECT-01, whose subject is ordered units. No file from the original implementation is copied into it.
 
-The exact exchange and the process runner are accepted and published. The runner design was frozen before the Python. `FLOWCHART.md` begins with ChatGPT's independent diagrams. The Assignment 10A, 10B, and 11 revisions are recorded after them. The INFRA-03 design is frozen in `machine_sorter/design/`. `FLOWCHART.md` and `CONSISTENCY.md` begin with ChatGPT's independent text. The Author accepted the implementation on 2026-12-18. Publication is proposed and is not yet a commit. An executable appears only when the Author authorizes that stage.
+The exact exchange and the process runner are accepted and published. The runner design was frozen before the Python. `FLOWCHART.md` begins with ChatGPT's independent diagrams. The Assignment 10A, 10B, and 11 revisions are recorded after them. The INFRA-03 design is frozen in `machine_sorter/design/`. `FLOWCHART.md` and `CONSISTENCY.md` begin with ChatGPT's independent text. The Author accepted the implementation on 2026-12-18. It is published as commit `1f4160b6feecd831975e5ad2f7a2c68d187f3f50`. The approved PROJECT-10 design is in `project10_integration/design/`. `FLOWCHART.md` begins with ChatGPT's independent diagrams. `CONSISTENCY.md` begins with ChatGPT's independent review. Assignment 16A, 16B, 16C, and 17 notes are appended after those original bytes. Assignment 17 implements the coordinator library in `project10_integration/`. Assignment 17A corrects that implementation. Assignment 17B corrects the trusted-anchor boundary of that implementation. Assignment 17C corrects the remaining trusted-anchor boundary of that implementation. On 2026-12-22 ChatGPT recommended technical acceptance of that fixture-verified coordinator, and the Author accepted it and authorized Assignment 18. Publication is proposed and is not yet a commit. Fixture verification is not real integration. An executable appears only when the Author authorizes that stage.
 
 ## Commit
 
-The published PROJECT-01 commit is `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`, the forty-three-file list in [`PUBLICATION_PROPOSAL.md`](PUBLICATION_PROPOSAL.md). The INFRA-01 publication is the commit that adds `machine_exchange/`. Its parent is `5840e1a9927460993178adb9d2cbfa02b7cfff4b`, and its file list is [`INFRA_01_PUBLICATION.md`](INFRA_01_PUBLICATION.md). `review/` and zip archives are not in either commit. Private local paths are not written in `docs/`, `reference/`, `machine_exchange/`, or `project01_ordered_units/`. The acceptance fingerprints and the published blob fingerprints for the exchange are in `machine_exchange/evidence/`. The process runner publication is the commit that adds `machine_runner/`. Its parent is `c7d63887af2b6ad21c2684f767e96224d0cd72c5`, and its file list is [`INFRA_02_PUBLICATION.md`](INFRA_02_PUBLICATION.md). The acceptance fingerprints and the published blob fingerprints for the runner are in `machine_runner/evidence/`. The Author accepted the INFRA-03 implementation on 2026-12-18. Publication is proposed and is not yet a commit. The proposed file list is [`INFRA_03_PUBLICATION.md`](INFRA_03_PUBLICATION.md). PROJECT-10 is not started. This file does not authorize a commit, a push, or PROJECT-02.
+The published PROJECT-01 commit is `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`, the forty-three-file list in [`PUBLICATION_PROPOSAL.md`](PUBLICATION_PROPOSAL.md). The INFRA-01 publication is the commit that adds `machine_exchange/`. Its parent is `5840e1a9927460993178adb9d2cbfa02b7cfff4b`, and its file list is [`INFRA_01_PUBLICATION.md`](INFRA_01_PUBLICATION.md). `review/` and zip archives are not in either commit. Private local paths are not written in `docs/`, `reference/`, `machine_exchange/`, or `project01_ordered_units/`. The acceptance fingerprints and the published blob fingerprints for the exchange are in `machine_exchange/evidence/`. The process runner publication is the commit that adds `machine_runner/`. Its parent is `c7d63887af2b6ad21c2684f767e96224d0cd72c5`, and its file list is [`INFRA_02_PUBLICATION.md`](INFRA_02_PUBLICATION.md). The acceptance fingerprints and the published blob fingerprints for the runner are in `machine_runner/evidence/`. The Author accepted the INFRA-03 implementation on 2026-12-18. It is published as commit `1f4160b6feecd831975e5ad2f7a2c68d187f3f50`. The publication file list is [`INFRA_03_PUBLICATION.md`](INFRA_03_PUBLICATION.md). That publication file is a historical snapshot of the proposal and is not rewritten. On 2026-12-22 the Author authorized Assignment 16, the PROJECT-10 design, Assignment 16A, the design revision, Assignment 16B, the contract closure, and Assignment 16C, the final design corrections. On the same day the Author accepted the PROJECT-10 design, including ChatGPT's two binding implementation clarifications, and authorized Assignment 17, the PROJECT-10 coordinator implementation. On 2026-12-22 the Author authorized Assignment 17A, the PROJECT-10 implementation corrections. On 2026-12-22 the Author authorized Assignment 17B, the comprehensive trusted-anchor correction. On 2026-12-22 the Author authorized Assignment 17C, the final trusted-anchor boundary corrections. On 2026-12-22 ChatGPT recommended technical acceptance of the PROJECT-10 Integrated Coordinator implementation as the reviewed fixture-verified coordinator, archive 914 entries, 2,967,332 bytes, SHA-256 `b830cf5f356ee5175cbd5ea79df518cfba7b547bfc0caba920a44c92e9157bd2`. The Author accepted that implementation the same day and authorized Assignment 18, the acceptance and publication proposal. Publication is proposed and is not yet a commit. Fixture verification is not real integration. This file does not authorize a commit, a push, or PROJECT-02.

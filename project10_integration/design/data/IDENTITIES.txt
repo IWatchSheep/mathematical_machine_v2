@@ -1,0 +1,60 @@
+Assignment 16C design-data identities
+
+097581baef26b9c2f3bf2ecaf6a2116f4ee60bda77c56652ca56f1997676f0ee  15029  p10.coordinator.rules.json
+5bec183fee5864f41f6fc808ed8e8ccb26090647687e736db2964bcf802cfc79  14980  p10.coordinator.architecture.json
+82bd2d727f4fba05b62129c22d0aa1e417e5a7b2f5c069b0bf8bd866b4810f8c  14188  p10-test.rules.json
+4c4f1f8a0404a9a528c03f8a394cf4a86ff85face189ecd9ec67a845a8fc8624  14160  p10-test.architecture.json
+ae399fa8b2f519e935ffa15b94680ee02afa582311b0c4a6db19a851572bb133  6196  p10.planned-inventory.json
+db81af5f5e6d72daff0848eec54070cc0dc51ea0d6e8d6c14b2a739c2ec88bc2  3258  T01.MachineRequest.json
+db81af5f5e6d72daff0848eec54070cc0dc51ea0d6e8d6c14b2a739c2ec88bc2  3258  T01.MachineRequest.sorted.json
+0a564f4996abf8a247d9fa8acb7b05f26f3e7dc9267cf47ea24b487fd9d63b45  1009  F1.subset.MachineRequest.json
+0a564f4996abf8a247d9fa8acb7b05f26f3e7dc9267cf47ea24b487fd9d63b45  1009  F1.subset.MachineRequest.sorted.json
+d945fff690dfce37c5f272453190ec1ee69ee43ffcf1abe647984ddf8f965eb7  809  T05.MachineRequest.json
+d945fff690dfce37c5f272453190ec1ee69ee43ffcf1abe647984ddf8f965eb7  809  T05.MachineRequest.sorted.json
+7c12440888d48b61b5a4df58764213b357d0a8003414a0344513eb34ac5fd1bc  145  F1.ARequest.json
+7c12440888d48b61b5a4df58764213b357d0a8003414a0344513eb34ac5fd1bc  145  F1.ARequest.sorted.json
+c57ca93aad04df1728613cd781c043c172c750e4138d2cb1348737e7d3dc9b2c  145  F1.DRequest.json
+c57ca93aad04df1728613cd781c043c172c750e4138d2cb1348737e7d3dc9b2c  145  F1.DRequest.sorted.json
+ed9369fed48cef3fca25ff211d66c566ede9ac7417fb707a4670b89e3781dba7  145  F1.ORequest.json
+ed9369fed48cef3fca25ff211d66c566ede9ac7417fb707a4670b89e3781dba7  145  F1.ORequest.sorted.json
+89c9689b33620da0c316bc635a5bdcd7199c1bebacf8ada127c1212ebdae39c3  202  F1.AResult.ok.json
+89c9689b33620da0c316bc635a5bdcd7199c1bebacf8ada127c1212ebdae39c3  202  F1.AResult.ok.sorted.json
+3ab226a356870792983f6587be9ce0803ada469221e0370092dbc11066118930  206  F1.AResult.absent.json
+3ab226a356870792983f6587be9ce0803ada469221e0370092dbc11066118930  206  F1.AResult.absent.sorted.json
+8ed5f332b4ebc006144b0fffd663a6ae2b7dd66521cccd50095657b8523910e7  1041  F1.BRequest.assembled.json
+6dd6e901d87fc8a5c8618b2f4550541393d5e94227eec34f80375392acb92b16  1050  F1.ORequest.assembled.present.json
+ed9369fed48cef3fca25ff211d66c566ede9ac7417fb707a4670b89e3781dba7  145  F1.ORequest.assembled.absent.json
+401461816b81ab0074193f729c10d6c14e4de6f399b339edc9580a469878d91f  146  F2.ARequest.json
+401461816b81ab0074193f729c10d6c14e4de6f399b339edc9580a469878d91f  146  F2.ARequest.sorted.json
+752b7b27fb67ea00751dea945080c9c3b1d1c1ef30997d251013c7f01599153d  1879  T28.MachineRequest.json
+752b7b27fb67ea00751dea945080c9c3b1d1c1ef30997d251013c7f01599153d  1879  T28.MachineRequest.sorted.json
+cf3d8481ba6bc9dd34d69143a8072284c9b93af0ddce0572d9569c3129a64b6a  2521  T01.MachineReport.json
+cf3d8481ba6bc9dd34d69143a8072284c9b93af0ddce0572d9569c3129a64b6a  2521  T01.MachineReport.sorted.json
+
+CHECK coordinator passed=True type=CheckReport
+CHECK test passed=True type=CheckReport
+INVENTORY trusted=ae399fa8b2f519e935ffa15b94680ee02afa582311b0c4a6db19a851572bb133 mutated_differs=True
+SORT T01 accepted=True type=SortOutcome
+DECODE bare schema type=RegistryFault
+DECODE registry_for MachineRequest type=Document
+DECODE registry_for MachineReport of request type=Rejection
+SORT subset accepted=True type=SortOutcome
+SORT T05 accepted=True type=SortOutcome
+SORT ARequest accepted=True
+SORT DRequest accepted=True
+TAG/SORT ORequest accepted=True
+SORT AResult.ok accepted=True
+SORT AResult.absent accepted=True
+ROUTE E-AB ok outcome=routed complete=True
+ROUTE E-AB absent outcome=blocked complete=False
+ASSEMBLE BRequest accepted=True type=SortOutcome complete_attr=False
+ROUTE E-AO ok outcome=routed complete=True
+ROUTE E-AO absent outcome=blocked complete=False
+ASSEMBLE ORequest present accepted=True type=SortOutcome
+ORequest present seed=7 token_rows=1
+ASSEMBLE ORequest absent accepted=True type=SortOutcome
+ORequest absent seed=7 token_present=False
+SORT F2.ARequest accepted=True
+SORT T28 accepted=True type=SortOutcome
+SORT T01.MachineReport accepted=True
+DECODE registry_for MachineReport type=Document

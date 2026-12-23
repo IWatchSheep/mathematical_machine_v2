@@ -1,0 +1,41 @@
+Assignment 16B design-data identities
+
+097581baef26b9c2f3bf2ecaf6a2116f4ee60bda77c56652ca56f1997676f0ee  15029  p10.coordinator.rules.json
+5bec183fee5864f41f6fc808ed8e8ccb26090647687e736db2964bcf802cfc79  14980  p10.coordinator.architecture.json
+82bd2d727f4fba05b62129c22d0aa1e417e5a7b2f5c069b0bf8bd866b4810f8c  14188  p10-test.rules.json
+4c4f1f8a0404a9a528c03f8a394cf4a86ff85face189ecd9ec67a845a8fc8624  14160  p10-test.architecture.json
+6407bfa15270dc07a217265ae2ab9af4a0ca4856562bdaabde374ca1c1612b72  4569  p10.planned-inventory.json
+4cbed8b39f4810c6780bac9ca18fa3491f063b5780e059364aa37aaef9a1a527  2845  T01.MachineRequest.json
+4cbed8b39f4810c6780bac9ca18fa3491f063b5780e059364aa37aaef9a1a527  2845  T01.MachineRequest.sorted.json
+0a564f4996abf8a247d9fa8acb7b05f26f3e7dc9267cf47ea24b487fd9d63b45  1009  F1.subset.MachineRequest.json
+0a564f4996abf8a247d9fa8acb7b05f26f3e7dc9267cf47ea24b487fd9d63b45  1009  F1.subset.MachineRequest.sorted.json
+7c12440888d48b61b5a4df58764213b357d0a8003414a0344513eb34ac5fd1bc  145  F1.ARequest.json
+7c12440888d48b61b5a4df58764213b357d0a8003414a0344513eb34ac5fd1bc  145  F1.ARequest.sorted.json
+c57ca93aad04df1728613cd781c043c172c750e4138d2cb1348737e7d3dc9b2c  145  F1.DRequest.json
+c57ca93aad04df1728613cd781c043c172c750e4138d2cb1348737e7d3dc9b2c  145  F1.DRequest.sorted.json
+89c9689b33620da0c316bc635a5bdcd7199c1bebacf8ada127c1212ebdae39c3  202  F1.AResult.ok.json
+89c9689b33620da0c316bc635a5bdcd7199c1bebacf8ada127c1212ebdae39c3  202  F1.AResult.ok.sorted.json
+3ab226a356870792983f6587be9ce0803ada469221e0370092dbc11066118930  206  F1.AResult.absent.json
+3ab226a356870792983f6587be9ce0803ada469221e0370092dbc11066118930  206  F1.AResult.absent.sorted.json
+8ed5f332b4ebc006144b0fffd663a6ae2b7dd66521cccd50095657b8523910e7  1041  F1.BRequest.assembled.json
+401461816b81ab0074193f729c10d6c14e4de6f399b339edc9580a469878d91f  146  F2.ARequest.json
+401461816b81ab0074193f729c10d6c14e4de6f399b339edc9580a469878d91f  146  F2.ARequest.sorted.json
+fadab25e9a6857c8663f74006d00ceffdaa09e1be525f5599ad3c7073fa1c8a7  1754  T28.MachineRequest.json
+fadab25e9a6857c8663f74006d00ceffdaa09e1be525f5599ad3c7073fa1c8a7  1754  T28.MachineRequest.sorted.json
+c501f19d6ebaddd9191e6c10dcace3558f6e9d87aa85d0fd7c0ac19b99e9d3c6  2340  T01.MachineReport.json
+c501f19d6ebaddd9191e6c10dcace3558f6e9d87aa85d0fd7c0ac19b99e9d3c6  2340  T01.MachineReport.sorted.json
+
+CHECK coordinator passed=True type=CheckReport
+CHECK test passed=True type=CheckReport
+SORT T01 accepted=True type=SortOutcome
+SORT subset accepted=True type=SortOutcome
+SORT ARequest accepted=True
+SORT DRequest accepted=True
+SORT AResult.ok accepted=True
+SORT AResult.absent accepted=True
+ROUTE E-AB ok outcome=routed complete=True
+ROUTE E-AB absent outcome=blocked complete=False
+ASSEMBLE BRequest accepted=True type=SortOutcome complete_attr=False
+SORT F2.ARequest accepted=True
+SORT T28 accepted=True
+SORT T01.MachineReport accepted=True
