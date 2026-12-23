@@ -1,0 +1,1 @@
+{"format":"machine_exchange","format_version":"1.0.0","payload":{"chains":[{"chain_id":"k3","cuts":[3,6,9],"n":12,"type":"Chain"},{"chain_id":"k4","cuts":[4,8],"n":12,"type":"Chain"}],"pairs":[{"a_chain_id":"k4","b_chain_id":"k3","pair_id":"p12","type":"ChainPair"}],"type":"JoinMeetRequest"},"schema":"project01.io","schema_version":"1.0.0"}

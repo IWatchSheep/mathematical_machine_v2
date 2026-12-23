@@ -1,0 +1,1 @@
+{"format":"machine_exchange","format_version":"1.0.0","payload":{"refinements":[{"a_refines_b":true,"b_refines_a":false,"pair_id":"p1","type":"Refinement"}],"type":"RefineResult"},"schema":"project01.io","schema_version":"1.0.0"}

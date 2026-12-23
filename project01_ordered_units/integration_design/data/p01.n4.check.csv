@@ -1,0 +1,12 @@
+step,check,record,table,key,column,rule_id,expected,actual,reason
+1,S.K1,,,,,,,pass,
+2,S.K2,,,,,,,pass,
+3,S.K3,,,,,,,pass,
+4,S.K4,,,,,,,pass,
+5,S.K5,,,,,,,pass,
+6,S.K6,,,,,,,pass,
+7,S.K7,,,,,,,pass,
+8,S.K8,,,,,,,pass,
+9,S.K9,,,,,,,pass,
+10,S.K10,,,,,,,pass,
+11,S.K11,,,,,,,pass,

@@ -1,0 +1,1 @@
+{"format":"machine_exchange","format_version":"1.0.0","payload":{"chains":[{"chain_id":"c.4.2","cuts":[2],"n":4,"type":"Chain"}],"type":"DescribeRequest"},"schema":"project01.io","schema_version":"1.0.0"}
