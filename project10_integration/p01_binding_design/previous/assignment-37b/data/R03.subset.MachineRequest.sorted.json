@@ -1,0 +1,1 @@
+{"format":"machine_exchange","format_version":"1.0.0","payload":{"edges":"ae399fa8b2f519e935ffa15b94680ee02afa582311b0c4a6db19a851572bb133","fixtures":[],"plan":[{"command":"count","component":"P01","fixture_id":"real","stage_id":"P01.count","type":"StagePlan"}],"requirements":[],"type":"MachineRequest"},"schema":"p10.coordinator.schema","schema_version":"1.0.0"}

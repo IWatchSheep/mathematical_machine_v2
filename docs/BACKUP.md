@@ -1,6 +1,25 @@
 # Backup arrangements
 
-**Status: arrangement for review.** This setup creates no backup copy of an artifact. It does not write to either permanent backup.
+**Status, 2026-12-27.** The next section is the current state. The sections under "Historical setup text" were written on 2026-12-16, before any executable existed. They are kept as a record, and their present tense describes that date.
+
+## Current state
+
+**Accepted implementation and executable.** The PROJECT-01 v1.0.0 executable is built, and native `P01.count` for `n = 6` is accepted. The record is [`PROJECT_10_P01_COUNT_INTEGRATION.md`](PROJECT_10_P01_COUNT_INTEGRATION.md). The executable is in ignored `dist/`. Git does not store it, so a commit or a push does not back it up.
+
+**Designations.** A designation names a physical device. A drive letter is not an identity, because it changes when a device moves.
+
+| Designation | Content | Device | State on 2026-12-27 |
+|---|---|---|---|
+| `AUTHOR-BACKUP-DESIGNATION-2026-12-07-01` | Original Mathematical Machine | USB device with the label `BACKUPS` | Located and verified |
+| `AUTHOR-BACKUP-DESIGNATION-2026-12-07-02` | Original Mathematical Machine | Internal SATA disk of an earlier computer | Unresolved. The disk is not connected |
+| `AUTHOR-V2-BACKUP-DESIGNATION-2026-12-24-03` | PROJECT-01 v1.0.0 of this repository | Internal drive of this computer | Verified |
+| `AUTHOR-V2-BACKUP-DESIGNATION-2026-12-24-04` | PROJECT-01 v1.0.0 of this repository | USB device with the label `BACKUPS` | Verified |
+
+Earlier local records of this repository exchanged designations 01 and 02. The table is the corrected identification. Designation 02 is not retired, replaced, or reassigned. That needs the Author's separate approval. Other copies of designation 01 do not take its place.
+
+**Backups of this repository.** On 2026-12-27 the Author authorized two new external backups of the complete repository, one on the `BACKUPS` USB device and one on a second external drive. They are separate from every designation above, and they have no designation id. Their verification is in the local review record for Assignment 41. An existing backup is not overwritten or changed. A later state needs a new folder and the Author's authorization.
+
+# Historical setup text, 2026-12-16
 
 ## What is already preserved
 

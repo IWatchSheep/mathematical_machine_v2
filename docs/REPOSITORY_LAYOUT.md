@@ -139,7 +139,7 @@ The working copy also has a gitignored `review/` directory. It holds assignment 
 
 The PyCharm sample `main.py` is absent. The virtual environment and IDE metadata were already in place and are left as the Author set them. `.venv/` and `.idea/` are ignored by git.
 
-There is no executable and no command-line program.
+`docs/PROJECT_10_P01_COUNT_INTEGRATION.md` records the accepted native `P01.count` integration for `n = 6`. The approved executable is in ignored `dist/` and is not a committed file.
 
 The directory name is an engineering label for PROJECT-01, whose subject is ordered units. No file from the original implementation is copied into it.
 

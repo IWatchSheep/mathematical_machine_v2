@@ -105,7 +105,14 @@ def _inventory_commands(opened):
     return commands, edges
 
 
-def bind_stage_plan(opened, payload, fixtures):
+def bind_stage_plan(opened, payload, fixtures, decision=None):
+    """Bind the plan. ``decision`` is the normalized real availability, if any.
+
+    With a decision, the availability table is not read here. P01.count is then
+    source-free and pinned, and every other real stage is unavailable, so no
+    contributor is missing. Without one, the accepted lookup is unchanged.
+    """
+
     plan = list(_rows(payload, "plan"))
     requirements = list(_rows(payload, "requirements"))
     if not plan:
@@ -190,14 +197,16 @@ def bind_stage_plan(opened, payload, fixtures):
         fixture_bundles.setdefault(fixture_id, set()).add(bundle)
     availability = opened.config["availability"]
     for row in plan:
-        command_key = (row["component"], row["command"], opened.config["mode"])
-        state = availability.get(command_key) or availability.get(
-            (row["component"], row["command"])
-        )
-        available = (
-            (opened.config["mode"] == "real" and state == "integrated")
-            or (opened.config["mode"] == "fixture" and state == "fixture-only")
-        )
+        available = False
+        if decision is None:
+            command_key = (row["component"], row["command"], opened.config["mode"])
+            state = availability.get(command_key) or availability.get(
+                (row["component"], row["command"])
+            )
+            available = (
+                (opened.config["mode"] == "real" and state == "integrated")
+                or (opened.config["mode"] == "fixture" and state == "fixture-only")
+            )
         applicable = []
         if opened.config["mode"] == "real":
             for edge in opened.inventory.get("carrying_edges", []):
@@ -261,7 +270,25 @@ def _availability(opened, stage):
     return "proceed", None
 
 
+def _real_dispatch(config):
+    """The normalized decision for real mode, or None for the accepted path."""
+
+    if type(config) is not dict or "availability" not in config:
+        return None
+    mode = config.get("mode")
+    if type(mode) is not str or mode != "real":
+        return None
+    from project10_integration.real_config import normalize_real_availability
+    return normalize_real_availability(config["availability"])
+
+
 def run_machine(request_bytes, config):
+    decision = _real_dispatch(config)
+    if type(decision) is ConfigurationRefusal:
+        return decision
+    if decision == "bound":
+        from project10_integration.real_count import run_bound
+        return run_bound(request_bytes, config, decision)
     opened = open_configuration(config)
     if type(opened) is ConfigurationRefusal:
         return opened
