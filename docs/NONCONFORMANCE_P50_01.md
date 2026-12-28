@@ -60,7 +60,7 @@ Nothing was reconstructed. The copies are in the Assignment 51 review archive, n
 
 **In force, by the Author's decision:** an unexpected discrepancy requires an immediate stop, and the Author's explicit authorization before work resumes. This holds even if no process was started.
 
-**Proposed for review scripts. Not in force until the Author approves them:**
+**Also in force, for review scripts.** This record first proposed them. The Author approved all six on 2026-12-28. The approval authorizes no native run and no implementation of these rules:
 
 1. Every rehearsal, preflight, and run writes a new record with a unique name. The file is created exclusively, so that no attempt can overwrite another.
 2. Each record begins with the SHA-256 of the script that writes it.

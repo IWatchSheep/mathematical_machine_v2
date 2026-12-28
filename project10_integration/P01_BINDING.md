@@ -1,6 +1,6 @@
 # Real-mode P01.count binding: interface and traceability
 
-**Status: accepted on 2026-12-27 for `P01.count`, `n = 6` only.** This is the Assignment 38 implementation with the Assignment 38A corrections. Assignment 39 verified it with two native launches. The record is [`../docs/PROJECT_10_P01_COUNT_INTEGRATION.md`](../docs/PROJECT_10_P01_COUNT_INTEGRATION.md). PROJECT-10 is not complete. The approved design is [`p01_binding_design/`](p01_binding_design/). Controlled stand-ins are not a live native run. A passing test is not a proof.
+**Status: accepted on 2026-12-27 for `P01.count`, `n = 6` only.** This is the Assignment 38 implementation with the Assignment 38A corrections. Assignment 39 verified it with two native launches. The record is [`../docs/PROJECT_10_P01_COUNT_INTEGRATION.md`](../docs/PROJECT_10_P01_COUNT_INTEGRATION.md). The later acceptance for `n` = 1, 4, and 12 has its own record, [`../docs/PROJECT_10_P01_COUNT_EXTENSION.md`](../docs/PROJECT_10_P01_COUNT_EXTENSION.md). PROJECT-10 is not complete. The approved design is [`p01_binding_design/`](p01_binding_design/). Controlled stand-ins are not a live native run. A passing test is not a proof.
 
 ## Use
 

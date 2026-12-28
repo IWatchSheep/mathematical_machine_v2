@@ -1,6 +1,6 @@
 # PROJECT-10 integration record: native P01.count, n = 6
 
-**Status: accepted on 2026-12-27. The source is published as commit `0b58b3299a796190ae7e795804c3b7eeecc9597d`.** ChatGPT recommended acceptance of Assignment 39 after independent review, and the Author accepted it. This is the only accepted native integration. PROJECT-10 is not complete, and the Mathematical Machine is not complete. A passing test is not a proof.
+**Status: accepted on 2026-12-27. The source is published as commit `0b58b3299a796190ae7e795804c3b7eeecc9597d`.** ChatGPT recommended acceptance of Assignment 39 after independent review, and the Author accepted it. It was the only accepted native integration when this record was written. On 2026-12-28 the Author also accepted `n` = 1, 4, and 12, with its own record, [`PROJECT_10_P01_COUNT_EXTENSION.md`](PROJECT_10_P01_COUNT_EXTENSION.md). This record covers `n = 6` only. PROJECT-10 is not complete, and the Mathematical Machine is not complete. A passing test is not a proof.
 
 The accepted review archive has 4,643 entries, 10,150,687 bytes, and SHA-256 `64b819b7727093255a37d544e3a13e8d02e18b05e53ca50dbd5969fea157fa18`.
 
@@ -37,7 +37,7 @@ The binding is described in [`../project10_integration/P01_BINDING.md`](../proje
 
 ## Remaining unsupported operations
 
-- `P01.count` for any other `n`, and any other PROJECT-01 operation, through the coordinator
+- `P01.count` for any `n` other than 1, 4, 6, and 12, and any other PROJECT-01 operation, through the coordinator
 - `P02.fit-rows`, `P03.merge`, `P04.row1`, `P05.trajectory`, `P05.census`, `P06.arithmetic`, `P07.journey`, `P08.outcome`, and `P09.correspond` in real mode. Their projects are not started in this repository
 
 ## Remaining engineering limitations

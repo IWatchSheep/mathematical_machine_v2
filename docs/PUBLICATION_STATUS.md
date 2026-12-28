@@ -1,6 +1,6 @@
 # Publication status, and how to read older records
 
-**Status, 2026-12-27.** This file clarifies records that keep their original wording or their original bytes. It changes no acceptance, design, or evidence, and it authorizes nothing.
+**Status, 2026-12-28.** This file clarifies records that keep their original wording or their original bytes. It changes no acceptance, design, or evidence, and it authorizes nothing.
 
 ## Published commits
 
@@ -15,7 +15,16 @@ All are on `main` at `https://github.com/IWatchSheep/mathematical_machine_v2`.
 | Universal sorter, INFRA-03 | `1f4160b6feecd831975e5ad2f7a2c68d187f3f50` |
 | PROJECT-10 fixture-verified coordinator | `07d22b437ecfb104957cde2c5c331576dacc2d12` |
 | PROJECT-01 source checkpoint | `57aff58a95b369b340f45418852e412027b819ae` |
-| Native `P01.count` integration, `n = 6` only | `0b58b3299a796190ae7e795804c3b7eeecc9597d` |
+| Native `P01.count` integration, `n = 6` | `0b58b3299a796190ae7e795804c3b7eeecc9597d` |
+| Documentation corrections of 2026-12-27 | `66f8349377983cc01dc26145c56b0ba9fed4c875` |
+
+## Local commit, not yet published
+
+| Content | Commit |
+|---|---|
+| Native `P01.count` integration, `n` = 1, 4, and 12, accepted on 2026-12-28 | `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827` |
+
+Its parent is the last published commit above. The record is [`PROJECT_10_P01_COUNT_EXTENSION.md`](PROJECT_10_P01_COUNT_EXTENSION.md).
 
 PROJECT-10 is not complete, and PROJECT-02 through PROJECT-09 are not started.
 
@@ -28,6 +37,7 @@ These records say that a publication, a commit, or an acceptance is still open. 
 | `machine_sorter/evidence/ACCEPTANCE.md`, `project10_integration/evidence/ACCEPTANCE.md` | Acceptance evidence, written before the publication commit |
 | `machine_sorter/design/amendments/ed-25/APPROVAL.md` | Design approval |
 | `docs/PUBLICATION_PROPOSAL.md`, `docs/INFRA_01_PUBLICATION.md`, `docs/INFRA_02_PUBLICATION.md`, `docs/INFRA_03_PUBLICATION.md`, `docs/PROJECT_10_PUBLICATION.md` | File lists of each publication proposal |
+| `project10_integration/P01_COUNT_EXTENSION.md`, `project10_integration/P01_COUNT_EXTENSION_49A.md` | Implementation records, written before the native launches. They say that acceptance is open and that only `n = 6` is accepted. [`PROJECT_10_P01_COUNT_EXTENSION.md`](PROJECT_10_P01_COUNT_EXTENSION.md) gives the current state |
 | Files in a `design/` or `*_design/` folder, or a `previous/` folder | Frozen designs, proposals, and earlier versions |
 | `project01_ordered_units/COMPLETION_RECORD.md`, on Assignment 06A | The correction it calls proposed is published as `5840e1a9927460993178adb9d2cbfa02b7cfff4b` |
 | `project01_ordered_units/COMPLETION_RECORD.md`, on ChatGPT's comparison | Section 3 calls it still open. The first paragraph of the same record states ChatGPT's technical acceptance of 2026-12-17 |
@@ -55,4 +65,15 @@ Assignment 45 corrected only status wording and notes in the eight documents bel
 | `reference/INFRA_03_GOVERNING_PASSAGES.md` | `278d7c2bc04ba487e49ecae05d9e19041eb535bd3bbc9d0c78cd81575f2e8297` |
 | `reference/PROJECT_10_GOVERNING_PASSAGES.md` | `51b5ff1c2f644db38da8090e392a2cddcc3ef83b29d20cda8f8a1daf6735bc85` |
 
+On 2026-12-28 a second correction of status wording was prepared. It changes three of these eight documents again: `project10_integration/INTERFACE.md`, `project10_integration/COMPLETION_RECORD.md`, and `reference/PROJECT_10_GOVERNING_PASSAGES.md`. Their bytes between the two corrections are in commit `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827`.
+
 No test checks the bytes of these eight documents. The files that tests do check, the frozen designs and the locked source files, are unchanged.
+
+## Records of procedural exceptions
+
+| Record | Content |
+|---|---|
+| [`NONCONFORMANCE_P50_01.md`](NONCONFORMANCE_P50_01.md) | Work continued after a failed preflight in Assignment 50. The record also holds the rules for review scripts |
+| [`NONCONFORMANCE_P52_01.md`](NONCONFORMANCE_P52_01.md) | Work continued after a reading command hung in Assignment 52 |
+
+The Author accepted each one as a single exception. Neither authorizes a similar deviation.

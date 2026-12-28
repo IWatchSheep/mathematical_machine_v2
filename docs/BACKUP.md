@@ -1,10 +1,10 @@
 # Backup arrangements
 
-**Status, 2026-12-27.** The next section is the current state. The sections under "Historical setup text" were written on 2026-12-16, before any executable existed. They are kept as a record, and their present tense describes that date.
+**Status, 2026-12-28.** The next section is the current state. The sections under "Historical setup text" were written on 2026-12-16, before any executable existed. They are kept as a record, and their present tense describes that date.
 
 ## Current state
 
-**Accepted implementation and executable.** The PROJECT-01 v1.0.0 executable is built, and native `P01.count` for `n = 6` is accepted. The record is [`PROJECT_10_P01_COUNT_INTEGRATION.md`](PROJECT_10_P01_COUNT_INTEGRATION.md). The executable is in ignored `dist/`. Git does not store it, so a commit or a push does not back it up.
+**Accepted implementation and executable.** The PROJECT-01 v1.0.0 executable is built, and native `P01.count` is accepted for `n` = 1, 4, 6, and 12. The records are [`PROJECT_10_P01_COUNT_INTEGRATION.md`](PROJECT_10_P01_COUNT_INTEGRATION.md) and [`PROJECT_10_P01_COUNT_EXTENSION.md`](PROJECT_10_P01_COUNT_EXTENSION.md). The executable is in ignored `dist/`. Git does not store it, so a commit or a push does not back it up.
 
 **Designations.** A designation names a physical device. A drive letter is not an identity, because it changes when a device moves.
 
@@ -23,11 +23,12 @@ Earlier local records of this repository exchanged designations 01 and 02. The t
 |---|---|---|
 | `MMV2-20261227` | **Full backup.** The complete project with its ignored files: Git history through `57aff58a95b369b340f45418852e412027b819ae`, the then uncommitted work, the executable, evidence, and review archives | Verified. Restored from both devices and compared with the source. Use it for the executable and the evidence |
 | `MMV2-20261227-C42` | Supplement with the committed history through `0b58b3299a796190ae7e795804c3b7eeecc9597d` | **Flawed. Do not use it for a normal restore.** The history is complete, but the bundle has no `HEAD`, so a plain `git clone` checks out no files. It works only with `git clone --branch main` |
-| `MMV2-20261227-C42B` | Corrected supplement with the same history | Verified. Cloned from both devices, and all 809 files matched. This is the recommended supplement |
+| `MMV2-20261227-C42B` | Corrected supplement with the same history | Verified. Cloned from both devices, and all 809 files matched. Older than the next one |
+| `MMV2-20261227-C46` | Supplement with the committed history through `66f8349377983cc01dc26145c56b0ba9fed4c875` | Verified. Restored from both devices, and all 810 files matched. This is the recommended supplement |
 
-A supplement does not replace the full backup, because Git does not hold the ignored files. To restore the complete project, follow `RESTORE.md` in `MMV2-20261227`, and then `RESTORE.md` in `MMV2-20261227-C42B`.
+A supplement does not replace the full backup, because Git does not hold the ignored files. To restore the complete project, follow `RESTORE.md` in `MMV2-20261227`, and then `RESTORE.md` in `MMV2-20261227-C46`.
 
-The flawed folders are kept unchanged. The verification is in the local review records for Assignments 41 and 42. Work after commit `0b58b3299a796190ae7e795804c3b7eeecc9597d`, and review records after the full backup, are not in these folders. An existing backup is not overwritten, changed, or deleted. A later state needs a new folder and the Author's authorization.
+The flawed folders are kept unchanged. The verification is in the local review records for Assignments 41, 42, and 46. **No backup holds the work after commit `66f8349377983cc01dc26145c56b0ba9fed4c875`**, which includes the local commit `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827`, or the later review records. An existing backup is not overwritten, changed, or deleted. A later state needs a new folder and the Author's authorization.
 
 # Historical setup text, 2026-12-16
 
