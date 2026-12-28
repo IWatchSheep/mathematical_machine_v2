@@ -1,6 +1,6 @@
 # PROJECT-10 governing passages
 
-**Status: citation record for the accepted PROJECT-10 design and the accepted fixture-verified coordinator.** The Author authorized the PROJECT-10 Integrated Coordinator design on 2026-12-22 and later accepted that design, including ChatGPT's two binding implementation clarifications. On 2026-12-22 the Author accepted the fixture-verified coordinator and authorized Assignment 18. This file does not authorize a command-line program, an executable, a commit, or a push. PROJECT-01 is not integrated. PROJECT-02 through PROJECT-09 are not started. Fixture verification is not real integration.
+**Status: citation record for the accepted PROJECT-10 design and the accepted fixture-verified coordinator.** The Author authorized the PROJECT-10 Integrated Coordinator design on 2026-12-22 and later accepted that design, including ChatGPT's two binding implementation clarifications. On 2026-12-22 the Author accepted the fixture-verified coordinator and authorized Assignment 18. That coordinator is published as commit `07d22b437ecfb104957cde2c5c331576dacc2d12`. In real mode only `P01.count` for `n = 6` is integrated, accepted on 2026-12-27 and published as commit `0b58b3299a796190ae7e795804c3b7eeecc9597d`. This file does not authorize a command-line program, an executable, a commit, or a push. PROJECT-02 through PROJECT-09 are not started. Fixture verification is not real integration.
 
 The original README is the governing text. Size 541,060 bytes. SHA-256 7e8cf5a9951339df2f4f1049026642aecf66f4db343fd5df20deb47cde4d0e78. Where §G and §F differ, §G governs. Later original clarifications govern earlier wording. The correction notes and the final mathematical summary govern their base documents. Historical acceptance, original-machine commit ids, frozen fingerprints, and Stage 1 / Stage 2 notes are history. They are not an instruction to copy code into this repository.
 
@@ -87,7 +87,7 @@ Record project ID; source theorem and assumptions; approved interface; implement
 There are still ten mathematical projects. The infrastructure is supporting engineering, not an additional project. Phase 2 (§F.10) is outside the authorized scope.
 `
 
-**Note, not part of the quotation.** The Done records and commit ids are the original machine. V2 has published INFRA-01, INFRA-02, and INFRA-03. The Author accepted the fixture-verified PROJECT-10 coordinator on 2026-12-22. Publication of that coordinator is proposed and is not yet a commit. Fixture verification is not real integration. The V2 order places coordinator design before PROJECT-01 CLI integration.
+**Note, not part of the quotation.** The Done records and commit ids are the original machine. V2 has published INFRA-01, INFRA-02, and INFRA-03. The Author accepted the fixture-verified PROJECT-10 coordinator on 2026-12-22. That coordinator is published as commit `07d22b437ecfb104957cde2c5c331576dacc2d12`. Fixture verification is not real integration. The V2 order places coordinator design before PROJECT-01 CLI integration.
 
 ## F.1.1 Dependency graph
 
@@ -237,7 +237,7 @@ graph TD
 ---
 `
 
-**Note, not part of the quotation.** PROJECT-10 runs every component as a separate process. V2 has not authorized an executable. Until an accepted artifact exists, a real invocation of that component is unavailable.
+**Note, not part of the quotation.** PROJECT-10 runs every component as a separate process. When the PROJECT-10 design was written, V2 had not authorized an executable. The PROJECT-01 v1.0.0 executable has since been accepted for its approved pilot scope. For any component without an accepted artifact and an approved binding, a real invocation is unavailable.
 
 ## F.3 PROJECT-10 contract and F.4 assumptions
 

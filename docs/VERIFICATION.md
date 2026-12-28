@@ -68,9 +68,27 @@ That session supports the corrected oracle. It is not a test suite, and it is no
 
 The reviewer recomputes at least one small case by hand, reruns the recorded command when code exists, and compares both the mathematical claim and the observed output. Disagreement stops acceptance until it is explained in the record.
 
-## Environment checked for this setup
+## Current procedure for a review archive
 
-Checked on 2026-12-16 with the project virtual environment:
+This is the procedure in use on 2026-12-27. It carries out the rules above for the whole repository.
+
+1. Extract the files from Git objects into a separate folder, and check every file against its recorded SHA-256. For a proposal that is not committed, lay the exact bytes Git would store over that folder.
+2. Run every suite there with the standard library only, no bytecode files, and `ResourceWarning` and `DeprecationWarning` as errors.
+3. Run the complete test discovery. It may be split into parts that run at the same time only when the parts together equal the full discovery.
+4. Run the four demonstrations, the PROJECT-01 extended check, the independent meta audit, and the independent review scripts.
+5. Recheck the accepted executable, its manifest, the protected files, and the native evidence by size and SHA-256. The executable is not started.
+6. Record the environment, the commands, passes, failures, skips, and the checks that were not run.
+
+| Complete discovery at the accepted checkpoint | Tests | Passed | Skipped | Failed |
+|---|---|---|---|---|
+| Windows 11, CPython 3.15.2 | 474 | 460 | 14 | 0 |
+| Linux, ChatGPT | 474 | 469 | 5 | 0 |
+
+A skip is not a pass. A changed number needs an explanation. The regression does not run the approved executable. A native launch needs its own authorization.
+
+## Environment checked for the setup, 2026-12-16
+
+Checked on 2026-12-16 with the project virtual environment. This is the historical setup environment. Each later run records its own:
 
 | Check | Result |
 |---|---|
@@ -88,4 +106,6 @@ The virtual environment is `.venv` in this project, already created by the Autho
 
 Commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529` stores text as LF. Thirty of its files were accepted on disk as CRLF. Thirteen were already LF, including `FLOWCHART.md`, `CONSISTENCY.md`, and `EXPECTED_RESULTS.md`. Both byte strings are recorded in `project01_ordered_units/evidence/PUBLISHED_FINGERPRINTS.txt`. The accepted working-tree digests remain in `ACCEPTED_FINGERPRINTS.txt` and `DESIGN_FINGERPRINTS.txt`.
 
-A check of those files passes only when the bytes on disk are one of the two recorded strings. When the strings differ, each must be the other with CRLF reduced to LF. A third encoding, including a CRLF copy of the supplied LF flowchart, fails. The suite reads `project01_ordered_units/evidence/independent_check.py` and does not read `review/`. `.gitattributes` tells Git to check text out as LF. That attributes file is proposed with Assignment 06A. It is not part of the published commit.
+A check of those files passes only when the bytes on disk are one of the two recorded strings. When the strings differ, each must be the other with CRLF reduced to LF. A third encoding, including a CRLF copy of the supplied LF flowchart, fails. The suite reads `project01_ordered_units/evidence/independent_check.py` and does not read `review/`. `.gitattributes` tells Git to store text as LF and to check it out as LF. Assignment 06A proposed it. It is not in commit `8929d52f3692a9f23b22ecc32fa18d39d8fdd529`. It is published in the next commit, `5840e1a9927460993178adb9d2cbfa02b7cfff4b`, and in every commit after it.
+
+A fingerprint list describes the commit it was made for. How to read an older list is in [`PUBLICATION_STATUS.md`](PUBLICATION_STATUS.md).

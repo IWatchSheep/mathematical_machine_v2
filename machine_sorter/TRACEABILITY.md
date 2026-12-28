@@ -1,6 +1,6 @@
 # INFRA-03 traceability
 
-**Status: implementation map of the accepted sorter. Publication is proposed and is not yet a commit.** This file points from the frozen design to the Python. It is not a second specification. The five design documents were not edited to match the program.
+**Status: implementation map of the accepted sorter, published as commit `1f4160b6feecd831975e5ad2f7a2c68d187f3f50`.** This file points from the frozen design to the Python. It is not a second specification. The five design documents were not edited to match the program.
 
 ChatGPT's flowchart text is the prefix of [`design/FLOWCHART.md`](design/FLOWCHART.md). The Assignment 14 notes are appended after that prefix.
 
@@ -73,7 +73,7 @@ The direct-edge correction follows the frozen input procedure: SORT for a fixtur
 
 ## Assignment 14D
 
-The Author approved ED-25, including the four engineering clarifications, on 2026-12-18. The five frozen design documents and the five original proposal files were not edited. The Author accepted the projection on 2026-12-18. Publication is proposed and is not yet a commit. It is not a public operation.
+The Author approved ED-25, including the four engineering clarifications, on 2026-12-18. The five frozen design documents and the five original proposal files were not edited. The Author accepted the projection on 2026-12-18. It is published as commit `1f4160b6feecd831975e5ad2f7a2c68d187f3f50`. It is not a public operation.
 
 | Step | Python |
 |---|---|
@@ -84,4 +84,4 @@ The Author approved ED-25, including the four engineering clarifications, on 202
 | TAG and SORT | `sv10_round_trip` calls `tag` and `sort` |
 | Inverse | `invert` uses the sorted payload only |
 | Payload comparison | `canonical_rules_bytes` |
-| Status | `sv10_status` reports `complete: true`. The Author accepted the implementation. Publication is not yet a commit |
+| Status | `sv10_status` reports `complete: true`. The Author accepted the implementation. It is published as commit `1f4160b6feecd831975e5ad2f7a2c68d187f3f50` |

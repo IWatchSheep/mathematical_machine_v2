@@ -1,6 +1,6 @@
 # PROJECT-10 traceability
 
-**Status: accepted fixture-verified coordinator trace. Publication is proposed and is not yet a commit.** Each flowchart node maps to an implemented function and a test. Fixture completion is not real integration and is not §F.8.
+**Status: accepted fixture-verified coordinator trace, published as commit `07d22b437ecfb104957cde2c5c331576dacc2d12`.** Each flowchart node maps to an implemented function and a test. Fixture completion is not real integration and is not §F.8.
 
 | Chart | Node | Function | Test |
 |---|---|---|---|

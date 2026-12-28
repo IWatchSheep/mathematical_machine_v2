@@ -17,7 +17,17 @@
 
 Earlier local records of this repository exchanged designations 01 and 02. The table is the corrected identification. Designation 02 is not retired, replaced, or reassigned. That needs the Author's separate approval. Other copies of designation 01 do not take its place.
 
-**Backups of this repository.** On 2026-12-27 the Author authorized two new external backups of the complete repository, one on the `BACKUPS` USB device and one on a second external drive. They are separate from every designation above, and they have no designation id. Their verification is in the local review record for Assignment 41. An existing backup is not overwritten or changed. A later state needs a new folder and the Author's authorization.
+**Backups of this repository.** On 2026-12-27 the Author authorized new external backups. Each folder below exists on two devices: the `BACKUPS` USB device and a second external drive. The folders are separate from every designation above, and they have no designation id.
+
+| Folder | Content | State |
+|---|---|---|
+| `MMV2-20261227` | **Full backup.** The complete project with its ignored files: Git history through `57aff58a95b369b340f45418852e412027b819ae`, the then uncommitted work, the executable, evidence, and review archives | Verified. Restored from both devices and compared with the source. Use it for the executable and the evidence |
+| `MMV2-20261227-C42` | Supplement with the committed history through `0b58b3299a796190ae7e795804c3b7eeecc9597d` | **Flawed. Do not use it for a normal restore.** The history is complete, but the bundle has no `HEAD`, so a plain `git clone` checks out no files. It works only with `git clone --branch main` |
+| `MMV2-20261227-C42B` | Corrected supplement with the same history | Verified. Cloned from both devices, and all 809 files matched. This is the recommended supplement |
+
+A supplement does not replace the full backup, because Git does not hold the ignored files. To restore the complete project, follow `RESTORE.md` in `MMV2-20261227`, and then `RESTORE.md` in `MMV2-20261227-C42B`.
+
+The flawed folders are kept unchanged. The verification is in the local review records for Assignments 41 and 42. Work after commit `0b58b3299a796190ae7e795804c3b7eeecc9597d`, and review records after the full backup, are not in these folders. An existing backup is not overwritten, changed, or deleted. A later state needs a new folder and the Author's authorization.
 
 # Historical setup text, 2026-12-16
 

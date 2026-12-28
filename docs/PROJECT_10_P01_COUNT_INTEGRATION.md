@@ -1,6 +1,6 @@
 # PROJECT-10 integration record: native P01.count, n = 6
 
-**Status: accepted on 2026-12-27. The source is not yet committed.** ChatGPT recommended acceptance of Assignment 39 after independent review, and the Author accepted it. This is the only accepted native integration. PROJECT-10 is not complete, and the Mathematical Machine is not complete. A passing test is not a proof.
+**Status: accepted on 2026-12-27. The source is published as commit `0b58b3299a796190ae7e795804c3b7eeecc9597d`.** ChatGPT recommended acceptance of Assignment 39 after independent review, and the Author accepted it. This is the only accepted native integration. PROJECT-10 is not complete, and the Mathematical Machine is not complete. A passing test is not a proof.
 
 The accepted review archive has 4,643 entries, 10,150,687 bytes, and SHA-256 `64b819b7727093255a37d544e3a13e8d02e18b05e53ca50dbd5969fea157fa18`.
 
