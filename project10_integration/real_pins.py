@@ -3,7 +3,11 @@
 These are constants of the binding. They are never read from the caller's
 configuration, because a digest supplied beside its own bytes proves nothing.
 Changing one is a reviewed change of the binding.
+
+The extension to n = 1, 4, and 12 follows p01_count_extension_design. ED-48-2.
 """
+
+from collections import namedtuple
 
 COMPONENT = "P01"
 COMMAND = "count"
@@ -66,3 +70,80 @@ INPUT_NAME = "input.json"
 # MAX_PATH 200 less the longest generated suffixes, 91 and 94. ED-37-6.
 SECTION_ROOT_LIMIT = 109
 WORK_ROOT_LIMIT = 106
+
+# One immutable record for each approved count. ED-48-2, ED-48A-3. The counts were
+# derived outside PROJECT-10. The coordinator only compares them.
+CountCase = namedtuple("CountCase", (
+    "name", "n", "ruleset_id", "rules_sha256", "architecture_sha256",
+    "request_sha256", "request_size", "partitions", "equal_partitions",
+    "result_sha256", "result_size", "rule_key", "architecture_key",
+    "section_root_limit", "folder",
+))
+CASE_NAMES = ("n1", "n4", "n6", "n12")
+# The name p01.n12 is one character longer, so its section root limit is 108. ED-48-6.
+_NEW_CASES = {
+    "n1": CountCase(
+        name="n1", n=1, ruleset_id="p01.n1",
+        rules_sha256="4ed8728253e2d95d960529ff6ec9609eef6b6a10b4fa34c7314fa95b5622c0a5",
+        architecture_sha256="6311cb60b8ecfba1e202396ece63488d59e986d766d2847ef0890e704db8e4a0",
+        request_sha256="d7b0dd48ab1f6fe8dd9245c63759c07363e212ba682a54a93616e62c4a10d96c", request_size=143,
+        partitions=1, equal_partitions=1,
+        result_sha256="79253de753e6d49663568fdd1ca6375997c9a609c8bfe2259ab3a8a9b4cf9460", result_size=416,
+        rule_key="p01_n1_rule_bytes", architecture_key="p01_n1_architecture_bytes",
+        section_root_limit=109, folder="p01-n1",
+    ),
+    "n4": CountCase(
+        name="n4", n=4, ruleset_id="p01.n4",
+        rules_sha256="2b7ee82c12ffc1289688604322a89a351a590a1f0d282ee4a17fd5838d4e88f4",
+        architecture_sha256="178e905e1bc63ca574950f48d5a4ad62d483d98ffc3a83969c227896b66e163b",
+        request_sha256="717f0e07531c9c4d6e7046a5c9791dc76c37930be3140a1129760ec6cee994fb", request_size=143,
+        partitions=8, equal_partitions=3,
+        result_sha256="5a20633d39c4642ab89ab667d2a1a81e8aca4663ecc1a314c45bd22ad8675bd7", result_size=416,
+        rule_key="p01_n4_rule_bytes", architecture_key="p01_n4_architecture_bytes",
+        section_root_limit=109, folder="p01-n4",
+    ),
+    "n12": CountCase(
+        name="n12", n=12, ruleset_id="p01.n12",
+        rules_sha256="1873cb80940eb3e2cc09172bb66c32c2af65c6ff164a94df8bc1df5e0c1cb385",
+        architecture_sha256="ae2852ce4854f695b8c2aa1612cb7122fe078fb48efb43f2e12dc3ae93142226",
+        request_sha256="05e1efd85a2e3ec53b90bad3e4d5400cd63052a49f0242d2c05c6b05d90c2f02", request_size=144,
+        partitions=2048, equal_partitions=6,
+        result_sha256="4daccd3e5f12070ac56b18fd72be74cd64e416b8640e5973a87f52f938688d5a", result_size=420,
+        rule_key="p01_n12_rule_bytes", architecture_key="p01_n12_architecture_bytes",
+        section_root_limit=108, folder="p01-n12",
+    ),
+}
+
+
+def approved_case(name):
+    """The approved record of that name, or None."""
+
+    if type(name) is not str or name not in CASE_NAMES:
+        return None
+    if name != "n6":
+        return _NEW_CASES[name]
+    # Built on request from the accepted constants, not once at import. ED-48-2.
+    return CountCase(
+        name="n6", n=N, ruleset_id=RULESET_ID,
+        rules_sha256=RULES_SHA256, architecture_sha256=ARCHITECTURE_SHA256,
+        request_sha256=REQUEST_SHA256, request_size=REQUEST_SIZE,
+        partitions=PARTITIONS, equal_partitions=EQUAL_PARTITIONS,
+        result_sha256=RESULT_SHA256, result_size=RESULT_SIZE,
+        rule_key="p01_n6_rule_bytes", architecture_key="p01_n6_architecture_bytes",
+        section_root_limit=SECTION_ROOT_LIMIT, folder="p01-n6",
+    )
+
+
+def same_case(left, right):
+    """Both are case records, and every field has the same exact type and value."""
+
+    return (
+        type(left) is CountCase and type(right) is CountCase
+        and all(type(a) is type(b) and a == b for a, b in zip(left, right))
+    )
+
+
+def is_approved(case):
+    """Trusted by equality with the coordinator's own record. ED-48A-3."""
+
+    return type(case) is CountCase and same_case(case, approved_case(case.name))

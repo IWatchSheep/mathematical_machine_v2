@@ -1,4 +1,6 @@
-"""Real-mode P01.count binding for n = 6. Approved Assignment 37C design.
+"""Real-mode P01.count binding for n = 1, 4, 6, and 12.
+
+Approved Assignment 37C design, extended by p01_count_extension_design.
 
 The coordinator schedules, the runner executes, the sorter stores, and the
 accepted executable does the mathematics. Nothing here computes a count.
@@ -18,6 +20,7 @@ from project10_integration.coordinator import (
     reject_input,
 )
 from project10_integration.real_config import (
+    approved_view,
     container_arguments,
     installed_problem,
     open_real_configuration,
@@ -25,7 +28,11 @@ from project10_integration.real_config import (
 )
 from project10_integration.real_trust import (
     RunState,
-    admit_real_ledger,
+    admit_case_ledger,
+    bind_run,
+    binding_problem,
+    binding_refusal,
+    case_refusal,
     exception_evidence,
     finding_rows,
     held_state,
@@ -42,6 +49,10 @@ from project10_integration.report import encode_report, payload_of
 from project10_integration.verify import READ_LIMIT, admit_anchor_evidence, refuse_trust
 
 _REFUSED = (InputRejection, ConfigurationRefusal)
+
+# In this module the accepted name means the general procedure, which requires the
+# case. The legacy n = 6 procedure of real_trust is not reachable by it. ED-48-9.
+admit_real_ledger = admit_case_ledger
 
 
 def plan_problem(rows):
@@ -83,7 +94,9 @@ def bind_real_stage_plan(admitted, opened, decision):
     """Accepted plan binding with the one availability decision. ED-37B-2."""
 
     payload, fixtures, _scope = admitted
-    if sha256(opened.request_bytes) != pins.REQUEST_SHA256:
+    if not pins.is_approved(opened.case):
+        return refuse_configuration("wrong container")
+    if sha256(opened.request_bytes) != opened.case.request_sha256:
         return refuse_configuration("count request pin mismatch")
     if fixtures:
         return reject_input("fixture cannot replace real request")
@@ -93,23 +106,27 @@ def bind_real_stage_plan(admitted, opened, decision):
 def route_real_count(opened, stage):
     """``(sorted bytes, writer)``, None for a routing defect, or TrustRefusal."""
 
+    refused = case_refusal(opened.case)
+    if refused is not None:
+        return refused
+    case = opened.case
     request_bytes = opened.request_bytes
-    if sha256(request_bytes) != pins.REQUEST_SHA256:
+    if sha256(request_bytes) != case.request_sha256:
         return refuse_trust("count request pin mismatch", {})
     decoded = decode_document(request_bytes, opened.request_registry)
     if type(decoded) is not Document:
         return None
     payload = payload_of(decoded)
-    if payload.get("n") != pins.N or payload.get("sources"):
+    if payload.get("n") != case.n or payload.get("sources"):
         return None
     container = container_arguments(opened.view)
     tagged_bytes = tag(request_bytes, bundle=pins.REQUEST_BUNDLE, **container)
     if type(tagged_bytes) is not bytes:
         return None
-    # ED-37-5. The approved p01.n6 writer in-count, not a coordinator fixture.
+    # ED-37-5. The approved container writer in-count, not a coordinator fixture.
     writer = WriterContext(
-        "fixture", pins.RULES_SHA256, command=pins.COMMAND,
-        fixture_document_sha256=pins.REQUEST_SHA256,
+        "fixture", case.rules_sha256, command=pins.COMMAND,
+        fixture_document_sha256=case.request_sha256,
         to_stage=stage["stage_id"], fixture_id=stage["fixture_id"],
     )
     outcome = sort(tagged_bytes, writer, **container)
@@ -122,24 +139,27 @@ def route_real_count(opened, stage):
     return outcome.document_bytes, writer
 
 
-def _expected(bundle, run_id):
-    """Expected STORE identity. ``contributors`` is omitted on purpose.
+def _expected(binding, bundle, run_id):
+    """Expected STORE identity, from a verified run binding only.
+
+    ``contributors`` is omitted on purpose.
 
     Its presence, even with None, makes the inspector read a sibling file.
     Absence is proved by the exact-entry rule.
     """
 
+    case = binding.case
     is_input = bundle == pins.REQUEST_BUNDLE
     expected = {
         "bundle": bundle,
-        "ruleset_id": pins.RULESET_ID,
-        "ruleset_sha256": pins.RULES_SHA256,
-        "size": pins.REQUEST_SIZE if is_input else pins.RESULT_SIZE,
-        "sha256": pins.REQUEST_SHA256 if is_input else pins.RESULT_SHA256,
+        "ruleset_id": case.ruleset_id,
+        "ruleset_sha256": case.rules_sha256,
+        "size": case.request_size if is_input else case.result_size,
+        "sha256": case.request_sha256 if is_input else case.result_sha256,
         "writer_kind": "fixture" if is_input else "invocation",
         "component": pins.COMPONENT,
         "command": pins.COMMAND,
-        "fixture_sha256": pins.REQUEST_SHA256 if is_input else None,
+        "fixture_sha256": case.request_sha256 if is_input else None,
         "run_id": run_id,
     }
     if is_input:
@@ -169,6 +189,8 @@ def observed_launch(status):
 def sealed_problem(record, opened, run_id):
     """First sealed field that differs from the trusted call, or None."""
 
+    if not pins.is_approved(opened.case):
+        return "input_sha256"
     call = opened.call
     exact = {
         name: getattr(call, name) for name in (
@@ -180,7 +202,7 @@ def sealed_problem(record, opened, run_id):
     exact.update({
         "run_id": run_id,
         "call_manifest_sha256": opened.digest,
-        "input_sha256": pins.REQUEST_SHA256,
+        "input_sha256": opened.case.request_sha256,
         "timeout_ms": opened.config["timeout_ms"],
         "work_directory": call.approved_root + "/" + run_id,
     })
@@ -190,33 +212,39 @@ def sealed_problem(record, opened, run_id):
     return None
 
 
-def output_problem(offered, output_sha256, registry):
-    """First output defect in the approved order, or None. N05 through N10."""
+def output_problem(offered, output_sha256, opened):
+    """First output defect in the approved order, or None. N05 through N10.
+
+    ``opened`` holds the result registry and the case. ED-48A-5.
+    """
 
     if type(offered) is not bytes:
         return "output unreadable"
     if sha256(offered) != output_sha256:
         return "output digest mismatch"
-    decoded = decode_document(offered, registry)
+    decoded = decode_document(offered, opened.result_registry)
     if type(decoded) is not Document:
         return "output decode failure"
-    if not _provenance_exact(decoded):
+    case = opened.case
+    if not _provenance_exact(case, decoded):
         return "output provenance mismatch"
     counts = tuple(payload_of(decoded).get("counts") or ())
     if len(counts) != 1 or any(
         type(counts[0].get(name)) is not int or counts[0].get(name) != value
         for name, value in (
-            ("n", pins.N), ("partitions", pins.PARTITIONS),
-            ("equal_partitions", pins.EQUAL_PARTITIONS),
+            ("n", case.n), ("partitions", case.partitions),
+            ("equal_partitions", case.equal_partitions),
         )
     ):
         return "count row mismatch"
-    if len(offered) != pins.RESULT_SIZE or sha256(offered) != pins.RESULT_SHA256:
+    if len(offered) != case.result_size or sha256(offered) != case.result_sha256:
         return "output witness mismatch"
     return None
 
 
-def _provenance_exact(decoded):
+def _provenance_exact(case, decoded):
+    if not pins.is_approved(case):
+        return False
     provenance = decoded.provenance
     if provenance is None:
         return False
@@ -226,7 +254,7 @@ def _provenance_exact(decoded):
         and provenance.artifact_version == pins.ARTIFACT_VERSION
         and provenance.interface_version == pins.COMPONENT_INTERFACE_VERSION
         and [(item.name, item.sha256) for item in inputs]
-        == [(pins.INPUT_NAME, pins.REQUEST_SHA256)]
+        == [(pins.INPUT_NAME, case.request_sha256)]
     )
 
 
@@ -240,6 +268,9 @@ def invoke_real_count(opened, state, loaded, attempt):
         return refuse_trust("changed trusted artifact", {
             "findings": attempt["artifact_findings"],
         })
+    refused = binding_refusal(state.binding, opened)
+    if refused is not None:
+        return refused
     try:
         prepared = runner.prepare(
             opened.call, loaded, opened.config["timeout_ms"], opened.digest,
@@ -255,10 +286,16 @@ def invoke_real_count(opened, state, loaded, attempt):
         attempt["prepare"] = "refused"
         return {"schedule": "not-run", "reason": "prepare-refused"}
     attempt["prepare"] = "sealed"
+    refused = binding_refusal(state.binding, opened)
+    if refused is not None:
+        return refused
     problem = sealed_problem(invocation, opened, run_id)
     if problem is not None:
         return refuse_trust("sealed identity mismatch", {"field": problem})
     attempt["run_id"] = run_id
+    refused = binding_refusal(state.binding, opened)
+    if refused is not None:
+        return refused
     # Set immediately before the call. If execute raises, nothing proves that a
     # process did or did not start. ED-37C-3.
     attempt["execute_attempted"] = True
@@ -275,6 +312,9 @@ def invoke_real_count(opened, state, loaded, attempt):
     error_document = runner.evidence(run_id)
     if error_document is not None:
         attempt["error_document_sha256"] = sha256(error_document)
+    refused = binding_refusal(state.binding, opened)
+    if refused is not None:
+        return refused
     problem = sealed_problem(result, opened, run_id)
     if problem is not None:
         return refuse_trust("sealed identity mismatch", {"field": problem})
@@ -283,18 +323,25 @@ def invoke_real_count(opened, state, loaded, attempt):
     kind, offered = read_ordinary(invocation.work_directory + "/output.json", READ_LIMIT)
     if kind != ORDINARY or offered is None or len(offered) > READ_LIMIT:
         offered = None
-    problem = output_problem(offered, result.output_sha256, opened.result_registry)
+    problem = output_problem(offered, result.output_sha256, opened)
     if problem is not None:
         return _failed(run_id, "ok", problem)
-    # STORE publishes the original 417 bytes through the accepted runner.
+    refused = binding_refusal(state.binding, opened)
+    if refused is not None:
+        return refused
+    # A private copy, so that a later change of opened.view cannot reach STORE or
+    # its inspection. D49-01.
+    view = approved_view(state.binding.case, opened.view)
+    # STORE publishes the original bytes through the accepted runner.
     stored = store_transaction(
+        state.binding.case,
         lambda: store(
             "output", runner=runner, result=result, offered_bytes=offered,
             expected_invocation=invocation, section_root=state.section_root,
-            **container_arguments(opened.view),
+            **container_arguments(view),
         ),
-        state, opened.view, pins.RESULT_BUNDLE,
-        _expected(pins.RESULT_BUNDLE, run_id), offered, run_id, attempt, "output",
+        state, view, pins.RESULT_BUNDLE,
+        _expected(state.binding, pins.RESULT_BUNDLE, run_id), offered, run_id, attempt, "output",
     )
     if type(stored) is TrustRefusal:
         return stored
@@ -309,20 +356,31 @@ def invoke_real_count(opened, state, loaded, attempt):
 def run_count_stage(opened, state, stage, attempt):
     """Route, input STORE, invoke, output STORE. A stage result or TrustRefusal."""
 
+    refused = binding_refusal(state.binding, opened)
+    if refused is not None:
+        return refused
     routed = route_real_count(opened, stage)
     if type(routed) is TrustRefusal:
         return routed
     if routed is None:
         return {"schedule": "routing-error", "reason": "routing defect"}
     sorted_bytes, writer = routed
+    refused = binding_refusal(state.binding, opened)
+    if refused is not None:
+        return refused
+    # What was just checked is what STORE gets, as a private copy. D49-01.
+    view = approved_view(state.binding.case, opened.view)
+    request_bytes = opened.request_bytes
     stored = store_transaction(
+        state.binding.case,
         lambda: store(
-            "input", fixture_or_edge_bytes=opened.request_bytes, source_context=writer,
+            "input", fixture_or_edge_bytes=request_bytes, source_context=writer,
             offered_bytes=sorted_bytes, section_root=state.section_root,
-            **container_arguments(opened.view),
+            **container_arguments(view),
         ),
-        state, opened.view, pins.REQUEST_BUNDLE,
-        _expected(pins.REQUEST_BUNDLE, None), opened.request_bytes, None, attempt, "input",
+        state, view, pins.REQUEST_BUNDLE,
+        _expected(state.binding, pins.REQUEST_BUNDLE, None), request_bytes, None, attempt,
+        "input",
     )
     if type(stored) is TrustRefusal:
         return stored
@@ -354,6 +412,15 @@ def _final_check(opened, state):
     return final, broken
 
 
+def _replaced(broken, outcome, bound_run):
+    """A trust failure found at the end takes the place of the stage result."""
+
+    bound_run["replaced_result"] = {
+        "schedule": outcome["schedule"], "reason": outcome.get("reason"),
+    }
+    return TrustRefusal(broken.reason, {**broken.evidence, "bound_run": bound_run})
+
+
 def finish_bound_run(opened, state, outcome, stages, attempt, request_bytes, scope):
     """Every path after plan binding ends here. ED-37B-7, ED-37C-2."""
 
@@ -366,12 +433,15 @@ def finish_bound_run(opened, state, outcome, stages, attempt, request_bytes, sco
         return TrustRefusal(outcome.reason, {**outcome.evidence, "bound_run": bound_run})
     if state.pair is None:
         return TrustRefusal("trusted pair not established", {"bound_run": bound_run})
+    # An installed or held-state failure stays ahead of a case fault. BC-48A-1.
+    broken = broken or binding_refusal(state.binding, opened)
     if broken is not None:
-        bound_run["replaced_result"] = {
-            "schedule": outcome["schedule"], "reason": outcome.get("reason"),
-        }
-        return TrustRefusal(broken.reason, {**broken.evidence, "bound_run": bound_run})
+        return _replaced(broken, outcome, bound_run)
     encoded = encode_report(opened.base, stages, [], [], [], [], False)
+    # Again after encoding. No report leaves a run that lost its case. R49-3.
+    broken = binding_refusal(state.binding, opened)
+    if broken is not None:
+        return _replaced(broken, outcome, bound_run)
     if type(encoded) is not tuple:
         return ConfigurationRefusal("report admission failed")
     report_bytes, report, status, counts = encoded
@@ -383,7 +453,7 @@ def finish_bound_run(opened, state, outcome, stages, attempt, request_bytes, sco
         "availability": "bound",
         "manifest_sha256": pins.MANIFEST_SHA256,
         "call_digest": opened.digest,
-        "count_request_sha256": pins.REQUEST_SHA256,
+        "count_request_sha256": state.binding.request_sha256,
         "timeout_ms": opened.config["timeout_ms"],
         "seq": state.pair[0],
         "head": state.pair[1],
@@ -404,21 +474,28 @@ def run_bound(request_bytes, config, decision):
     opened = open_real_configuration(config)
     if type(opened) is ConfigurationRefusal:
         return opened
+    binding = bind_run(opened)
     admitted = admit_real_request(request_bytes, opened)
     if type(admitted) in _REFUSED:
         return admitted
+    problem = binding_problem(binding, opened)
+    if problem is not None:
+        # Before admission. R49-1.
+        return refuse_configuration(
+            problem[0] if problem[0] == "count request pin mismatch" else "wrong container"
+        )
     bound = bind_real_stage_plan(admitted, opened, decision)
     if type(bound) in _REFUSED:
         return bound
     plan, _requirements, order, _stages = bound
     row = next(item for item in plan if item["stage_id"] == pins.STAGE_ID)
     attempt = new_attempt(row)
-    state = RunState(config["section_root"], config["anchor_path"])
+    state = RunState(config["section_root"], config["anchor_path"], binding)
     scope = admitted[2]
     supplied = None
     if "trusted_seq" in config:
         supplied = (config["trusted_seq"], config["trusted_head"])
-    held = admit_real_ledger(state.section_root, state.anchor_path, supplied)
+    held = admit_real_ledger(binding.case, state.section_root, state.anchor_path, supplied)
     if type(held) is TrustRefusal:
         return finish_bound_run(opened, state, held, [], attempt, request_bytes, scope)
     state.pair = held

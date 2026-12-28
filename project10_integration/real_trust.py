@@ -1,15 +1,18 @@
-"""Held state, exact ledger entries, and one STORE transaction for p01.n6.
+"""Held state, exact ledger entries, and one STORE transaction of a count case.
 
 ED-18, ED-27, ED-37B-4, ED-37C-2, ED-37C-3. No repair, removal, or rollback.
+The case is always explicit. BC-48A-1 binds one case to one run.
 """
 
 import hashlib
 import os
 import re
+from collections import namedtuple
 
 from machine_sorter.store import StoreOutcome
 
 from project10_integration import real_pins as pins
+from project10_integration.real_config import approved_view
 from project10_integration.records import TrustRefusal
 from project10_integration.verify import (
     _os,
@@ -45,15 +48,77 @@ ATTEMPT_FIELDS = (
 )
 
 
+# The case, request, and view selected when the run started. Immutable. BC-48A-1.
+RunBinding = namedtuple("RunBinding", (
+    "case", "request_sha256", "ruleset_id", "rules_sha256", "architecture_sha256",
+))
+
+
+def bind_run(opened):
+    """Called once, right after the configuration was opened. Never made again."""
+
+    return RunBinding(
+        opened.case, opened.case.request_sha256, opened.view.ruleset_id,
+        opened.view.rules_sha256, opened.view.architecture_sha256,
+    )
+
+
+def binding_problem(binding, opened):
+    """``(reason, evidence)`` when the run is not on its original case, or None."""
+
+    unapproved = "count case not approved"
+    mismatch = "count request pin mismatch"
+    if type(binding) is not RunBinding or not pins.is_approved(binding.case):
+        return unapproved, {"field": "binding"}
+    if not pins.is_approved(opened.case):
+        return unapproved, {"field": "case"}
+    if not pins.same_case(opened.case, binding.case):
+        return mismatch, {"field": "case"}
+    # The exact type too. An equal copy that can change is refused. D49A-01.
+    if (
+        type(opened.request_bytes) is not bytes
+        or hashlib.sha256(opened.request_bytes).hexdigest() != binding.request_sha256
+    ):
+        return mismatch, {}
+    for name in ("ruleset_id", "rules_sha256", "architecture_sha256"):
+        if getattr(binding.case, name) != getattr(binding, name):
+            return unapproved, {"field": "view"}
+    # The actual bytes and the index, not only the recorded digests. D49-01.
+    if approved_view(binding.case, opened.view) is None:
+        return unapproved, {"field": "view"}
+    return None
+
+
+def binding_refusal(binding, opened):
+    """The TrustRefusal of ``binding_problem`` after admission, or None."""
+
+    problem = binding_problem(binding, opened)
+    return None if problem is None else refuse_trust(*problem)
+
+
+def case_refusal(case):
+    """A programming fault. No configuration reaches this reason. ED-48A-4."""
+
+    if pins.is_approved(case):
+        return None
+    return refuse_trust("count case not approved", {"field": "case"})
+
+
 class RunState:
     """Held pair of one run. ``pair`` is None until admission establishes it."""
 
-    __slots__ = ("section_root", "anchor_path", "pair")
+    __slots__ = ("section_root", "anchor_path", "pair", "_binding")
 
-    def __init__(self, section_root, anchor_path):
+    def __init__(self, section_root, anchor_path, binding=None):
         self.section_root = section_root
         self.anchor_path = anchor_path
         self.pair = None
+        # Without a binding every binding check refuses. It never means n = 6.
+        self._binding = binding
+
+    @property
+    def binding(self):
+        return self._binding
 
 
 def finding_rows(findings):
@@ -104,9 +169,11 @@ def held_state(section_root, anchor_path, pair):
     return snapshot
 
 
-def entry_problem(row, seq, previous_digest, sealed_run=None):
+def case_entry_problem(case, row, seq, previous_digest, sealed_run=None):
     """The exact-entry rule. Exact key equality proves the absent fields."""
 
+    if not pins.is_approved(case):
+        return "ruleset_id"
     bundle = row.get("bundle")
     if type(bundle) is not str or bundle not in _KEYS:
         return "bundle"
@@ -115,19 +182,19 @@ def entry_problem(row, seq, previous_digest, sealed_run=None):
         return "keys"
     is_input = bundle == pins.REQUEST_BUNDLE
     exact = {
-        "ruleset_id": pins.RULESET_ID,
-        "ruleset_sha256": pins.RULES_SHA256,
+        "ruleset_id": case.ruleset_id,
+        "ruleset_sha256": case.rules_sha256,
         "component": pins.COMPONENT,
         "command": pins.COMMAND,
         "writer_kind": "fixture" if is_input else "invocation",
-        "size": pins.REQUEST_SIZE if is_input else pins.RESULT_SIZE,
-        "sha256": pins.REQUEST_SHA256 if is_input else pins.RESULT_SHA256,
+        "size": case.request_size if is_input else case.result_size,
+        "sha256": case.request_sha256 if is_input else case.result_sha256,
         "seq": seq,
-        "path": "sections/%s/%s/%s.json" % (pins.RULESET_ID, bundle, row["instance_id"]),
+        "path": "sections/%s/%s/%s.json" % (case.ruleset_id, bundle, row["instance_id"]),
     }
     if is_input:
         exact["stage"] = pins.STAGE_ID
-        exact["fixture_sha256"] = pins.REQUEST_SHA256
+        exact["fixture_sha256"] = case.request_sha256
     if seq > 1:
         exact["previous_entry_sha256"] = previous_digest
     for name, value in exact.items():
@@ -144,12 +211,50 @@ def entry_problem(row, seq, previous_digest, sealed_run=None):
     return None
 
 
-def admit_real_ledger(section_root, anchor_path, supplied):
+def entry_problem(row, seq, previous_digest, sealed_run=None):
+    """Accepted n = 6 entry point. The bound path does not call it. ED-48-9."""
+
+    return case_entry_problem(
+        pins.approved_case("n6"), row, seq, previous_digest, sealed_run,
+    )
+
+
+def ledger_problem(case, snapshot):
+    """Every entry belongs to the case, or the first TrustRefusal. Read only."""
+
+    refused = case_refusal(case)
+    if refused is not None:
+        return refused
+    previous_digest = None
+    previous_bundle = None
+    for seq in range(1, len(snapshot) + 1):
+        entry = snapshot[str(seq) + ".json"]
+        problem = case_entry_problem(case, entry[3], seq, previous_digest)
+        bundle = entry[3].get("bundle")
+        if (
+            problem is None
+            and bundle == pins.RESULT_BUNDLE
+            and previous_bundle != pins.REQUEST_BUNDLE
+        ):
+            problem = "result without its request"
+        if problem is not None:
+            return refuse_trust("cross-mode or foreign ledger", {
+                "entry": seq, "field": problem,
+            })
+        previous_digest = hashlib.sha256(entry[1]).hexdigest()
+        previous_bundle = bundle
+    return None
+
+
+def admit_case_ledger(case, section_root, anchor_path, supplied):
     """``(seq, head)`` once every check has passed, or the first TrustRefusal.
 
     ``supplied`` is the optional held pair of the configuration.
     """
 
+    refused = case_refusal(case)
+    if refused is not None:
+        return refused
     refused = admit_anchor_evidence(anchor_path, section_root)
     if refused is not None:
         return refused
@@ -170,25 +275,18 @@ def admit_real_ledger(section_root, anchor_path, supplied):
     snapshot = held_state(section_root, anchor_path, anchor)
     if type(snapshot) is TrustRefusal:
         return snapshot
-    previous_digest = None
-    previous_bundle = None
-    for seq in range(1, len(snapshot) + 1):
-        entry = snapshot[str(seq) + ".json"]
-        problem = entry_problem(entry[3], seq, previous_digest)
-        bundle = entry[3].get("bundle")
-        if (
-            problem is None
-            and bundle == pins.RESULT_BUNDLE
-            and previous_bundle != pins.REQUEST_BUNDLE
-        ):
-            problem = "result without its request"
-        if problem is not None:
-            return refuse_trust("cross-mode or foreign ledger", {
-                "entry": seq, "field": problem,
-            })
-        previous_digest = hashlib.sha256(entry[1]).hexdigest()
-        previous_bundle = bundle
+    refused = ledger_problem(case, snapshot)
+    if refused is not None:
+        return refused
     return anchor
+
+
+def admit_real_ledger(section_root, anchor_path, supplied):
+    """Accepted n = 6 entry point. The bound path does not call it. ED-48-9."""
+
+    return admit_case_ledger(
+        pins.approved_case("n6"), section_root, anchor_path, supplied,
+    )
 
 
 def capture_store(attempt, side, stored):
@@ -218,12 +316,15 @@ def capture_store(attempt, side, stored):
         attempt["publication_rows"] = "not-exposed"
 
 
-def candidate_problem(stored, state, before, bundle, sealed_run):
+def candidate_problem(case, stored, state, before, bundle, sealed_run):
     """Every check the accepted inspector does not make. None when it passes.
 
     The inspector persists the anchor when it succeeds, so these come first.
     """
 
+    refused = case_refusal(case)
+    if refused is not None:
+        return refused
     seq, head = state.pair
     if type(stored.seq) is not int or stored.seq != seq + 1:
         return refuse_trust("unexpected sequence", {"seq": stored.seq})
@@ -239,7 +340,7 @@ def candidate_problem(stored, state, before, bundle, sealed_run):
     row = after[name][3]
     problem = "bundle"
     if row.get("bundle") == bundle:
-        problem = entry_problem(row, stored.seq, head, sealed_run)
+        problem = case_entry_problem(case, row, stored.seq, head, sealed_run)
     if problem is not None:
         return refuse_trust("unexpected store", {"field": problem})
     sibling = "%s/ledger/%d.contributors.json" % (state.section_root, stored.seq)
@@ -253,8 +354,8 @@ def candidate_problem(stored, state, before, bundle, sealed_run):
     return None
 
 
-def store_transaction(call_store, state, view, bundle, expected, pinned, sealed_run,
-                      attempt, side):
+def store_transaction(case, call_store, state, view, bundle, expected, pinned,
+                      sealed_run, attempt, side):
     """One STORE and its trust transaction.
 
     ``call_store`` is deferred. It is not called until the held state has been
@@ -262,6 +363,9 @@ def store_transaction(call_store, state, view, bundle, expected, pinned, sealed_
     StoreOutcome with the held state intact, or TrustRefusal.
     """
 
+    refused = case_refusal(case)
+    if refused is not None:
+        return refused
     before = held_state(state.section_root, state.anchor_path, state.pair)
     if type(before) is TrustRefusal:
         return before
@@ -273,7 +377,7 @@ def store_transaction(call_store, state, view, bundle, expected, pinned, sealed_
         stored = error
     capture_store(attempt, side, stored)
     if type(stored) is StoreOutcome and stored.status == "accepted":
-        refused = candidate_problem(stored, state, before, bundle, sealed_run)
+        refused = candidate_problem(case, stored, state, before, bundle, sealed_run)
         if refused is not None:
             return refused
     inspected = inspect_store_outcome(

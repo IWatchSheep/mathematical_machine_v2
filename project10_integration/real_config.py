@@ -1,6 +1,7 @@
 """Real P01.count availability, trusted configuration, and installed identity.
 
 ED-37-6, ED-37-7, ED-37B-1, ED-37B-2, ED-37B-3. Everything here only reads.
+The cases n = 1, 4, and 12 follow p01_count_extension_design.
 """
 
 import hashlib
@@ -21,7 +22,7 @@ from machine_runner.paths import (
     same_identity,
 )
 from machine_sorter import check
-from machine_sorter.container import open_container, read_rules
+from machine_sorter.container import index_rules, open_container, read_rules
 from machine_sorter.support import Container
 
 from project10_integration import real_pins as pins
@@ -102,10 +103,14 @@ _FIELDS = {
     "coordinator_rule_bytes": bytes,
     "coordinator_architecture_bytes": bytes,
     "inventory_bytes": bytes,
-    "p01_n6_rule_bytes": bytes,
-    "p01_n6_architecture_bytes": bytes,
     "count_request_bytes": bytes,
 }
+# The container keys select the case. Exactly one pair is given. ED-48-3.
+_CASE_KEYS = {
+    name: (pins.approved_case(name).rule_key, pins.approved_case(name).architecture_key)
+    for name in pins.CASE_NAMES
+}
+_CONTAINER_FIELDS = {key: bytes for keys in _CASE_KEYS.values() for key in keys}
 _HELD = {"trusted_seq": int, "trusted_head": str}
 _PASSED = (
     "mode", "availability", "timeout_ms", "section_root", "anchor_path",
@@ -114,25 +119,32 @@ _PASSED = (
 
 
 def closed_configuration(config):
-    """Closed key set and exact types, or None when the mapping is admitted."""
+    """The selected case, or ConfigurationRefusal. Closed key set and exact types."""
 
     if type(config) is not dict:
         return refuse_configuration("incomplete trusted configuration")
     present = set(config)
-    if present - set(_FIELDS) - set(_HELD):
+    if present - set(_FIELDS) - set(_CONTAINER_FIELDS) - set(_HELD):
         return refuse_configuration("unexpected trusted configuration field")
+    touched = [name for name, keys in _CASE_KEYS.items() if present & set(keys)]
+    if len(touched) > 1:
+        return refuse_configuration("unexpected trusted configuration field")
+    if not touched or set(_CASE_KEYS[touched[0]]) - present:
+        return refuse_configuration("incomplete trusted configuration")
     if set(_FIELDS) - present or len(present & set(_HELD)) == 1:
         return refuse_configuration("incomplete trusted configuration")
-    for name, kind in list(_FIELDS.items()) + list(_HELD.items()):
+    for name, kind in (
+        list(_FIELDS.items()) + list(_CONTAINER_FIELDS.items()) + list(_HELD.items())
+    ):
         if name in config and type(config[name]) is not kind:
             return refuse_configuration("malformed trusted configuration")
     if any(type(root) is not str for root in config["reserved_roots"]):
         return refuse_configuration("malformed trusted configuration")
-    return None
+    return pins.approved_case(touched[0])
 
 
 class RealContainerView:
-    """Byte-bearing ``p01.n6`` view for inspection and recovery. ED-37B-1.
+    """Byte-bearing view of one case, for inspection and recovery. ED-37B-1.
 
     The sorter's Container carries no rule bytes and no architecture bytes.
     """
@@ -142,13 +154,13 @@ class RealContainerView:
         "architecture_sha256", "index", "ruleset_id",
     )
 
-    def __init__(self, rule_bytes, architecture_bytes, index):
+    def __init__(self, case, rule_bytes, architecture_bytes, index):
         self.rule_bytes = rule_bytes
         self.architecture_bytes = architecture_bytes
-        self.rules_sha256 = pins.RULES_SHA256
-        self.architecture_sha256 = pins.ARCHITECTURE_SHA256
+        self.rules_sha256 = case.rules_sha256
+        self.architecture_sha256 = case.architecture_sha256
         self.index = index
-        self.ruleset_id = pins.RULESET_ID
+        self.ruleset_id = case.ruleset_id
 
 
 def container_arguments(view):
@@ -162,24 +174,28 @@ def container_arguments(view):
     }
 
 
-def p01_n6_container_view(rule_bytes, architecture_bytes):
+def count_container_view(case, rule_bytes, architecture_bytes):
+    """The view of an approved case, or ConfigurationRefusal. ED-48-9."""
+
+    if not pins.is_approved(case):
+        return refuse_configuration("wrong container")
     if type(rule_bytes) is not bytes or type(architecture_bytes) is not bytes:
         return refuse_configuration("rule document rejected")
     if (
-        sha256(rule_bytes) != pins.RULES_SHA256
-        or sha256(architecture_bytes) != pins.ARCHITECTURE_SHA256
+        sha256(rule_bytes) != case.rules_sha256
+        or sha256(architecture_bytes) != case.architecture_sha256
     ):
         return refuse_configuration("ruleset-not-approved")
     container = open_container(
-        rule_bytes, architecture_bytes, pins.RULES_SHA256, pins.ARCHITECTURE_SHA256,
+        rule_bytes, architecture_bytes, case.rules_sha256, case.architecture_sha256,
     )
     if type(container) is not Container:
         return refuse_configuration("rule check failed")
     index = container.index
     if (
-        index["ruleset_id"] != pins.RULESET_ID
-        or container.rules_sha256 != pins.RULES_SHA256
-        or container.architecture_sha256 != pins.ARCHITECTURE_SHA256
+        index["ruleset_id"] != case.ruleset_id
+        or container.rules_sha256 != case.rules_sha256
+        or container.architecture_sha256 != case.architecture_sha256
     ):
         return refuse_configuration("wrong container")
     for bundle, role in ((pins.REQUEST_BUNDLE, "input"), (pins.RESULT_BUNDLE, "output")):
@@ -191,7 +207,59 @@ def p01_n6_container_view(rule_bytes, architecture_bytes):
             or section["command"] != pins.COMMAND
         ):
             return refuse_configuration("wrong container")
-    return RealContainerView(rule_bytes, architecture_bytes, index)
+    return RealContainerView(case, rule_bytes, architecture_bytes, index)
+
+
+def _same_index(approved, found):
+    """Same exact types, values, and order at every depth.
+
+    The depth is limited by ``approved``, so a malformed ``found`` always ends.
+    """
+
+    if type(approved) is not type(found):
+        return False
+    if type(approved) is dict:
+        return len(approved) == len(found) and all(
+            _same_index(one, two) for one, two in zip(approved.items(), found.items())
+        )
+    if type(approved) is tuple:
+        return len(approved) == len(found) and all(map(_same_index, approved, found))
+    return approved == found
+
+
+def approved_view(case, view):
+    """A private copy of the view when it is exactly the approved one, or None. D49-01.
+
+    The actual bytes are checked, not only the recorded digests. The index is read
+    again from the approved bytes. Nothing in the copy is shared with ``view``
+    except the bytes, which cannot change.
+    """
+
+    if not pins.is_approved(case) or type(view) is not RealContainerView:
+        return None
+    found = {name: getattr(view, name, None) for name in RealContainerView.__slots__}
+    for name in ("rule_bytes", "architecture_bytes"):
+        if type(found[name]) is not bytes:
+            return None
+    for name, value in (
+        ("ruleset_id", found["ruleset_id"]),
+        ("rules_sha256", found["rules_sha256"]),
+        ("architecture_sha256", found["architecture_sha256"]),
+        ("rules_sha256", sha256(found["rule_bytes"])),
+        ("architecture_sha256", sha256(found["architecture_bytes"])),
+    ):
+        if type(value) is not str or value != getattr(case, name):
+            return None
+    index = index_rules(read_rules(found["rule_bytes"]))
+    if not _same_index(index, found["index"]):
+        return None
+    return RealContainerView(case, found["rule_bytes"], found["architecture_bytes"], index)
+
+
+def p01_n6_container_view(rule_bytes, architecture_bytes):
+    """Accepted n = 6 entry point. The bound path does not call it. ED-48-9."""
+
+    return count_container_view(pins.approved_case("n6"), rule_bytes, architecture_bytes)
 
 
 def _is_filesystem_root(path):
@@ -275,9 +343,48 @@ def _overlaps(left, right, physical):
     return one[-1] in two or two[-1] in one
 
 
-def layout_problem(work_root, section_root, anchor_path, reserved_roots):
+def _parts(path):
+    return path.lower().split("/")
+
+
+def store_owner_problem(case, section_root, anchor_path):
+    """The path names the case that owns the store. ED-48A-1, ED-48A-2.
+
+    ``anchor_path`` is None in recovery. None is returned when the paths belong
+    to the case. This holds for an empty store, before any ledger entry exists.
+    """
+
+    if not pins.is_approved(case):
+        return "store owner"
+    folders = {pins.approved_case(name).folder for name in pins.CASE_NAMES}
+    if case.name == "n6":
+        # Accepted n = 6 stores keep any other name.
+        foreign = folders - {case.folder}
+        used = _parts(section_root) + ([] if anchor_path is None else _parts(anchor_path))
+        return "store owner" if foreign & set(used) else None
+    folder, _, leaf = section_root.rpartition("/")
+    above, _, name = folder.rpartition("/")
+    if leaf != "section" or name != case.folder:
+        return "store owner"
+    if anchor_path is not None and anchor_path != folder + "/anchor.json":
+        return "store owner"
+    if folders & set(_parts(above)):
+        return "store owner"
+    # Inside another store, this folder would also make that store refuse.
+    while True:
+        base = folder.rstrip("/")
+        if any(os.path.lexists(base + "/" + entry) for entry in ("ledger", "sections")):
+            return "store owner"
+        if _is_filesystem_root(folder):
+            return None
+        folder = parent_path(folder)
+
+
+def case_layout_problem(case, work_root, section_root, anchor_path, reserved_roots):
     """The ED-37-6 root layout. None when it is admitted. Nothing is created."""
 
+    if not pins.is_approved(case):
+        return "store owner"
     version_root = work_root + pins.VERSION_ROOT
     paths = (work_root, section_root, anchor_path, version_root) + reserved_roots
     if any(lexical_absolute(path) is None for path in paths):
@@ -285,11 +392,14 @@ def layout_problem(work_root, section_root, anchor_path, reserved_roots):
     # The authorized work root is the ignored dist directory. ED-38A-1.
     if not same_identity(work_root, work_root.rpartition("/")[0] + "/" + pins.WORK_ROOT_NAME):
         return "work root is not dist"
-    if len(section_root) > pins.SECTION_ROOT_LIMIT or len(work_root) > pins.WORK_ROOT_LIMIT:
+    if len(section_root) > case.section_root_limit or len(work_root) > pins.WORK_ROOT_LIMIT:
         return "path length"
     physical = {path: _physical(path) for path in paths}
     if any(found is None for found in physical.values()):
         return "unsafe physical path"
+    problem = store_owner_problem(case, section_root, anchor_path)
+    if problem is not None:
+        return problem
     # An anchor around the work root also surrounds the version root.
     for left, right in (
         (section_root, work_root), (section_root, anchor_path), (anchor_path, version_root),
@@ -311,6 +421,14 @@ def layout_problem(work_root, section_root, anchor_path, reserved_roots):
     if physical[anchor_path][0] == DIRECTORY:
         return "anchor is a directory"
     return None
+
+
+def layout_problem(work_root, section_root, anchor_path, reserved_roots):
+    """Accepted n = 6 entry point. The bound path does not call it. ED-48-9."""
+
+    return case_layout_problem(
+        pins.approved_case("n6"), work_root, section_root, anchor_path, reserved_roots,
+    )
 
 
 def _membership(root):
@@ -401,16 +519,16 @@ class RealOpened:
 
     __slots__ = (
         "base", "config", "view", "request_registry", "result_registry",
-        "runner", "call", "digest", "request_bytes",
+        "runner", "call", "digest", "request_bytes", "case",
     )
 
 
 def open_real_configuration(config):
     """RealOpened, or ConfigurationRefusal before any write or launch."""
 
-    refused = closed_configuration(config)
-    if refused is not None:
-        return refused
+    case = closed_configuration(config)
+    if type(case) is ConfigurationRefusal:
+        return case
     derived = {name: config[name] for name in _PASSED}
     derived.update({name: config[name] for name in _HELD if name in config})
     # Accepted open_configuration requires these two keys to exist. The bound
@@ -426,11 +544,11 @@ def open_real_configuration(config):
     if type(base) is ConfigurationRefusal:
         return base
 
-    rule_bytes = config["p01_n6_rule_bytes"]
-    architecture_bytes = config["p01_n6_architecture_bytes"]
+    rule_bytes = config[case.rule_key]
+    architecture_bytes = config[case.architecture_key]
     if (
-        sha256(rule_bytes) != pins.RULES_SHA256
-        or sha256(architecture_bytes) != pins.ARCHITECTURE_SHA256
+        sha256(rule_bytes) != case.rules_sha256
+        or sha256(architecture_bytes) != case.architecture_sha256
     ):
         return refuse_configuration("ruleset-not-approved")
     checks = check(rule_bytes, architecture_bytes)
@@ -439,7 +557,7 @@ def open_real_configuration(config):
     rules = read_rules(rule_bytes)
     if type(rules) is not Document:
         return refuse_configuration("rule document rejected")
-    view = p01_n6_container_view(rule_bytes, architecture_bytes)
+    view = count_container_view(case, rule_bytes, architecture_bytes)
     if type(view) is ConfigurationRefusal:
         return view
     request_registry = generated_registry(rules, pins.REQUEST_BUNDLE)
@@ -450,7 +568,7 @@ def open_real_configuration(config):
         return result_registry
 
     request_bytes = config["count_request_bytes"]
-    if sha256(request_bytes) != pins.REQUEST_SHA256:
+    if sha256(request_bytes) != case.request_sha256:
         return refuse_configuration("count request pin mismatch")
     decoded = decode_exact(request_bytes, request_registry)
     if type(decoded) is ConfigurationRefusal:
@@ -458,15 +576,15 @@ def open_real_configuration(config):
     if type(decoded) is not Document:
         return refuse_configuration("count request rejected")
     payload = payload_of(decoded)
-    if payload.get("n") != pins.N:
+    if payload.get("n") != case.n:
         return refuse_configuration("count request pin mismatch")
     if payload.get("sources"):
         return refuse_configuration("nonempty SourceRefs not admitted")
 
     work_root = config["work_root"]
     section_root = config["section_root"]
-    if layout_problem(
-        work_root, section_root, config["anchor_path"], config["reserved_roots"],
+    if case_layout_problem(
+        case, work_root, section_root, config["anchor_path"], config["reserved_roots"],
     ) is not None:
         return refuse_configuration("unsafe path")
     version_root = work_root + pins.VERSION_ROOT
@@ -501,4 +619,5 @@ def open_real_configuration(config):
     opened.call = call
     opened.digest = call_digest(call)
     opened.request_bytes = request_bytes
+    opened.case = case
     return opened
