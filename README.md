@@ -11,9 +11,11 @@
 | PROJECT-10 coordinator, verified with fixtures | Accepted and published, `07d22b437ecfb104957cde2c5c331576dacc2d12` |
 | PROJECT-01 wrapper and command-line source | Accepted and published, `57aff58a95b369b340f45418852e412027b819ae` |
 | Native `P01.count` through the coordinator, `n = 6` | Accepted and published, `0b58b3299a796190ae7e795804c3b7eeecc9597d` |
-| Native `P01.count` through the coordinator, `n` = 1, 4, and 12 | Accepted, committed locally as `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827` and not yet pushed |
+| Native `P01.count` through the coordinator, `n` = 1, 4, and 12 | Accepted and published, `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827` |
 | Complete PROJECT-10 real-mode integration | Incomplete |
 | PROJECT-02 through PROJECT-09 | Not started |
+
+On 2026-12-28 Assignment 56 published commit `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827` and its documentation correction, commit `4b600412dd95fb78eb8b0a1e8445abcba63b5cc0`, on `main`. The table describes that publication checkpoint.
 
 The Mathematical Machine is not complete. What is accepted, unsupported, limited, and still to be designed is in [`docs/PROJECT_10_P01_COUNT_INTEGRATION.md`](docs/PROJECT_10_P01_COUNT_INTEGRATION.md) for `n = 6` and in [`docs/PROJECT_10_P01_COUNT_EXTENSION.md`](docs/PROJECT_10_P01_COUNT_EXTENSION.md) for `n` = 1, 4, and 12. No mathematical capability beyond that scope is claimed. The dated decisions below are history. This table governs where they differ.
 
@@ -38,7 +40,7 @@ This repository is a new history. It is a place to rebuild the mathematical mach
 11. [`docs/VERIFICATION.md`](docs/VERIFICATION.md) — what must be checked, including the direct composition enumeration, and what a passing test does not prove.
 12. [`docs/BACKUP.md`](docs/BACKUP.md) — the current backup state, the designations, and the original backup arrangements.
 13. [`docs/COMPLETION_RECORD_TEMPLATE.md`](docs/COMPLETION_RECORD_TEMPLATE.md) — the blank template. The PROJECT-01 record is [`project01_ordered_units/COMPLETION_RECORD.md`](project01_ordered_units/COMPLETION_RECORD.md). It registers the acceptance of the mathematical core and the published commit. It does not authorize a further commit.
-14. [`docs/PUBLICATION_STATUS.md`](docs/PUBLICATION_STATUS.md) — the published commits, the local commit, and how to read older records and fingerprint lists.
+14. [`docs/PUBLICATION_STATUS.md`](docs/PUBLICATION_STATUS.md) — the published commits at a dated checkpoint, and how to read older records and fingerprint lists.
 
 ## Authority
 

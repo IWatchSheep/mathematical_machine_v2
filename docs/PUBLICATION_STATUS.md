@@ -1,10 +1,10 @@
 # Publication status, and how to read older records
 
-**Status, 2026-12-28.** This file clarifies records that keep their original wording or their original bytes. It changes no acceptance, design, or evidence, and it authorizes nothing.
+**Status at the publication checkpoint of Assignment 56, 2026-12-28.** This file clarifies records that keep their original wording or their original bytes. It changes no acceptance, design, or evidence, and it authorizes nothing.
 
 ## Published commits
 
-All are on `main` at `https://github.com/IWatchSheep/mathematical_machine_v2`.
+All are on `main` at `https://github.com/IWatchSheep/mathematical_machine_v2`. The table ends with that checkpoint. A later commit is not listed here, and the Git history shows it.
 
 | Content | Commit |
 |---|---|
@@ -17,14 +17,10 @@ All are on `main` at `https://github.com/IWatchSheep/mathematical_machine_v2`.
 | PROJECT-01 source checkpoint | `57aff58a95b369b340f45418852e412027b819ae` |
 | Native `P01.count` integration, `n = 6` | `0b58b3299a796190ae7e795804c3b7eeecc9597d` |
 | Documentation corrections of 2026-12-27 | `66f8349377983cc01dc26145c56b0ba9fed4c875` |
-
-## Local commit, not yet published
-
-| Content | Commit |
-|---|---|
 | Native `P01.count` integration, `n` = 1, 4, and 12, accepted on 2026-12-28 | `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827` |
+| Documentation correction for that extension | `4b600412dd95fb78eb8b0a1e8445abcba63b5cc0` |
 
-Its parent is the last published commit above. The record is [`PROJECT_10_P01_COUNT_EXTENSION.md`](PROJECT_10_P01_COUNT_EXTENSION.md).
+Assignment 56 published the last two commits on 2026-12-28 with one normal push. The record of the extension is [`PROJECT_10_P01_COUNT_EXTENSION.md`](PROJECT_10_P01_COUNT_EXTENSION.md).
 
 PROJECT-10 is not complete, and PROJECT-02 through PROJECT-09 are not started.
 
@@ -65,7 +61,9 @@ Assignment 45 corrected only status wording and notes in the eight documents bel
 | `reference/INFRA_03_GOVERNING_PASSAGES.md` | `278d7c2bc04ba487e49ecae05d9e19041eb535bd3bbc9d0c78cd81575f2e8297` |
 | `reference/PROJECT_10_GOVERNING_PASSAGES.md` | `51b5ff1c2f644db38da8090e392a2cddcc3ef83b29d20cda8f8a1daf6735bc85` |
 
-On 2026-12-28 a second correction of status wording was prepared. It changes three of these eight documents again: `project10_integration/INTERFACE.md`, `project10_integration/COMPLETION_RECORD.md`, and `reference/PROJECT_10_GOVERNING_PASSAGES.md`. Their bytes between the two corrections are in commit `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827`.
+On 2026-12-28 a second correction of status wording, commit `4b600412dd95fb78eb8b0a1e8445abcba63b5cc0`, changed three of these eight documents again: `project10_integration/INTERFACE.md`, `project10_integration/COMPLETION_RECORD.md`, and `reference/PROJECT_10_GOVERNING_PASSAGES.md`. Their bytes between the two corrections are in commit `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827`.
+
+Assignment 57 prepared a third correction, of publication and backup status only. It changes `project10_integration/INTERFACE.md` and `reference/PROJECT_10_GOVERNING_PASSAGES.md` again. Their bytes between the second and the third correction are in commit `4b600412dd95fb78eb8b0a1e8445abcba63b5cc0`.
 
 No test checks the bytes of these eight documents. The files that tests do check, the frozen designs and the locked source files, are unchanged.
 
