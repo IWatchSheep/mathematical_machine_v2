@@ -1,0 +1,660 @@
+{
+ "cases": [
+  {
+   "case": "N-2 empty and singleton",
+   "command": "fit-set",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "be5055ec37ba61036aec41be54a14019bf64d09c275415ea4bfcf5cc0424c09c",
+   "output_sha256": "f54c33e5d120c4c644ee1ea58a7feca4de6e607ff6c5cecc32a10d7bcd13f707",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.7
+  },
+  {
+   "case": "fit-set of three sets",
+   "command": "fit-set",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "f9af73d414aeb5a24efd1c95f969f41aaa40e0a3d8979aaded2e568457785728",
+   "output_sha256": "02861e451e0449714168f5a1a92c67f5e565834d65e5cdfa67e85ccd2fac0154",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.19
+  },
+  {
+   "case": "points not increasing",
+   "command": "fit-set",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "af4141e608c5dc6dabc676f88891462e5000cdb1f53585d0065c4ad5ca6fc460",
+   "output_sha256": "db78bd89aa84e9b392e9bacb64134f4d20d8a27c32f9cba1c4423a24b64c4113",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.19
+  },
+  {
+   "case": "N-3 a float",
+   "command": "fit-rows",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "76c01d27a8cec1ae69b8d51f4c57dcab95cf4620b9422b3b653d4cb3cd03e634",
+   "output_sha256": "74f6c609fe166693b9c9397edc7ae7697faff50756a6b65df5053e94b37da624",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.23
+  },
+  {
+   "case": "skeleton with a gap",
+   "command": "skeleton",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "bfe11a3294cf0aed7f8849e4fe80d9eb98fbdf3820993d3f31992edc6f6fa081",
+   "output_sha256": "e7ffb51575510c79b58760d9399fa7b4ab36a5a119b921e409ac7d3871502fc6",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.19
+  },
+  {
+   "case": "M-0",
+   "command": "merge",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "860144ab17c646c4f9855376ba3e89ebe850c5d68de872f0a969ad091815f20e",
+   "output_sha256": "4c88c453dfca9f96c2803d35e9b2541e1d9e401896d531d4be04322671ca8170",
+   "passed": true,
+   "program": "project03",
+   "program_sha256": "dcfd2ab88d4bd5c1b99f4be76d53c50690bad83d079202f5dd2494f789c5de51",
+   "quiet": true,
+   "seconds": 0.73
+  },
+  {
+   "case": "N-1 no common cycle",
+   "command": "merge",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "37f44e6b0d1adec58ea62da0c99a09b8386467582d3f3b86e952506d4d5ca97d",
+   "output_sha256": "9e81600792c5a3a6f43b5ff0a8baaaf15ad0482f9843b97ea120c2c0c5b3fa26",
+   "passed": true,
+   "program": "project03",
+   "program_sha256": "dcfd2ab88d4bd5c1b99f4be76d53c50690bad83d079202f5dd2494f789c5de51",
+   "quiet": true,
+   "seconds": 0.2
+  },
+  {
+   "case": "N-12 uniform union",
+   "command": "merge",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "6ac173dd92665aae9f77581dbe0603ac6b786e59c7f82a2d5c83567cca5362b9",
+   "output_sha256": "fcb74f44256220e96bf9ccdff81582afe6c4b3be81b4d6012d4466e2cafd90d2",
+   "passed": true,
+   "program": "project03",
+   "program_sha256": "dcfd2ab88d4bd5c1b99f4be76d53c50690bad83d079202f5dd2494f789c5de51",
+   "quiet": true,
+   "seconds": 0.19
+  },
+  {
+   "case": "a start that is not shared",
+   "command": "merge",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "1559797a26c67bd4336e47d727a8dba49ccbf53ee5c3d72acf8a40020ac2c5bb",
+   "output_sha256": "0e51729d4ef287211ab95e1036b3c491fec70df684ee636f48ca2510fd849b1b",
+   "passed": true,
+   "program": "project03",
+   "program_sha256": "dcfd2ab88d4bd5c1b99f4be76d53c50690bad83d079202f5dd2494f789c5de51",
+   "quiet": true,
+   "seconds": 0.18
+  },
+  {
+   "case": "the same lattice twice",
+   "command": "merge",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "b806bbf92168f7b33b0d26cb5334b510ec28a8b6e9249fad09370317b3b5c67c",
+   "output_sha256": "80693c1e795f6d957ffe5fa2d2e8069ab67211327cd1bee9c4ea55e3ea38ec48",
+   "passed": true,
+   "program": "project03",
+   "program_sha256": "dcfd2ab88d4bd5c1b99f4be76d53c50690bad83d079202f5dd2494f789c5de51",
+   "quiet": true,
+   "seconds": 0.21
+  },
+  {
+   "case": "N-8 (3, 2)",
+   "command": "trajectory",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "a57a78eb20ba2b28e58b4d96692967f3c1432f5f827535f8f24542f47267cc8d",
+   "output_sha256": "48578ac99a5d804a804e2a27fa38d434f1b734860a278b3ce09c7547bb6100c0",
+   "passed": true,
+   "program": "project05",
+   "program_sha256": "553c74e87ab3da90e69849fc68d7b8c2bbd7be41059aebb5334f31a3bb2926f9",
+   "quiet": true,
+   "seconds": 0.74
+  },
+  {
+   "case": "M-D5 (2, 1, 3)",
+   "command": "trajectory",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "ef251571cebbcba2657e4c1ca851d954ec1f51ae20c44ce215689aaa29d722e5",
+   "output_sha256": "3940c4dc6eeba815258e9dec0b5d517ae0dd2c2ba05458d4f2b15fd37d989f90",
+   "passed": true,
+   "program": "project05",
+   "program_sha256": "553c74e87ab3da90e69849fc68d7b8c2bbd7be41059aebb5334f31a3bb2926f9",
+   "quiet": true,
+   "seconds": 0.21
+  },
+  {
+   "case": "M-D6 (2, 2, 2)",
+   "command": "refine",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "7df950fe9bc431900ab358f59e41a1689ae2ba78ca47f42d209916af8ed00402",
+   "output_sha256": "ca4a38847601507b81a005ef9709915a972fca2af507a393b91d6b151de575bf",
+   "passed": true,
+   "program": "project05",
+   "program_sha256": "553c74e87ab3da90e69849fc68d7b8c2bbd7be41059aebb5334f31a3bb2926f9",
+   "quiet": true,
+   "seconds": 0.19
+  },
+  {
+   "case": "M-D6 (1, 1, 1, 1, 1, 1)",
+   "command": "refine",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "a7eda9e1087cd51454e8de5a0f4e1c0a24f69cd841bf8f6ef7d7c80bbb8b26bb",
+   "output_sha256": "e3adf633df9cb5edd2b890b7dfbe91af2082286a1c208815245d823d625d7241",
+   "passed": true,
+   "program": "project05",
+   "program_sha256": "553c74e87ab3da90e69849fc68d7b8c2bbd7be41059aebb5334f31a3bb2926f9",
+   "quiet": true,
+   "seconds": 0.2
+  },
+  {
+   "case": "census of 16",
+   "command": "census",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "e6852e73f44b9cc47e406853ec476c3893189fd1fc11b02490987d80f5da9ff5",
+   "output_sha256": "007c877205956c1482d7cd58914dbf27862f583ef1abfbd27233bb51c4b7dc81",
+   "passed": true,
+   "program": "project05",
+   "program_sha256": "553c74e87ab3da90e69849fc68d7b8c2bbd7be41059aebb5334f31a3bb2926f9",
+   "quiet": true,
+   "seconds": 2.45
+  },
+  {
+   "case": "census of 17",
+   "command": "census",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "219bd1d67fc59e6b5c7f0a5e7bc40b865dd9aa7b240d1435bb8557fd993cb8b6",
+   "output_sha256": "32cb93f40801592910d6597e5afd80be2bce8112af21509eb29ec2d7dc8fe69a",
+   "passed": true,
+   "program": "project05",
+   "program_sha256": "553c74e87ab3da90e69849fc68d7b8c2bbd7be41059aebb5334f31a3bb2926f9",
+   "quiet": true,
+   "seconds": 0.17
+  },
+  {
+   "case": "sum is not n1",
+   "command": "trajectory",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "67fbef2314171595075cdd7593f7da6299bdf151c83a9c3dcfd007dd357f82a2",
+   "output_sha256": "ac7a2142fb462b4f9518aa371962322ad9311606208a9bc6d9258ffecdcc3466",
+   "passed": true,
+   "program": "project05",
+   "program_sha256": "553c74e87ab3da90e69849fc68d7b8c2bbd7be41059aebb5334f31a3bb2926f9",
+   "quiet": true,
+   "seconds": 0.16
+  },
+  {
+   "case": "N-8 five, one, 36",
+   "command": "arithmetic",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "14a36e5267a1db05edaac82561fee6d553a29bbc046dbd91d05c338e9b47777f",
+   "output_sha256": "9d8053c72865dfb86ae8ac2871c408b015f15f2aa29d30870ee5297aa1838742",
+   "passed": true,
+   "program": "project06",
+   "program_sha256": "e44a8158d79d2c7b4806c1de4b02cd9b574ad642f852c1ff60f923181c915e47",
+   "quiet": true,
+   "seconds": 0.75
+  },
+  {
+   "case": "N-1 eight and six",
+   "command": "arithmetic",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "60d73f4fbde9eb214419ed4fff14c4be6a8ee2ab8bd6dde0135c5f90d09e5d52",
+   "output_sha256": "a86d24ea4fe766be12fc6a73e8659c3d8e422bebc3692b6fa019a0794b33edea",
+   "passed": true,
+   "program": "project06",
+   "program_sha256": "e44a8158d79d2c7b4806c1de4b02cd9b574ad642f852c1ff60f923181c915e47",
+   "quiet": true,
+   "seconds": 0.19
+  },
+  {
+   "case": "a value over the limit",
+   "command": "arithmetic",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "f68bf16aabda76e5649430c8708f39b4b954605fc697827ce536360af0e6b7dc",
+   "output_sha256": "9af7d5f72d0934bf1e36e62c940602c25518b57e53e89ed3e2444b3ff37bb321",
+   "passed": true,
+   "program": "project06",
+   "program_sha256": "e44a8158d79d2c7b4806c1de4b02cd9b574ad642f852c1ff60f923181c915e47",
+   "quiet": true,
+   "seconds": 0.17
+  },
+  {
+   "case": "row 1 alone, M",
+   "command": "row1",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "291d26236e300ccd9488207c9a80875256720c380f2163e20fcc60a9132a2e99",
+   "output_sha256": "94e11b8125dcb81ead9858ffcd26c742202d245c8ea96c8f05348f38be3c54e4",
+   "passed": true,
+   "program": "project04",
+   "program_sha256": "51963b968a5a846ca6ab89338a7b90f8f729d21e024ec0b82e0ef0144adf958e",
+   "quiet": true,
+   "seconds": 0.77
+  },
+  {
+   "case": "N-9 affine without a match",
+   "command": "outcome",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "a7cfb56442dffdfb98d3ac81ac106885a3f1f178c9efb8376e878dbf91aead14",
+   "output_sha256": "ac64119f6ffc3bde524c281e775749a14f7050aa6b4177ff7a4a4b6b3d43f292",
+   "passed": true,
+   "program": "project08",
+   "program_sha256": "837c570787d07aab8c7d9c271669e9520b814693a1248f0aa62d96d7b1bc50d4",
+   "quiet": true,
+   "seconds": 0.69
+  },
+  {
+   "case": "N-10 no valence",
+   "command": "outcome",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "d7d63137456cf2096b61652eb788e4279da1d25f77aac5270f60937d39381379",
+   "output_sha256": "2e2d765a518ff640188674f8165cd86be74662eea1dc1c8ba940d68b526d7f80",
+   "passed": true,
+   "program": "project08",
+   "program_sha256": "837c570787d07aab8c7d9c271669e9520b814693a1248f0aa62d96d7b1bc50d4",
+   "quiet": true,
+   "seconds": 0.18
+  },
+  {
+   "case": "a shape that contradicts the composition",
+   "command": "outcome",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "3f3e3e50661fc2d236432cf30e69dff1a89f87f687e147f7250c1205c6264bae",
+   "output_sha256": "c80945653e4ded118264d71101fdb4410f351db2bc55d14df8e820b6441fa096",
+   "passed": true,
+   "program": "project08",
+   "program_sha256": "837c570787d07aab8c7d9c271669e9520b814693a1248f0aa62d96d7b1bc50d4",
+   "quiet": true,
+   "seconds": 0.18
+  },
+  {
+   "case": "the right shape of (3, 2, 1)",
+   "command": "outcome",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "a073c1317920fa51b96ae8e8af05f7243e3de19a43ba105f9b2b25875dbd3ef7",
+   "output_sha256": "8a103e6484b87b578a66d66188daef257a62dc50cb7eaaf406f091ef990a501f",
+   "passed": true,
+   "program": "project08",
+   "program_sha256": "837c570787d07aab8c7d9c271669e9520b814693a1248f0aa62d96d7b1bc50d4",
+   "quiet": true,
+   "seconds": 0.18
+  },
+  {
+   "case": "a valuation of another episode",
+   "command": "outcome",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "a2d404edbedbcb988489ff52ba81eddbe5713c415fd914f1604d7ba1024a2b85",
+   "output_sha256": "44fc999c94bda297f5b091fca8ac6a438c25652b98130ab5b12f66bc21420d40",
+   "passed": true,
+   "program": "project08",
+   "program_sha256": "837c570787d07aab8c7d9c271669e9520b814693a1248f0aa62d96d7b1bc50d4",
+   "quiet": true,
+   "seconds": 0.2
+  },
+  {
+   "case": "M's journey",
+   "command": "journey",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "e4d0828f7310a7f4a21d17231f463c5cebd4b18bf6f57e09785e3955e733e312",
+   "output_sha256": "580a722f7c5b24b8b82d61e5242122c8be4735ff69c1d659e02f93d88a3cd784",
+   "passed": true,
+   "program": "project07",
+   "program_sha256": "5c814a30a3ffd4f01ad08397951fdbce3bf65ca05e0c36b9a933e6502ae7619a",
+   "quiet": true,
+   "seconds": 0.73
+  },
+  {
+   "case": "a knot at another height",
+   "command": "journey",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "5ae6dcd960b7e45df8df0dbd849e2f08be9e2199a17ae42ea9a3186932d9741d",
+   "output_sha256": "1c990ce4a57413916dccdf4d482b3396b503f755614e8f93c531c46b1597be89",
+   "passed": true,
+   "program": "project07",
+   "program_sha256": "5c814a30a3ffd4f01ad08397951fdbce3bf65ca05e0c36b9a933e6502ae7619a",
+   "quiet": true,
+   "seconds": 0.31
+  },
+  {
+   "case": "a terminal at other columns",
+   "command": "journey",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "8ba8c60e73ba091c7e665cdb1d714e59b5ba91bd9805a41c684e6d9f853c330d",
+   "output_sha256": "a5428921d9d5b604d798b31c411d2df677adc5b1463ac80cb034765c6e12f179",
+   "passed": true,
+   "program": "project07",
+   "program_sha256": "5c814a30a3ffd4f01ad08397951fdbce3bf65ca05e0c36b9a933e6502ae7619a",
+   "quiet": true,
+   "seconds": 0.26
+  },
+  {
+   "case": "a group of another width",
+   "command": "journey",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "fb355c102408bea267f5c6e19b9e445919e7a8a8ba9b1d7610aca73d2bc1cfba",
+   "output_sha256": "e0e26797c323c1367495190c454e00dd4b98133955c6c63496aa5147097859a4",
+   "passed": true,
+   "program": "project07",
+   "program_sha256": "5c814a30a3ffd4f01ad08397951fdbce3bf65ca05e0c36b9a933e6502ae7619a",
+   "quiet": true,
+   "seconds": 0.22
+  },
+  {
+   "case": "the five equalities of 6",
+   "command": "correspond",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "783c00fefdfadd18b0466160bf3eb1c193ccc13180c16df1e2b4d5cdc120a646",
+   "output_sha256": "121aa97cd41be84e24f1b8216be701394fa5b24ae8e10f296493c99a6ae33de3",
+   "passed": true,
+   "program": "project09",
+   "program_sha256": "648b28b156f75ee3e716408531dfdf2174f129b31c2dfcc19358de6a149ebf2e",
+   "quiet": true,
+   "seconds": 0.65
+  },
+  {
+   "case": "counts of 99",
+   "command": "correspond",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "559b2c911025848101e461bf77425d38954e7eb8a93906cdd655689ea0e63516",
+   "output_sha256": "ed94f361ed1d3d2f411dbcb43544f7bd2ccf9b6e6c4bdfea89ce2b86a23c79f9",
+   "passed": true,
+   "program": "project09",
+   "program_sha256": "648b28b156f75ee3e716408531dfdf2174f129b31c2dfcc19358de6a149ebf2e",
+   "quiet": true,
+   "seconds": 0.21
+  },
+  {
+   "case": "factor pairs are missing",
+   "command": "correspond",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "d772b647213be005d4369d0a25d9ca3d21075b80ac47fb09175b992da2424771",
+   "output_sha256": "9d3bb280f9a696895527cf3185b02661654d9a4cdf2d5356e7efe6fb2a4ee33a",
+   "passed": true,
+   "program": "project09",
+   "program_sha256": "648b28b156f75ee3e716408531dfdf2174f129b31c2dfcc19358de6a149ebf2e",
+   "quiet": true,
+   "seconds": 0.22
+  },
+  {
+   "case": "unknown command",
+   "command": "outcomes",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "3f3c1299d91a26662f8029535af68bae2f9bc4839ba840789016beeb744a983a",
+   "output_sha256": "33e9ddb470d7dddbd2dacaedecb887b3c8c141ca9183ea2c6391ac6cb0673b5b",
+   "passed": true,
+   "program": "project08",
+   "program_sha256": "837c570787d07aab8c7d9c271669e9520b814693a1248f0aa62d96d7b1bc50d4",
+   "quiet": true,
+   "seconds": 0.14
+  }
+ ],
+ "groups": [
+  "fit",
+  "merge",
+  "shape",
+  "integer",
+  "logic",
+  "join"
+ ],
+ "label": "f1_groups",
+ "programs": {
+  "project01": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "d54a4ec3c7194a44894a948c9fc1e88ac00073ba5d9f99c0b4e780d3f405fc14",
+   "source": "11b833aafa791f8319bce4f56d585b0a54fb7cda83c12d4a09454e60789cd9ce"
+  },
+  "project02": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "674a84883c13f2970a891a583e598df18645ac94e5d8a768cce450287c749cfd",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project03": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "fa1ca312419949a9a7ed29b0f72a093eb75efd975bbe97bae5d9a30c1aa8cb38",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project04": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "39a7e6977ef71c012adb31fafed85b7ef4141f26f0f2ba2bdf2e0d644a298d19",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project05": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "a7b51cb73e35a1e8c6c23a7e2e3b31e1c3b0e632a7442cd51d72a3bfc51424cc",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project06": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "37299869ec89984342c5163b433ff99e142942d6c1851c21cc90ac5bd13057d9",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project07": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "50453d6731d08e2f0029325283833f13dd81fc745322c79f5f9c60ca5fa76b09",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project08": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "a51e9866523f5691342a4aa125ae730f0f6e7b92f6c612a31347129f9934dc51",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project09": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "d95ded9fbf3d3c17c787b8e8efd2130ece0d0ac9fbd7f98fee3eade19e650c9d",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project10": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "e6af24ee5190b88bb33afe14641fd0d6bc018439dae33e908431dc678680b59f",
+   "source": "914056c0343d939396d359764867bf7af14eb8532af6435161d2c79f2dfe6728"
+  }
+ },
+ "system": "Windows-11-10.0.26300-SP0",
+ "utc": "2027-01-01T23:03:01Z"
+}

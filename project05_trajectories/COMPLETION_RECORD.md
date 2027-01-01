@@ -1,11 +1,11 @@
 # PROJECT-05 completion record — Polygon and staircase trajectories
 
-**Status: candidate of Assignments 77 to 79, not accepted.** This record is not an acceptance. Sections 3 and 7 have no approval yet.
+**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
 
 ## 1. Identity
 
 - Project id: PROJECT-05
-- Interface version: 0.3.0, a candidate version
+- Interface version and artifact version: 1.0.0, provisional. Schema `project05.io` 1.0.0
 - Component directory: `project05_trajectories/`
 - Date of this record: 2027-01-01
 
@@ -15,13 +15,14 @@
 - Theorems the checks rely on: 02 Prop. 13, 14; 03 Prop. 5.4; 02a K6a. Derived again in [`design/REQUIREMENTS.md`](design/REQUIREMENTS.md)
 - Assumptions of §F.4: A5
 - Engineering decisions: labeled in `design/REQUIREMENTS.md` and [`INTERFACE.md`](INTERFACE.md)
+- Approved amendments that concern it, in `docs/AMENDMENTS_79.md`: AM-78-11, no heights H₁
 - Left open: Whether polygon or staircase is the meaningful curve is open (A5). The optional height samples H₁ of §F.3 are not offered.
 
 ## 3. Design
 
 - Five documents in [`design/`](design/). They were written in the same assignment as the code; the code was not started from an approved design. The Author allowed this for Assignments 77 to 79
-- The Author's design approval: **none yet**
-- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 and 78, in the review archive
+- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79. A separate approval of this design: **none yet**
+- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 79, in the review archive
 - Expected results: from README §F.5, §G.7, §G.8 and by hand. None was taken from the program
 
 ## 4. Interface
@@ -33,24 +34,51 @@
 
 - Requirement to test: [`TRACEABILITY.md`](TRACEABILITY.md)
 - Command: `python -m unittest project05_trajectories.tests.test_project05`
-- Result: 22 tests ran, 0 skipped, all passed. CPython 3.15.2, Windows 11
+- Result: 22 tests ran twice, 0 skipped, all passed. CPython 3.15.2, Windows 11
 - Independent oracle: described in [`design/EXPECTED_RESULTS.md`](design/EXPECTED_RESULTS.md)
-- Mutation test of `core.py`, `component.py`, `verify.py`: 190 changed programs were noticed, 2 were not. The record judges each of those in `review/MUTATION_JUDGEMENT_78.md` and `review/MUTATION_JUDGEMENT_79.md`, which are in the review archive and not in the repository
-- Failures kept in the record: `review/FAULTS_77.txt`, `review/FAULTS_78.txt`, and `review/FAULTS_79.txt` of the review archive
-- Not run: Linux, a second Windows computer
+- Mutation test of `core.py`, `component.py`, `verify.py`: 190 changed programs were noticed, 2 were not. Each of those is judged in `review/MUTATION_JUDGEMENT_78.md`, `_79.md`, and `_80.md`, which are in the review archive and not in the repository
+- Failures kept in the record: `review/FAULTS_77.txt` to `review/FAULTS_80.txt` of the review archive
+- ChatGPT ran the 1,480 tests of version 0.3.0 twice on Linux: none failed, 5 skipped. For version 1.0.0 Linux is **open**. A second Windows computer: not run
 
 ## 6. Program
 
 - `project05.exe`, onedir, PyInstaller 6.22.3, CPython 3.15.2, 19 files. Not in Git
-- SHA-256 of the program: `138fe7f2314f38faf15610db177e0fab37b7aac56817da778bd23f91c5a84e61`
-- SHA-256 of `manifest.json`: `1f5d380d1120ad32d93a6ac513830d95613132ef0bfb4caa4e911af0fadf4111`
-- `source_commit` in the manifest is a digest of the source files, because nothing is committed. An accepted release needs a build from a commit
+- SHA-256 of the program: `553c74e87ab3da90e69849fc68d7b8c2bbd7be41059aebb5334f31a3bb2926f9`
+- SHA-256 of `manifest.json`: `a7b51cb73e35a1e8c6c23a7e2e3b31e1c3b0e632a7442cd51d72a3bfc51424cc`
+- Built from a fresh checkout of the local commit `787958b954e2736ca9a9e3817de21c45e539738b`, tree `d8cf8a59fb7832d778fb6220d4d98e7c0ecb66bf`. `source_commit` in the manifest is its OD-23-2 identity, the SHA-256 of the raw commit object: `bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97`
+- Repeated from a second fresh checkout in another folder: every file and the manifest are byte for byte the same. `PYTHONHASHSEED=1`, `SOURCE_DATE_EPOCH=1798761600`, wheels and interpreter as locked
 - Native runs: [`../master_example/evidence/`](../master_example/evidence/)
 
-## 7. Limits and review
+## 7. Requirements, code, tests, and native evidence
+
+Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
+
+| ID | Code | Tests | Code ran in the tests | Native evidence |
+|---|---|---|---|---|
+| P05.V1 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_look_at_every_curve` | yes | checked inside each answer, **indirect**: 18 completed stages of P05 in 6 sets |
+| P05.V2 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_look_at_every_curve` | yes | checked inside each answer, **indirect**: 18 completed stages of P05 in 6 sets |
+| P05.V3 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_look_at_every_curve` | yes | checked inside each answer, **indirect**: 18 completed stages of P05 in 6 sets |
+| P05.V4 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_look_at_every_curve` | yes | checked inside each answer, **indirect**: 18 completed stages of P05 in 6 sets |
+| P05.V5 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_look_at_every_curve` | yes | checked inside each answer, **indirect**: 18 completed stages of P05 in 6 sets |
+| P05.E1 | `composition`, `component.py` | `test_e_malformed`, `test_zero_is_not_positive`, `test_rejected_compositions`, `test_refused_numbers` | yes | case: f1_groups: case "sum is not n1", exit 2 |
+| P05.OP.POLYGON | `polygon` | `test_both_agree_at_knots_and_the_staircase_is_never_above` | yes | command answered, **indirect**: P05.trajectory completed 16 times |
+| P05.OP.STAIRCASE | `staircase` | `test_the_staircase_classes` | yes | command answered, **indirect**: P05.trajectory completed 16 times |
+| P05.OP.CLASSIFY | `classify` | `test_prop_13_for_every_composition_up_to_10` | yes | command answered, **indirect**: P05.trajectory completed 16 times |
+| P05.OP.REFINE | `refine` | `test_m_d6_refine` | yes | command answered, **indirect**: f1_groups: case "M-D6 (2, 2, 2)"; f1_groups: case "M-D6 (1, 1, 1, 1, 1, 1)" |
+| P05.OP.CENSUS | `census` | `test_prop_5_4_census` | yes | command answered, **indirect**: P05.census completed 2 times |
+| M-D1 | `trajectory` | `test_m_d1` | yes | value compared: f1_m: M-D1 knots, M-D1 polygon, M-D1 staircase, M-D1 turns, M-D1 classes |
+| M-D2 | `trajectory` | `test_m_d2_to_m_d5` | yes | **none: tests only** |
+| M-D3 | `trajectory` | `test_m_d2_to_m_d5` | yes | **none: tests only** |
+| M-D4 | `trajectory` | `test_m_d2_to_m_d5` | yes | **none: tests only** |
+| M-D5 | `trajectory` | `test_m_d2_to_m_d5` | yes | case: f1_groups: case "M-D5 (2, 1, 3)", exit 0 |
+| M-D6 | `refine` | `test_m_d6_refine`, `test_prop_14_refinement` | yes | case: f1_groups: case "M-D6 (2, 2, 2)", exit 0; f1_groups: case "M-D6 (1, 1, 1, 1, 1, 1)", exit 0 |
+| M-D7 | `census` | `test_m_d7_census`, `test_prop_5_4_census` | yes | value compared: f1_m: M-D7 |
+| N-8 | `trajectory` | `test_n_8_prime_count_is_not_always_linear` | yes | case: f1_groups: case "N-8 (3, 2)", exit 0; f1_groups: case "N-8 five, one, 36", exit 0 |
+
+## 8. Limits and review
 
 - A curve of at most 2,000 columns; a census of n up to 16, because it enumerates 2^(n−1) structures.
-- Dependencies: PROJECT-01 core; `machine_component` 0.3.0; the accepted exchange, runner, and sorter
+- Dependencies: PROJECT-01 core; `machine_component` 1.0.0; the accepted exchange, runner, and sorter
 - Independent review: **open**
 - Author's decision: **open**
-- Authorized commit: **none**
+- Commits: local only, authorized in Assignment 80. Publication: **not authorized**

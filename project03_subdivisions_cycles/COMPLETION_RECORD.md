@@ -1,11 +1,11 @@
 # PROJECT-03 completion record — Common subdivisions and cycles
 
-**Status: candidate of Assignments 77 to 79, not accepted.** This record is not an acceptance. Sections 3 and 7 have no approval yet.
+**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
 
 ## 1. Identity
 
 - Project id: PROJECT-03
-- Interface version: 0.3.0, a candidate version
+- Interface version and artifact version: 1.0.0, provisional. Schema `project03.io` 1.0.0
 - Component directory: `project03_subdivisions_cycles/`
 - Date of this record: 2027-01-01
 
@@ -15,13 +15,14 @@
 - Theorems the checks rely on: 02 Prop. 7, 8, 9, 10.1; 03 Prop. 8.2; 05 Prop. 6.1. Derived again in [`design/REQUIREMENTS.md`](design/REQUIREMENTS.md)
 - Assumptions of §F.4: A2
 - Engineering decisions: labeled in `design/REQUIREMENTS.md` and [`INTERFACE.md`](INTERFACE.md)
+- Approved amendments that concern it, in `docs/AMENDMENTS_79.md`: none for this component
 - Left open: A2, which lattice Row 1 takes, is an assumption of §F.4.
 
 ## 3. Design
 
 - Five documents in [`design/`](design/). They were written in the same assignment as the code; the code was not started from an approved design. The Author allowed this for Assignments 77 to 79
-- The Author's design approval: **none yet**
-- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 and 78, in the review archive
+- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79. A separate approval of this design: **none yet**
+- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 79, in the review archive
 - Expected results: from README §F.5, §G.7, §G.8 and by hand. None was taken from the program
 
 ## 4. Interface
@@ -33,24 +34,55 @@
 
 - Requirement to test: [`TRACEABILITY.md`](TRACEABILITY.md)
 - Command: `python -m unittest project03_subdivisions_cycles.tests.test_project03`
-- Result: 23 tests ran, 0 skipped, all passed. CPython 3.15.2, Windows 11
+- Result: 23 tests ran twice, 0 skipped, all passed. CPython 3.15.2, Windows 11
 - Independent oracle: described in [`design/EXPECTED_RESULTS.md`](design/EXPECTED_RESULTS.md)
-- Mutation test of `core.py`, `component.py`, `verify.py`: 159 changed programs were noticed, 9 were not. The record judges each of those in `review/MUTATION_JUDGEMENT_78.md` and `review/MUTATION_JUDGEMENT_79.md`, which are in the review archive and not in the repository
-- Failures kept in the record: `review/FAULTS_77.txt`, `review/FAULTS_78.txt`, and `review/FAULTS_79.txt` of the review archive
-- Not run: Linux, a second Windows computer
+- Mutation test of `core.py`, `component.py`, `verify.py`: 159 changed programs were noticed, 9 were not. Each of those is judged in `review/MUTATION_JUDGEMENT_78.md`, `_79.md`, and `_80.md`, which are in the review archive and not in the repository
+- Failures kept in the record: `review/FAULTS_77.txt` to `review/FAULTS_80.txt` of the review archive
+- ChatGPT ran the 1,480 tests of version 0.3.0 twice on Linux: none failed, 5 skipped. For version 1.0.0 Linux is **open**. A second Windows computer: not run
 
 ## 6. Program
 
 - `project03.exe`, onedir, PyInstaller 6.22.3, CPython 3.15.2, 19 files. Not in Git
-- SHA-256 of the program: `9b8a59d5f7ade57521ea3b289b6b8f04048e5a575a020afa109ef4a42ac3d1f7`
-- SHA-256 of `manifest.json`: `9c1015c8eb72a7d35138f03aa2bbda2ddbbbf95e20d29c0a9f3d2ce86fffa6f3`
-- `source_commit` in the manifest is a digest of the source files, because nothing is committed. An accepted release needs a build from a commit
+- SHA-256 of the program: `dcfd2ab88d4bd5c1b99f4be76d53c50690bad83d079202f5dd2494f789c5de51`
+- SHA-256 of `manifest.json`: `fa1ca312419949a9a7ed29b0f72a093eb75efd975bbe97bae5d9a30c1aa8cb38`
+- Built from a fresh checkout of the local commit `787958b954e2736ca9a9e3817de21c45e539738b`, tree `d8cf8a59fb7832d778fb6220d4d98e7c0ecb66bf`. `source_commit` in the manifest is its OD-23-2 identity, the SHA-256 of the raw commit object: `bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97`
+- Repeated from a second fresh checkout in another folder: every file and the manifest are byte for byte the same. `PYTHONHASHSEED=1`, `SOURCE_DATE_EPOCH=1798761600`, wheels and interpreter as locked
 - Native runs: [`../master_example/evidence/`](../master_example/evidence/)
 
-## 7. Limits and review
+## 7. Requirements, code, tests, and native evidence
+
+Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
+
+| ID | Code | Tests | Code ran in the tests | Native evidence |
+|---|---|---|---|---|
+| P03.V1 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_wrong_cycle`, `test_checks_accept_every_right_answer` | yes | checked inside each answer, **indirect**: 19 completed stages of P03 in 7 sets |
+| P03.V2 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_wrong_cycle`, `test_checks_accept_every_right_answer` | yes | checked inside each answer, **indirect**: 19 completed stages of P03 in 7 sets |
+| P03.V3 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_wrong_cycle`, `test_checks_accept_every_right_answer` | yes | checked inside each answer, **indirect**: 19 completed stages of P03 in 7 sets |
+| P03.V4 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_wrong_cycle`, `test_checks_accept_every_right_answer` | yes | checked inside each answer, **indirect**: 19 completed stages of P03 in 7 sets |
+| P03.V5 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_wrong_cycle`, `test_checks_accept_every_right_answer` | yes | checked inside each answer, **indirect**: 19 completed stages of P03 in 7 sets |
+| P03.V6 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_wrong_cycle`, `test_checks_accept_every_right_answer` | yes | checked inside each answer, **indirect**: 19 completed stages of P03 in 7 sets |
+| P03.V7 | `CycleCheck`, `verify.py` | `test_v7_cycle_start`, `test_cycle_start_when_no_cycle_exists`, `test_each_check_refuses_damage`, `test_checks_refuse_a_wrong_cycle`, `test_checks_accept_every_right_answer` | yes | checked inside each answer, **indirect**: 19 completed stages of P03 in 7 sets |
+| P03.E1 | `component.py` | `test_e_malformed` | yes | case: f1_groups: case "the same lattice twice", exit 2 |
+| P03.N1 | `NoCommonCycle` | `test_n_1_no_common_cycle` | yes | case: f1_groups: case "N-1 no common cycle", exit 0 |
+| P03.N2 | `CycleCheck` | `test_v7_cycle_start` | yes | case: f1_groups: case "a start that is not shared", exit 0 |
+| P03.OP.M1 | `common_subdivision` | `test_prop_7_m1_is_the_coarsest` | yes | command answered, **indirect**: P03.merge completed 19 times |
+| P03.OP.PERIOD | `common_period` | `test_lcm_is_the_least_common_multiple` | yes | command answered, **indirect**: P03.merge completed 19 times |
+| P03.OP.M2 | `common_cycle` | `test_prop_7_8_9_against_a_scan` | yes | command answered, **indirect**: P03.merge completed 19 times |
+| P03.OP.CYCLE | `CycleCheck` | `test_v7_cycle_start` | yes | command answered, **indirect**: P03.merge completed 19 times |
+| P03.OP.UNION | `union_on_cycle` | `test_05_prop_6_1_union_and_when_it_is_uniform` | yes | command answered, **indirect**: P03.merge completed 19 times |
+| M-B1 | `common_subdivision` | `test_m_b1_m1` | yes | value compared: f1_m: M-B1 |
+| M-B2 | `merge` | `test_m_b2_row_units` | yes | value compared: f1_m: M-B2 |
+| M-B3 | `common_cycle` | `test_m_b3_m2` | yes | value compared: f1_m: M-B3 lcm, M-B3 |
+| M-B4 | `merge` | `test_m_b4_identities` | yes | value compared: f1_m: M-B4 |
+| M-B5 | `union_on_cycle` | `test_m_b5_union_is_not_row_1` | yes | value compared: f1_m: M-B5 |
+| N-1 | `merge` | `test_n_1_no_common_cycle` | yes | case: f1_groups: case "N-1 no common cycle", exit 0; f1_groups: case "N-1 eight and six", exit 0 |
+| N-12 | `union_on_cycle` | `test_n_12_uniform_union`, `test_05_prop_6_1_union_and_when_it_is_uniform` | yes | case: f1_groups: case "N-12 uniform union", exit 0 |
+| M-0 | `merge` | `test_m_0_common_origin` | yes | case: f1_groups: case "M-0", exit 0 |
+
+## 8. Limits and review
 
 - A union with m′ + n′ above 10,000 is an unsupported size (exit 2), not a mathematical absence.
-- Dependencies: PROJECT-01 core, PROJECT-02 core 0.3.0; `machine_component` 0.3.0; the accepted exchange, runner, and sorter
+- Dependencies: PROJECT-01 core, PROJECT-02 core 1.0.0; `machine_component` 1.0.0; the accepted exchange, runner, and sorter
 - Independent review: **open**
 - Author's decision: **open**
-- Authorized commit: **none**
+- Commits: local only, authorized in Assignment 80. Publication: **not authorized**

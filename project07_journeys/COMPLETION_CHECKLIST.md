@@ -1,6 +1,6 @@
 # PROJECT-07 completion checklist
 
-**Status: candidate of Assignments 77 to 79, not accepted.** The gate is README §C: "documented interface, standalone demonstration, all specified independent checks and regressions pass, limitations recorded, source and evidence reviewed, Author accepts the component."
+**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** The gate is README §C: "documented interface, standalone demonstration, all specified independent checks and regressions pass, limitations recorded, source and evidence reviewed, Author accepts the component."
 
 | Item | State | Where |
 |---|---|---|
@@ -14,10 +14,11 @@
 | Standalone demonstration | done | `python -m project07_journeys.demo` |
 | Specified checks, counterexamples, independent oracle | done, 30 tests pass | `tests/`, `TRACEABILITY.md` |
 | Every P07.V condition checked on every answer | done | `verify.py` |
-| Candidate program built and run | done | `master_example/evidence/` |
+| Program 1.0.0 built twice from a commit, equal, and run | done | `master_example/evidence/` |
 | Limitations recorded | done | `INTERFACE.md`, `COMPLETION_RECORD.md` |
 | A second environment | **open** | |
-| ChatGPT's flowchart and comparison | made in its reviews of Assignments 77 and 78 | in the review archive |
+| ChatGPT's flowchart and comparison | made in its reviews of Assignments 77 to 79 | in the review archive |
 | ChatGPT's review of this version | **open** | |
 | The Author's design approval and acceptance | **open** | |
-| Commit, frozen release, verified backup | **open**, not authorized | |
+| Verified backup of this state | made after this record; see the report of Assignment 80 | |
+| Publication and a frozen release | **open**, not authorized | |

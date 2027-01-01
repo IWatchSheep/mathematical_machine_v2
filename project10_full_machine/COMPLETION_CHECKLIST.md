@@ -1,10 +1,10 @@
 # The full machine — completion checklist
 
-**Status: candidate of Assignments 77 to 79, not accepted.** It continues [`../project10_integration/COMPLETION_CHECKLIST.md`](../project10_integration/COMPLETION_CHECKLIST.md), which describes the accepted coordinator with PROJECT-01 and is not changed.
+**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** It continues [`../project10_integration/COMPLETION_CHECKLIST.md`](../project10_integration/COMPLETION_CHECKLIST.md), which describes the accepted coordinator with PROJECT-01 and is not changed.
 
 | State | Meaning |
 |---|---|
-| **native** | seen with the built candidate programs, and tested |
+| **native** | seen with the built programs 1.0.0, and tested |
 | **stand-in** | tested with the components in one process. Not native evidence |
 | **done** | exists and is tested; no program is involved |
 | **open** | needs acceptance, another computer, or a decision |
@@ -27,13 +27,13 @@
 
 | Item | State |
 |---|---|
-| E-A.1, E-A.4 one program and manifest per project | **native**, as candidates. PROJECT-01 is the accepted release, unchanged |
-| E-A.3 an accepted version is never overwritten | **done**: candidates are in a folder of their own |
-| E-A.5 two backups of every accepted program | **open**: nothing is accepted, and no backup was allowed |
+| E-A.1, E-A.4 one program and manifest per project | **native**, provisional. PROJECT-01 is the accepted release, unchanged |
+| E-A.3 an accepted version is never overwritten | **done**: each version is in a folder of its own, and the recipe refuses an existing one |
+| E-A.5 two backups of every accepted program | **open**: nothing here is accepted. Amendment AM-78-13 allows one device instead of two |
 | E-B.1 to E-B.3 own process, fresh folder, output checked | **native** |
 | E-B.4 failures are recorded as failures | **stand-in** for each execution status; **native** for a refused and for a missing or changed program |
 | E-C exit 0, 1, 2 | **native**, components and machine |
-| E-D.1 to E-D.6, with the producer header | **native**. Version 0.3.0 is a candidate version, not an accepted release |
+| E-D.1 to E-D.6, with the producer header | **native**. Version 1.0.0 is provisional, not an accepted release |
 | E-E call manifest and pins | **native**: changed byte, changed manifest, added file, missing file, and missing program were refused |
 | E-F.2 fault tests | **done** |
 
@@ -54,7 +54,7 @@ I-01 to I-15 and I-17 to I-21 are **native**, each with the seven checks. I-16, 
 
 ## 5. §F.6, the checkpoints
 
-The values of A to F pass natively, and every earlier suite was run again. These are **not formal checkpoints**: rule 1 wants accepted and published components first, and rule 2 an independent review.
+The values of A to F pass natively, and every earlier suite was run again: [`../docs/CHECKPOINTS_80.md`](../docs/CHECKPOINTS_80.md). These are **not formal checkpoints**: rule 1 wants accepted and published components first, and rule 2 an independent review.
 
 | Checkpoint | Values | Negative examples |
 |---|---|---|
@@ -67,13 +67,13 @@ The values of A to F pass natively, and every earlier suite was run again. These
 
 ## 6. §F.8
 
-See [`../docs/CANDIDATE_79.md`](../docs/CANDIDATE_79.md). Criteria 1, 1a, 3, 4, and 5 are **open**.
+Each gate with its evidence is in [`../docs/RELEASE_80.md`](../docs/RELEASE_80.md). Criteria 1, 1a, 2, 3, 4, and 5 are **open**.
 
 ## 7. Earlier observations
 
 | ID | State |
 |---|---|
-| E-D.5, the producer header | solved here with a candidate version. The published coordinator has none and is not changed |
+| E-D.5, the producer header | solved here with a version of its own. The published coordinator has none and is not changed |
 | O73-01, line endings of ten files | **open**. The full machine has its own files, all with LF |
 | Windows refuses for a moment to delete or move a program | **open**, cause not proven. The accepted runner is not changed |
 | P72-01 | closed by the Author as an exception |

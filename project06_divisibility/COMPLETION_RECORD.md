@@ -1,11 +1,11 @@
 # PROJECT-06 completion record — Divisibility and counting identities
 
-**Status: candidate of Assignments 77 to 79, not accepted.** This record is not an acceptance. Sections 3 and 7 have no approval yet.
+**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
 
 ## 1. Identity
 
 - Project id: PROJECT-06
-- Interface version: 0.3.0, a candidate version
+- Interface version and artifact version: 1.0.0, provisional. Schema `project06.io` 1.0.0
 - Component directory: `project06_divisibility/`
 - Date of this record: 2027-01-01
 
@@ -15,13 +15,14 @@
 - Theorems the checks rely on: 03 Prop. 5.1, 8.3; 03a B1, B3; 04a M11. Derived again in [`design/REQUIREMENTS.md`](design/REQUIREMENTS.md)
 - Assumptions of §F.4: none
 - Engineering decisions: labeled in `design/REQUIREMENTS.md` and [`INTERFACE.md`](INTERFACE.md)
+- Approved amendments that concern it, in `docs/AMENDMENTS_79.md`: AM-78-04, the roles of an integer and the table `RowPair`
 - Left open: None.
 
 ## 3. Design
 
 - Five documents in [`design/`](design/). They were written in the same assignment as the code; the code was not started from an approved design. The Author allowed this for Assignments 77 to 79
-- The Author's design approval: **none yet**
-- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 and 78, in the review archive
+- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79. A separate approval of this design: **none yet**
+- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 79, in the review archive
 - Expected results: from README §F.5, §G.7, §G.8 and by hand. None was taken from the program
 
 ## 4. Interface
@@ -33,24 +34,44 @@
 
 - Requirement to test: [`TRACEABILITY.md`](TRACEABILITY.md)
 - Command: `python -m unittest project06_divisibility.tests.test_project06`
-- Result: 21 tests ran, 0 skipped, all passed. CPython 3.15.2, Windows 11
+- Result: 21 tests ran twice, 0 skipped, all passed. CPython 3.15.2, Windows 11
 - Independent oracle: described in [`design/EXPECTED_RESULTS.md`](design/EXPECTED_RESULTS.md)
-- Mutation test of `core.py`, `component.py`, `verify.py`: 157 changed programs were noticed, 10 were not. The record judges each of those in `review/MUTATION_JUDGEMENT_78.md` and `review/MUTATION_JUDGEMENT_79.md`, which are in the review archive and not in the repository
-- Failures kept in the record: `review/FAULTS_77.txt`, `review/FAULTS_78.txt`, and `review/FAULTS_79.txt` of the review archive
-- Not run: Linux, a second Windows computer
+- Mutation test of `core.py`, `component.py`, `verify.py`: 157 changed programs were noticed, 10 were not. Each of those is judged in `review/MUTATION_JUDGEMENT_78.md`, `_79.md`, and `_80.md`, which are in the review archive and not in the repository
+- Failures kept in the record: `review/FAULTS_77.txt` to `review/FAULTS_80.txt` of the review archive
+- ChatGPT ran the 1,480 tests of version 0.3.0 twice on Linux: none failed, 5 skipped. For version 1.0.0 Linux is **open**. A second Windows computer: not run
 
 ## 6. Program
 
 - `project06.exe`, onedir, PyInstaller 6.22.3, CPython 3.15.2, 19 files. Not in Git
-- SHA-256 of the program: `4cfa82d048bd44dc4960edb45435219b74e4f8fc57fc14580c3a148ec09ccfcd`
-- SHA-256 of `manifest.json`: `4e659bec7bd36b4257814930b992d9d917a9e9ec1a5a9ac5eadee2907243d332`
-- `source_commit` in the manifest is a digest of the source files, because nothing is committed. An accepted release needs a build from a commit
+- SHA-256 of the program: `e44a8158d79d2c7b4806c1de4b02cd9b574ad642f852c1ff60f923181c915e47`
+- SHA-256 of `manifest.json`: `37299869ec89984342c5163b433ff99e142942d6c1851c21cc90ac5bd13057d9`
+- Built from a fresh checkout of the local commit `787958b954e2736ca9a9e3817de21c45e539738b`, tree `d8cf8a59fb7832d778fb6220d4d98e7c0ecb66bf`. `source_commit` in the manifest is its OD-23-2 identity, the SHA-256 of the raw commit object: `bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97`
+- Repeated from a second fresh checkout in another folder: every file and the manifest are byte for byte the same. `PYTHONHASHSEED=1`, `SOURCE_DATE_EPOCH=1798761600`, wheels and interpreter as locked
 - Native runs: [`../master_example/evidence/`](../master_example/evidence/)
 
-## 7. Limits and review
+## 7. Requirements, code, tests, and native evidence
+
+Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
+
+| ID | Code | Tests | Code ran in the tests | Native evidence |
+|---|---|---|---|---|
+| P06.V1 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_false_prime_and_a_false_pair` | yes | checked inside each answer, **indirect**: 19 completed stages of P06 in 7 sets |
+| P06.V2 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_false_prime_and_a_false_pair` | yes | checked inside each answer, **indirect**: 19 completed stages of P06 in 7 sets |
+| P06.V3 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_false_prime_and_a_false_pair` | yes | checked inside each answer, **indirect**: 19 completed stages of P06 in 7 sets |
+| P06.V4 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_false_prime_and_a_false_pair` | yes | checked inside each answer, **indirect**: 19 completed stages of P06 in 7 sets |
+| P06.V5 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_false_prime_and_a_false_pair` | yes | checked inside each answer, **indirect**: 19 completed stages of P06 in 7 sets |
+| P06.V6 | `Arithmetic.factor_pairs`, `verify.py` | `test_v6_affine_structures_are_the_affine_census_of_project_05`, `test_each_check_refuses_damage`, `test_checks_refuse_a_false_prime_and_a_false_pair` | yes | checked inside each answer, **indirect**: 19 completed stages of P06 in 7 sets |
+| P06.E1 | `positive` | `test_e_malformed`, `test_limits_and_types` | yes | case: f1_groups: case "a value over the limit", exit 2 |
+| P06.OP.ARITHMETIC | `analyse` | `test_every_value_up_to_600_by_direct_search` | yes | command answered, **indirect**: P06.arithmetic completed 19 times |
+| M-E1 | `analyse` | `test_m_e1_six` | yes | value compared: f1_m: M-E1 |
+| M-E2 | `Arithmetic.factor_pairs` | `test_m_e2_affine_structures` | yes | value compared: f1_m: M-E2 |
+| M-E3 | `analyse` | `test_m_e3_twelve` | yes | value compared: f1_m: M-E3, M-E3 pairs, M-E3 squares |
+| M-E4 | `pair_check` | `test_m_e4_row_pair` | yes | value compared: f1_m: M-E4 |
+
+## 8. Limits and review
 
 - Values up to 10¹² with at most 240 divisors. Trial division of a prime near 10¹² takes about a third of a second.
-- Dependencies: none; `machine_component` 0.3.0; the accepted exchange, runner, and sorter
+- Dependencies: none; `machine_component` 1.0.0; the accepted exchange, runner, and sorter
 - Independent review: **open**
 - Author's decision: **open**
-- Authorized commit: **none**
+- Commits: local only, authorized in Assignment 80. Publication: **not authorized**

@@ -1,0 +1,155 @@
+project,id,code,tests,link,native kind,native evidence
+PROJECT-02,P02.V1,verify.v1,test_v1_is_about_the_request,exercised,inside,38 completed stages of P02 in 7 sets
+PROJECT-02,P02.V2,verify.v2; verify.v3; verify.v4; verify.v5; verify.v6; verify.v7; verify.v8,test_each_check_accepts_the_answer_and_refuses_damage; test_v4_notices_a_width_that_is_not_the_coarsest; test_checks_accept_every_right_answer; test_v8_refuses_two_neighbouring_gap_blocks,exercised,inside,38 completed stages of P02 in 7 sets
+PROJECT-02,P02.V3,verify.v2; verify.v3; verify.v4; verify.v5; verify.v6; verify.v7; verify.v8,test_each_check_accepts_the_answer_and_refuses_damage; test_v4_notices_a_width_that_is_not_the_coarsest; test_checks_accept_every_right_answer; test_v8_refuses_two_neighbouring_gap_blocks,exercised,inside,38 completed stages of P02 in 7 sets
+PROJECT-02,P02.V4,verify.v2; verify.v3; verify.v4; verify.v5; verify.v6; verify.v7; verify.v8,test_each_check_accepts_the_answer_and_refuses_damage; test_v4_notices_a_width_that_is_not_the_coarsest; test_checks_accept_every_right_answer; test_v8_refuses_two_neighbouring_gap_blocks,exercised,inside,38 completed stages of P02 in 7 sets
+PROJECT-02,P02.V5,verify.v2; verify.v3; verify.v4; verify.v5; verify.v6; verify.v7; verify.v8,test_each_check_accepts_the_answer_and_refuses_damage; test_v4_notices_a_width_that_is_not_the_coarsest; test_checks_accept_every_right_answer; test_v8_refuses_two_neighbouring_gap_blocks,exercised,inside,38 completed stages of P02 in 7 sets
+PROJECT-02,P02.V6,verify.v2; verify.v3; verify.v4; verify.v5; verify.v6; verify.v7; verify.v8,test_each_check_accepts_the_answer_and_refuses_damage; test_v4_notices_a_width_that_is_not_the_coarsest; test_checks_accept_every_right_answer; test_v8_refuses_two_neighbouring_gap_blocks,exercised,inside,38 completed stages of P02 in 7 sets
+PROJECT-02,P02.V7,verify.v2; verify.v3; verify.v4; verify.v5; verify.v6; verify.v7; verify.v8,test_each_check_accepts_the_answer_and_refuses_damage; test_v4_notices_a_width_that_is_not_the_coarsest; test_checks_accept_every_right_answer; test_v8_refuses_two_neighbouring_gap_blocks,exercised,inside,38 completed stages of P02 in 7 sets
+PROJECT-02,P02.V8,verify.v2; verify.v3; verify.v4; verify.v5; verify.v6; verify.v7; verify.v8,test_each_check_accepts_the_answer_and_refuses_damage; test_v4_notices_a_width_that_is_not_the_coarsest; test_checks_accept_every_right_answer; test_v8_refuses_two_neighbouring_gap_blocks,exercised,inside,38 completed stages of P02 in 7 sets
+PROJECT-02,P02.E1,RowData; component.py,test_e_malformed_requests; test_rejected_structures; test_refusals_name_their_reason,exercised,case,"f1_groups: case ""points not increasing"", exit 2"
+PROJECT-02,P02.E2,RowData; component.py,test_e_malformed_requests; test_rejected_structures; test_refusals_name_their_reason,exercised,none,
+PROJECT-02,P02.N1,Unconstrained,test_n_2_unconstrained_is_an_answer,exercised,case,"f1_groups: case ""N-2 empty and singleton"", exit 0"
+PROJECT-02,P02.E3,exact,test_n_3_float_is_refused_with_its_place; test_unsupported_numbers; test_integers_become_fractions,exercised,case,"f1_groups: case ""N-3 a float"", exit 2"
+PROJECT-02,P02.OP.BOUNDARIES,boundaries,test_m_a1_boundaries,exercised,command,P02.fit-rows completed 19 times
+PROJECT-02,P02.OP.FIT,fit,test_oracle_width_is_the_coarsest_over_many_sets,exercised,command,P02.fit-rows completed 19 times
+PROJECT-02,P02.OP.INDEX,Lattice.index_of,test_index_of_never_rounds,exercised,command,P02.fit-rows completed 19 times
+PROJECT-02,P02.OP.SKELETON,skeleton,test_m_a4_skeletons,exercised,command,P02.skeleton completed 19 times
+PROJECT-02,M-A1,boundaries,test_m_a1_boundaries,exercised,value,"f1_m: M-A1 row2.G, M-A1 row2.S, M-A1 row3.G, M-A1 row3.S"
+PROJECT-02,M-A2,fit,test_m_a2_m_a3_lattices,exercised,value,f1_m: M-A2 M-A3
+PROJECT-02,M-A3,fit,test_m_a2_m_a3_lattices,exercised,value,f1_m: M-A2 M-A3
+PROJECT-02,M-A4,skeleton,test_m_a4_skeletons,exercised,value,f1_m: M-A4
+PROJECT-02,N-2,Unconstrained,test_n_2_unconstrained_is_an_answer; test_02_remark_2_3_degenerate_sets,exercised,case,"f1_groups: case ""N-2 empty and singleton"", exit 0"
+PROJECT-02,N-3,exact,test_n_3_float_is_refused_with_its_place; test_unsupported_numbers; test_integers_become_fractions,exercised,case,"f1_groups: case ""N-3 a float"", exit 2"
+PROJECT-03,P03.V1,verify.py,test_each_check_refuses_damage; test_checks_refuse_a_wrong_cycle; test_checks_accept_every_right_answer,exercised,inside,19 completed stages of P03 in 7 sets
+PROJECT-03,P03.V2,verify.py,test_each_check_refuses_damage; test_checks_refuse_a_wrong_cycle; test_checks_accept_every_right_answer,exercised,inside,19 completed stages of P03 in 7 sets
+PROJECT-03,P03.V3,verify.py,test_each_check_refuses_damage; test_checks_refuse_a_wrong_cycle; test_checks_accept_every_right_answer,exercised,inside,19 completed stages of P03 in 7 sets
+PROJECT-03,P03.V4,verify.py,test_each_check_refuses_damage; test_checks_refuse_a_wrong_cycle; test_checks_accept_every_right_answer,exercised,inside,19 completed stages of P03 in 7 sets
+PROJECT-03,P03.V5,verify.py,test_each_check_refuses_damage; test_checks_refuse_a_wrong_cycle; test_checks_accept_every_right_answer,exercised,inside,19 completed stages of P03 in 7 sets
+PROJECT-03,P03.V6,verify.py,test_each_check_refuses_damage; test_checks_refuse_a_wrong_cycle; test_checks_accept_every_right_answer,exercised,inside,19 completed stages of P03 in 7 sets
+PROJECT-03,P03.V7,CycleCheck; verify.py,test_v7_cycle_start; test_cycle_start_when_no_cycle_exists; test_each_check_refuses_damage; test_checks_refuse_a_wrong_cycle; test_checks_accept_every_right_answer,exercised,inside,19 completed stages of P03 in 7 sets
+PROJECT-03,P03.E1,component.py,test_e_malformed,exercised,case,"f1_groups: case ""the same lattice twice"", exit 2"
+PROJECT-03,P03.N1,NoCommonCycle,test_n_1_no_common_cycle,exercised,case,"f1_groups: case ""N-1 no common cycle"", exit 0"
+PROJECT-03,P03.N2,CycleCheck,test_v7_cycle_start,exercised,case,"f1_groups: case ""a start that is not shared"", exit 0"
+PROJECT-03,P03.OP.M1,common_subdivision,test_prop_7_m1_is_the_coarsest,exercised,command,P03.merge completed 19 times
+PROJECT-03,P03.OP.PERIOD,common_period,test_lcm_is_the_least_common_multiple,exercised,command,P03.merge completed 19 times
+PROJECT-03,P03.OP.M2,common_cycle,test_prop_7_8_9_against_a_scan,exercised,command,P03.merge completed 19 times
+PROJECT-03,P03.OP.CYCLE,CycleCheck,test_v7_cycle_start,exercised,command,P03.merge completed 19 times
+PROJECT-03,P03.OP.UNION,union_on_cycle,test_05_prop_6_1_union_and_when_it_is_uniform,exercised,command,P03.merge completed 19 times
+PROJECT-03,M-B1,common_subdivision,test_m_b1_m1,exercised,value,f1_m: M-B1
+PROJECT-03,M-B2,merge,test_m_b2_row_units,exercised,value,f1_m: M-B2
+PROJECT-03,M-B3,common_cycle,test_m_b3_m2,exercised,value,"f1_m: M-B3 lcm, M-B3"
+PROJECT-03,M-B4,merge,test_m_b4_identities,exercised,value,f1_m: M-B4
+PROJECT-03,M-B5,union_on_cycle,test_m_b5_union_is_not_row_1,exercised,value,f1_m: M-B5
+PROJECT-03,N-1,merge,test_n_1_no_common_cycle,exercised,case,"f1_groups: case ""N-1 no common cycle"", exit 0; f1_groups: case ""N-1 eight and six"", exit 0"
+PROJECT-03,N-12,union_on_cycle,test_n_12_uniform_union; test_05_prop_6_1_union_and_when_it_is_uniform,exercised,case,"f1_groups: case ""N-12 uniform union"", exit 0"
+PROJECT-03,M-0,merge,test_m_0_common_origin,exercised,case,"f1_groups: case ""M-0"", exit 0"
+PROJECT-04,P04.V4,verify.py,test_each_check_refuses_damage; test_v6_refuses_every_wrong_status; test_v5_v6_on_the_terminal; test_checks_accept_every_right_answer,exercised,inside,19 completed stages of P04 in 7 sets
+PROJECT-04,P04.V1,verify.py,test_each_check_refuses_damage; test_v6_refuses_every_wrong_status; test_v5_v6_on_the_terminal; test_checks_accept_every_right_answer,exercised,inside,19 completed stages of P04 in 7 sets
+PROJECT-04,P04.V2,verify.py,test_each_check_refuses_damage; test_v6_refuses_every_wrong_status; test_v5_v6_on_the_terminal; test_checks_accept_every_right_answer,exercised,inside,19 completed stages of P04 in 7 sets
+PROJECT-04,P04.V3,verify.py,test_each_check_refuses_damage; test_v6_refuses_every_wrong_status; test_v5_v6_on_the_terminal; test_checks_accept_every_right_answer,exercised,inside,19 completed stages of P04 in 7 sets
+PROJECT-04,P04.V5,verify.py,test_each_check_refuses_damage; test_v6_refuses_every_wrong_status; test_v5_v6_on_the_terminal; test_checks_accept_every_right_answer,exercised,inside,19 completed stages of P04 in 7 sets
+PROJECT-04,P04.V6,verify.py,test_each_check_refuses_damage; test_v6_refuses_every_wrong_status; test_v5_v6_on_the_terminal; test_checks_accept_every_right_answer,exercised,inside,19 completed stages of P04 in 7 sets
+PROJECT-04,P04.V7,verify.py,test_each_check_refuses_damage; test_v6_refuses_every_wrong_status; test_v5_v6_on_the_terminal; test_checks_accept_every_right_answer,exercised,inside,19 completed stages of P04 in 7 sets
+PROJECT-04,P04.E1,component.py; build_row1,test_e_malformed; test_types; test_exact_piece; test_a_sound_may_touch_both_ends_of_the_piece; test_gaps_in_the_numbering,exercised,none,
+PROJECT-04,P04.N1,terminal,test_absent_and_outside_piece; test_a_terminal_before_the_piece_is_outside,exercised,none,
+PROJECT-04,P04.N2,terminal,test_n_5b_not_at_finish,exercised,case,f1_noterm: fixture N5b
+PROJECT-04,P04.N3,terminal,test_n_4_off_grid,exercised,case,f1_noterm: fixture N4
+PROJECT-04,P04.N4,terminal,test_n_5a_invalid_span,exercised,case,f1_noterm: fixture N5a
+PROJECT-04,P04.N5,terminal,test_absent_and_outside_piece; test_a_terminal_before_the_piece_is_outside,exercised,none,
+PROJECT-04,P04.OP.ROW1,build_row1,test_m_c1_columns,exercised,command,P04.row1 completed 19 times
+PROJECT-04,P04.OP.TERMINAL,terminal,test_terminal_status_against_its_definitions,exercised,command,P04.row1 completed 19 times
+PROJECT-04,M-C1,build_row1,test_m_c1_columns; test_columns_cover_the_piece_without_gap,exercised,value,"f1_m: M-C1, M-C1 columns"
+PROJECT-04,M-C2,build_row1,test_m_c2_required_boundaries,exercised,value,"f1_m: M-C2 row2, M-C2 row3"
+PROJECT-04,M-C3,finish_line; terminal,test_m_c3_m_c4_terminal; test_a_given_finish_replaces_the_default,exercised,value,f1_m: M-C3 M-C4
+PROJECT-04,M-C4,finish_line; terminal,test_m_c3_m_c4_terminal; test_a_given_finish_replaces_the_default,exercised,value,f1_m: M-C3 M-C4
+PROJECT-04,M-C5,build_row1,test_m_c5_m_prime; test_an_off_grid_line_is_never_an_index,exercised,case,f1_bound: fixture Mprime
+PROJECT-04,N-4,terminal,test_n_4_off_grid,exercised,case,f1_noterm: fixture N4
+PROJECT-04,N-5a,terminal,test_n_5a_invalid_span,exercised,case,f1_noterm: fixture N5a
+PROJECT-04,N-5b,terminal,test_n_5b_not_at_finish,exercised,case,f1_noterm: fixture N5b
+PROJECT-04,M-C2s,build_row1,test_m_c2s_sound_boundaries,exercised,value,"f1_m: M-C2s row2, M-C2s row3"
+PROJECT-05,P05.V1,verify.py,test_each_check_refuses_damage; test_checks_look_at_every_curve,exercised,inside,18 completed stages of P05 in 6 sets
+PROJECT-05,P05.V2,verify.py,test_each_check_refuses_damage; test_checks_look_at_every_curve,exercised,inside,18 completed stages of P05 in 6 sets
+PROJECT-05,P05.V3,verify.py,test_each_check_refuses_damage; test_checks_look_at_every_curve,exercised,inside,18 completed stages of P05 in 6 sets
+PROJECT-05,P05.V4,verify.py,test_each_check_refuses_damage; test_checks_look_at_every_curve,exercised,inside,18 completed stages of P05 in 6 sets
+PROJECT-05,P05.V5,verify.py,test_each_check_refuses_damage; test_checks_look_at_every_curve,exercised,inside,18 completed stages of P05 in 6 sets
+PROJECT-05,P05.E1,composition; component.py,test_e_malformed; test_zero_is_not_positive; test_rejected_compositions; test_refused_numbers,exercised,case,"f1_groups: case ""sum is not n1"", exit 2"
+PROJECT-05,P05.OP.POLYGON,polygon,test_both_agree_at_knots_and_the_staircase_is_never_above,exercised,command,P05.trajectory completed 16 times
+PROJECT-05,P05.OP.STAIRCASE,staircase,test_the_staircase_classes,exercised,command,P05.trajectory completed 16 times
+PROJECT-05,P05.OP.CLASSIFY,classify,test_prop_13_for_every_composition_up_to_10,exercised,command,P05.trajectory completed 16 times
+PROJECT-05,P05.OP.REFINE,refine,test_m_d6_refine,exercised,command,"f1_groups: case ""M-D6 (2, 2, 2)""; f1_groups: case ""M-D6 (1, 1, 1, 1, 1, 1)"""
+PROJECT-05,P05.OP.CENSUS,census,test_prop_5_4_census,exercised,command,P05.census completed 2 times
+PROJECT-05,M-D1,trajectory,test_m_d1,exercised,value,"f1_m: M-D1 knots, M-D1 polygon, M-D1 staircase, M-D1 turns, M-D1 classes"
+PROJECT-05,M-D2,trajectory,test_m_d2_to_m_d5,exercised,none,
+PROJECT-05,M-D3,trajectory,test_m_d2_to_m_d5,exercised,none,
+PROJECT-05,M-D4,trajectory,test_m_d2_to_m_d5,exercised,none,
+PROJECT-05,M-D5,trajectory,test_m_d2_to_m_d5,exercised,case,"f1_groups: case ""M-D5 (2, 1, 3)"", exit 0"
+PROJECT-05,M-D6,refine,test_m_d6_refine; test_prop_14_refinement,exercised,case,"f1_groups: case ""M-D6 (2, 2, 2)"", exit 0; f1_groups: case ""M-D6 (1, 1, 1, 1, 1, 1)"", exit 0"
+PROJECT-05,M-D7,census,test_m_d7_census; test_prop_5_4_census,exercised,value,f1_m: M-D7
+PROJECT-05,N-8,trajectory,test_n_8_prime_count_is_not_always_linear,exercised,case,"f1_groups: case ""N-8 (3, 2)"", exit 0; f1_groups: case ""N-8 five, one, 36"", exit 0"
+PROJECT-06,P06.V1,verify.py,test_each_check_refuses_damage; test_checks_refuse_a_false_prime_and_a_false_pair,exercised,inside,19 completed stages of P06 in 7 sets
+PROJECT-06,P06.V2,verify.py,test_each_check_refuses_damage; test_checks_refuse_a_false_prime_and_a_false_pair,exercised,inside,19 completed stages of P06 in 7 sets
+PROJECT-06,P06.V3,verify.py,test_each_check_refuses_damage; test_checks_refuse_a_false_prime_and_a_false_pair,exercised,inside,19 completed stages of P06 in 7 sets
+PROJECT-06,P06.V4,verify.py,test_each_check_refuses_damage; test_checks_refuse_a_false_prime_and_a_false_pair,exercised,inside,19 completed stages of P06 in 7 sets
+PROJECT-06,P06.V5,verify.py,test_each_check_refuses_damage; test_checks_refuse_a_false_prime_and_a_false_pair,exercised,inside,19 completed stages of P06 in 7 sets
+PROJECT-06,P06.V6,Arithmetic.factor_pairs; verify.py,test_v6_affine_structures_are_the_affine_census_of_project_05; test_each_check_refuses_damage; test_checks_refuse_a_false_prime_and_a_false_pair,exercised,inside,19 completed stages of P06 in 7 sets
+PROJECT-06,P06.E1,positive,test_e_malformed; test_limits_and_types,exercised,case,"f1_groups: case ""a value over the limit"", exit 2"
+PROJECT-06,P06.OP.ARITHMETIC,analyse,test_every_value_up_to_600_by_direct_search,exercised,command,P06.arithmetic completed 19 times
+PROJECT-06,M-E1,analyse,test_m_e1_six,exercised,value,f1_m: M-E1
+PROJECT-06,M-E2,Arithmetic.factor_pairs,test_m_e2_affine_structures,exercised,value,f1_m: M-E2
+PROJECT-06,M-E3,analyse,test_m_e3_twelve,exercised,value,"f1_m: M-E3, M-E3 pairs, M-E3 squares"
+PROJECT-06,M-E4,pair_check,test_m_e4_row_pair,exercised,value,f1_m: M-E4
+PROJECT-07,P07.V1,verify.py,test_each_check_refuses_damage; test_v1_looks_at_the_last_step; test_checks_accept_every_right_answer,exercised,inside,18 completed stages of P07 in 7 sets
+PROJECT-07,P07.V2,verify.py,test_each_check_refuses_damage; test_v1_looks_at_the_last_step; test_checks_accept_every_right_answer,exercised,inside,18 completed stages of P07 in 7 sets
+PROJECT-07,P07.V3,verify.py,test_each_check_refuses_damage; test_v1_looks_at_the_last_step; test_checks_accept_every_right_answer,exercised,inside,18 completed stages of P07 in 7 sets
+PROJECT-07,P07.V4,episode; verify.py,test_last_step_must_end_at_the_finish; test_each_check_refuses_damage; test_v1_looks_at_the_last_step; test_checks_accept_every_right_answer,exercised,inside,18 completed stages of P07 in 7 sets
+PROJECT-07,P07.V5,verify.py,test_each_check_refuses_damage; test_v1_looks_at_the_last_step; test_checks_accept_every_right_answer,exercised,inside,18 completed stages of P07 in 7 sets
+PROJECT-07,P07.V6,verify.py,test_each_check_refuses_damage; test_v1_looks_at_the_last_step; test_checks_accept_every_right_answer,exercised,inside,18 completed stages of P07 in 7 sets
+PROJECT-07,P07.E1,StoryGraph; journey; phases; component.py,test_e_malformed; test_04_def_1_1_bad_graphs; test_journey_arguments; test_episode_arguments,exercised,case,"f1_groups: case ""a knot at another height"", exit 2; f1_path: fixture N7"
+PROJECT-07,P07.OP.PHASES,phases,test_m_f2_phases,exercised,command,P07.journey completed 18 times
+PROJECT-07,P07.OP.JOURNEY,journey,test_04a_m1_status_for_every_short_path,exercised,command,P07.journey completed 18 times
+PROJECT-07,P07.OP.EPISODE,episode,test_m_f3_terminal_journey; test_m_f4_skeleton,exercised,command,P07.journey completed 18 times
+PROJECT-07,M-F1,journey,test_m_f1_journey; test_04a_m1_status_for_every_short_path,exercised,value,f1_m: M-F1
+PROJECT-07,M-F2,phases,test_m_f2_phases,exercised,value,f1_m: M-F2
+PROJECT-07,M-F3,episode,test_m_f3_terminal_journey,exercised,value,f1_m: M-F3
+PROJECT-07,M-F4,episode,test_m_f4_skeleton,exercised,value,f1_m: M-F4
+PROJECT-07,N-6,journey,test_n_6_not_first_arrival,exercised,case,f1_path: fixture N6
+PROJECT-07,N-7,journey,test_n_7_missing_edge,exercised,case,f1_path: fixture N7
+PROJECT-07,N-11,journey,test_n_11_not_arrived,exercised,case,f1_bound: fixture E5
+PROJECT-08,P08.V1,verify.py,test_each_check_refuses_damage; test_v4_v5_are_about_the_request; test_checks_accept_every_right_answer; test_v2_refuses_a_shape_without_an_episode,exercised,inside,19 completed stages of P08 in 7 sets
+PROJECT-08,P08.V2,verify.py,test_each_check_refuses_damage; test_v4_v5_are_about_the_request; test_checks_accept_every_right_answer; test_v2_refuses_a_shape_without_an_episode,exercised,inside,19 completed stages of P08 in 7 sets
+PROJECT-08,P08.V3,verify.py,test_each_check_refuses_damage; test_v4_v5_are_about_the_request; test_checks_accept_every_right_answer; test_v2_refuses_a_shape_without_an_episode,exercised,inside,19 completed stages of P08 in 7 sets
+PROJECT-08,P08.V4,verify.py,test_each_check_refuses_damage; test_v4_v5_are_about_the_request; test_checks_accept_every_right_answer; test_v2_refuses_a_shape_without_an_episode,exercised,inside,19 completed stages of P08 in 7 sets
+PROJECT-08,P08.V5,component.py; verify.py,test_sources_of_two_documents_with_one_count; test_each_check_refuses_damage; test_v4_v5_are_about_the_request; test_checks_accept_every_right_answer; test_v2_refuses_a_shape_without_an_episode,exercised,inside,19 completed stages of P08 in 7 sets
+PROJECT-08,P08.E1,component.py,test_e_malformed; test_unknown_status; test_an_episode_needs_its_own_curve,exercised,case,"f1_groups: case ""N-10 no valence"", exit 2"
+PROJECT-08,M-G1,outcome,test_m_g1,exercised,value,f1_m: M-G1
+PROJECT-08,M-G2,outcome,test_m_g2_all_four_combinations,exercised,value,"f1_story: E2, E3, E4"
+PROJECT-08,M-G3,outcome,test_m_g3_n_11_incomplete,exercised,value,f1_bound: E5
+PROJECT-08,M-G4,outcome,test_m_g4_n_9_affine_without_training_match,exercised,case,"f1_groups: case ""N-9 affine without a match"", exit 0"
+PROJECT-08,M-G5,shared; implication,test_m_g5,exercised,value,f1_m: M-G5
+PROJECT-08,N-9,outcome,test_m_g4_n_9_affine_without_training_match,exercised,case,"f1_groups: case ""N-9 affine without a match"", exit 0"
+PROJECT-08,N-10,outcome,test_n_10_valence_is_supplied_never_inferred,exercised,case,"f1_groups: case ""N-10 no valence"", exit 2; f1_path: fixture N10"
+PROJECT-09,P09.V1,verify.py,test_each_check_refuses_damage,exercised,inside,19 completed stages of P09 in 6 sets
+PROJECT-09,P09.V2,verify.py,test_each_check_refuses_damage,exercised,inside,19 completed stages of P09 in 6 sets
+PROJECT-09,P09.V3,component.py; verify.py,test_v3_for_every_n_to_16; test_contradicting_rows_are_refused; test_each_check_refuses_damage,exercised,inside,19 completed stages of P09 in 6 sets
+PROJECT-09,P09.V4,verify.py,test_each_check_refuses_damage,exercised,inside,19 completed stages of P09 in 6 sets
+PROJECT-09,P09.V5,verify.py,test_each_check_refuses_damage,exercised,inside,19 completed stages of P09 in 6 sets
+PROJECT-09,P09.E1,Reading; component.py,test_e_malformed; test_an_incomplete_fixture_has_no_losses; test_names_and_missing_rows,exercised,case,"f1_groups: case ""factor pairs are missing"", exit 2"
+PROJECT-09,P09.OP.PROJECT,project,test_m_h1_row1_and_arithmetic,exercised,command,P09.project completed 15 times
+PROJECT-09,P09.OP.CORRESPOND,enumerated_compositions; component.py,test_v3_for_every_n_to_16,exercised,command,P09.correspond completed 2 times
+PROJECT-09,P09.OP.LOSSES,losses,test_m_h4_each_property_alone,exercised,command,P09.losses completed 2 times
+PROJECT-09,M-H1,project,test_m_h1_row1_and_arithmetic,exercised,value,f1_m: M-H1 M-H2
+PROJECT-09,M-H2,project,test_m_h2_story_steps_differ,exercised,value,f1_m: M-H1 M-H2
+PROJECT-09,M-H3,differences,test_m_h3_witnesses; test_three_fixtures_have_three_witnesses,exercised,value,f1_m: the pair M-Twin
+PROJECT-09,M-H4,losses,test_m_h4_each_property_alone; test_equal_objects_forget_nothing; test_different_skeletons_forget_nothing; test_the_two_episodes_may_have_different_names; test_equality_of_blocks_is_one_of_the_properties; test_durations_do_not_depend_on_the_start,exercised,value,f1_m: the pair M-Twin
+PROJECT-10,P10.V1,verify_report,test_each_rule_finds_its_damage; test_f_whole_report,exercised,inside,checked before each of 7 published reports
+PROJECT-10,P10.V2,verify_report; machine.py,test_each_rule_finds_its_damage; test_f_whole_report; test_a_failed_check_starts_no_program; test_a_broken_lineage_starts_no_program; test_checks_that_were_not_made_are_not_passed; test_a_required_input_of_a_blocked_stage_blocks; test_counts_inputs_and_followed_references; test_a_document_under_another_name; test_a_name_of_24_characters,exercised,inside,checked before each of 7 published reports
+PROJECT-10,P10.V3,verify_report,test_each_rule_finds_its_damage; test_f_whole_report,exercised,inside,checked before each of 7 published reports
+PROJECT-10,P10.V4,verify_report,test_each_rule_finds_its_damage; test_f_whole_report,exercised,inside,checked before each of 7 published reports
+PROJECT-10,P10.V5,verify_report,test_each_rule_finds_its_damage; test_f_whole_report,exercised,inside,checked before each of 7 published reports
+PROJECT-10,P10.OP.SCHEDULE,plan.order; Machine._stage,test_plan; test_each_execution_failure_stops_its_dependants,exercised,report,7 runs of project10.exe
+PROJECT-10,P10.OP.RUN,launch.Native,test_exit_0_with_a_report,exercised,report,7 runs of project10.exe
+PROJECT-10,P10.OP.BUILD-INPUT,routing.assemble,test_the_real_request_passes; test_two_edges_fill_one_request,exercised,report,7 runs of project10.exe
+PROJECT-10,P10.OP.CHECK-EDGE,routing.check_routed,test_the_real_request_passes; test_x_v1_wrong_run_document_or_number_of_references; test_x_v1_changed_producer_bytes; test_x_v2_key_names_no_row; test_x_v3_changed_value_or_wrong_row; test_x_v4_wrong_kind_of_key; test_version; test_units; test_unknown_assumption,exercised,report,"1897 rows EdgeCheckItem, 80 not passed"
+PROJECT-10,S-1,,test_s_1_s_2_coordinates,data,case,f1_shift: fixture S1
+PROJECT-10,S-2,,test_s_1_s_2_coordinates,data,case,f1_shift: fixture S2

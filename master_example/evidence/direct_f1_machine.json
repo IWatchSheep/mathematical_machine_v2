@@ -1,0 +1,246 @@
+{
+ "cases": [
+  {
+   "case": "no words",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": null,
+   "passed": true,
+   "program": "project10",
+   "stderr": "usage: plan --fixtures F.json[,G.json] [--pairs A-B[,C-D]] --output DIR\n       machine --config C.json --input DIR/input.json --output DIR/output.json\n"
+  },
+  {
+   "case": "plan M",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": ""
+  },
+  {
+   "case": "PROJECT-01 has no n = 5",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "output.json",
+    "problems.csv"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": ""
+  },
+  {
+   "case": "changed-byte",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: the program project02 was refused: project02.exe is not the file of its manifest\n"
+  },
+  {
+   "case": "changed-manifest",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: the program project02 was refused: its manifest is not the pinned one\n"
+  },
+  {
+   "case": "file-added",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: the program project02 was refused: its files are not those of its manifest\n"
+  },
+  {
+   "case": "file-missing",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: the program project02 was refused: its files are not those of its manifest\n"
+  },
+  {
+   "case": "program-missing",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: the program project02 is not supplied\n"
+  },
+  {
+   "case": "plan through an alias",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: not an ordinary folder without links: <work>/alias/empty\n"
+  },
+  {
+   "case": "fixture through an alias",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: not an ordinary folder without links: <work>/alias/run\n"
+  },
+  {
+   "case": "work root through an alias",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: not an ordinary folder without links: <work>/alias\n"
+  },
+  {
+   "case": "run folder through an alias",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: not an ordinary folder without links: <work>/alias/run\n"
+  },
+  {
+   "case": "programs through an alias",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: not an ordinary folder without links: <work>/alias/programs\n"
+  },
+  {
+   "case": "work root in the run folder",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: the run folder and the work root are not separate folders\n"
+  },
+  {
+   "case": "work root in the programs",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: the program folder and the work root are not separate folders\n"
+  },
+  {
+   "case": "a stale file in the run folder",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json",
+    "problems.csv"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: the run folder holds input.json and fixtures, and nothing else\n"
+  }
+ ],
+ "groups": [
+  "machine"
+ ],
+ "label": "f1_machine",
+ "programs": {
+  "project01": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "d54a4ec3c7194a44894a948c9fc1e88ac00073ba5d9f99c0b4e780d3f405fc14",
+   "source": "11b833aafa791f8319bce4f56d585b0a54fb7cda83c12d4a09454e60789cd9ce"
+  },
+  "project02": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "674a84883c13f2970a891a583e598df18645ac94e5d8a768cce450287c749cfd",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project03": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "fa1ca312419949a9a7ed29b0f72a093eb75efd975bbe97bae5d9a30c1aa8cb38",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project04": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "39a7e6977ef71c012adb31fafed85b7ef4141f26f0f2ba2bdf2e0d644a298d19",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project05": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "a7b51cb73e35a1e8c6c23a7e2e3b31e1c3b0e632a7442cd51d72a3bfc51424cc",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project06": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "37299869ec89984342c5163b433ff99e142942d6c1851c21cc90ac5bd13057d9",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project07": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "50453d6731d08e2f0029325283833f13dd81fc745322c79f5f9c60ca5fa76b09",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project08": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "a51e9866523f5691342a4aa125ae730f0f6e7b92f6c612a31347129f9934dc51",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project09": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "d95ded9fbf3d3c17c787b8e8efd2130ece0d0ac9fbd7f98fee3eade19e650c9d",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project10": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "e6af24ee5190b88bb33afe14641fd0d6bc018439dae33e908431dc678680b59f",
+   "source": "914056c0343d939396d359764867bf7af14eb8532af6435161d2c79f2dfe6728"
+  }
+ },
+ "system": "Windows-11-10.0.26300-SP0",
+ "utc": "2027-01-01T23:03:00Z"
+}
