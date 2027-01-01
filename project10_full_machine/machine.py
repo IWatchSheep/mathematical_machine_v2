@@ -32,7 +32,7 @@ LIMITATIONS = (
     ("L4", "no Riemann-hypothesis claim"),
     ("L5", "PROJECT-01 accepts n = 1, 4, 6, 12 only, so `correspond` is limited to them"),
     ("L6", "each assembled request is sorted under the writer kind `fixture`; its real contributors are the contribution rows"),
-    ("L7", "a completed run of this candidate is not acceptance under README F.8"),
+    ("L7", "a completed run is not an acceptance of this program under README F.8"),
     ("L8", "the phases of an arrived path are required for its steps up to the first arrival; a phase after it is refused"),
     ("L9", "`correspond` compares the supplied rows and authenticates no source; that they are the rows of published results is what the passed checks X.V1 to X.V3 of its incoming edges show; it is not a proof for other n"),
     ("L10", "a witness names the properties that its rows cannot compare; those are not shown to be equal"),

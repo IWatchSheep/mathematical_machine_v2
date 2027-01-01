@@ -6,7 +6,7 @@ from project09_common_language.core import (
     polygon_class, project,
 )
 
-INTERFACE_VERSION = "0.3.0"
+INTERFACE_VERSION = "1.0.0"
 
 __all__ = (
     "ENUMERATION_LIMIT", "INTERFACE_VERSION", "PROPERTIES", "READINGS",

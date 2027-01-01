@@ -240,7 +240,7 @@ class Defects(unittest.TestCase):
 
         for stage in ("P03.merge", "P08.catalogue", "P09.correspond"):
             number = stage[:3].encode()
-            for old, new in ((b'"artifact_version":"0.3.0"', b'"artifact_version":"9.9.9"'), (b'"interface_version":"0.3.0"', b'"interface_version":"9.9.9"'), (b'"component":"' + number + b'"', b'"component":"P05"')):
+            for old, new in ((b'"artifact_version":"1.0.0"', b'"artifact_version":"9.9.9"'), (b'"interface_version":"1.0.0"', b'"interface_version":"9.9.9"'), (b'"component":"' + number + b'"', b'"component":"P05"')):
                 def other(made, old=old, new=new):
                     self.assertIn(old, made.output)
                     return Launched(made.run_id, "ok", "accepted", made.output.replace(old, new))
@@ -264,7 +264,7 @@ class Defects(unittest.TestCase):
         """The edge checks the version again. The result's own check is put aside here."""
 
         def other(made):
-            return Launched(made.run_id, "ok", "accepted", made.output.replace(b'"artifact_version":"0.3.0"', b'"artifact_version":"9.9.9"'))
+            return Launched(made.run_id, "ok", "accepted", made.output.replace(b'"artifact_version":"1.0.0"', b'"artifact_version":"9.9.9"'))
         with mock.patch.object(Machine, "_unbound", return_value=""):
             report, stages, launcher = self.run_with("P03.merge", other)
         self.assertEqual((stages["P04.row1"]["schedule"], "run_id" in stages["P04.row1"]), ("routing-error", False))

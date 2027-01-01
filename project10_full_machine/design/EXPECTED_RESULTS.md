@@ -1,6 +1,6 @@
 # The full machine — expected results
 
-**Status: candidate of Assignments 77 to 79, not accepted.** Written by Claude in the same assignment as the code. The Author allowed this order for Assignments 77 to 79. ChatGPT reviewed Assignments 77 and 78; its review of this version is still to come.
+**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** Written by Claude in the same assignment as the code. The Author allowed this order for Assignments 77 to 79. ChatGPT reviewed version 0.3.0 in Assignment 79. Version 1.0.0 has the same mathematics, and its review is still to come.
 
 The values are those of README §F.5, §F.6, §G.7, and §G.8. Each is asserted in `tests/test_machine.py`, and again on the results of the native programs by [`master_example/expected.py`](../../master_example/expected.py).
 

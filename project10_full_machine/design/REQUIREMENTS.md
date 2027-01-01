@@ -1,6 +1,6 @@
 # The full machine — requirements
 
-**Status: candidate of Assignments 77 to 79, not accepted.** Written by Claude in the same assignment as the code. The Author allowed this order for Assignments 77 to 79. ChatGPT reviewed Assignments 77 and 78; its review of this version is still to come.
+**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** Written by Claude in the same assignment as the code. The Author allowed this order for Assignments 77 to 79. ChatGPT reviewed version 0.3.0 in Assignment 79. Version 1.0.0 has the same mathematics, and its review is still to come.
 
 The full machine joins PROJECT-01 to PROJECT-09. The published coordinator of PROJECT-10 with PROJECT-01 in `project10_integration/` is not changed and not imported, except for its effect table of §G.5.10 (`schedule.requirement_effect`) and the text of the assumptions A1 to A6.
 
@@ -21,7 +21,7 @@ Source: the original README, SHA-256 `7e8cf5a9951339df2f4f1049026642aecf66f4db34
 | R14 | Folders are ordinary folders under their one exact name. No link or junction, no second spelling, no overlap between the run folder, the work root, the programs, and this program. All is judged before the first write | D68-01; ED-70-6 | Engineering decision (D77-05) |
 | R15 | The edge rules, the program list, and every rule document are pinned, and are checked before the first write | §G.4.3; O77-06 | Engineering decision |
 | R10 | The report has stages, contributions, edges, items, notes, status, assumptions, limitations, and is verified by P10.V1 to P10.V5 | §G.5.10 | Engineering decision |
-| R11 | The report names its producer with the candidate version 0.3.0. No accepted version exists | E-D.5 | Engineering decision |
+| R11 | The report names its producer with the version 1.0.0. The version is not yet accepted | E-D.5 | Engineering decision |
 | R12 | Exit 0 a report, 2 a refused request, 1 a broken configuration or program | §F.2.6 E-C | Engineering decision |
 | R13 | No claim about music, emotion, stories, or the Riemann hypothesis | §F.8.7 to §F.8.9 | Scope |
 

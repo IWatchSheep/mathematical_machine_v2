@@ -1,6 +1,6 @@
 # PROJECT-08 interface
 
-**Status: candidate of Assignments 77 to 79, not accepted.** Interface version 0.3.0, schema `project08.io` 1.0.0.
+**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** Interface version 1.0.0, schema `project08.io` 1.0.0.
 
 ## Python
 

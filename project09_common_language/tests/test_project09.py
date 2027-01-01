@@ -189,6 +189,19 @@ class Supplied(unittest.TestCase):
         self.assertEqual((out.status, problems(out)[0][0]), ("input-refusal", location), out.message)
         self.assertIn(text, problems(out)[0][1])
 
+    def test_r79_03_squarefree_against_the_square_factors(self):
+        """Every other table agrees with a prime, but the square factors are those of a number with a square. ChatGPT's example."""
+
+        name, fields = {"integer_id": "n1"}, counted(12)
+        fields["counts"][0]["equal_partitions"] = 2
+        fields["classes"][0].update(tau=2, omega=1, B=2, squarefree=True, **{"class": "prime"})
+        affine, mixed = (next(row for row in fields["census"] if row["class"] == kind) for kind in ("affine", "mixed"))
+        affine["count"], mixed["count"] = 2, mixed["count"] + affine["count"] - 2
+        fields["factor_pairs"] = [dict(name, a=1, b=12), dict(name, a=12, b=1)]
+        fields["coprime_pairs"] = [dict(row) for row in fields["factor_pairs"]]
+        fields["square_factors"] = [dict(name, d=2, u=1, v=3), dict(name, d=2, u=3, v=1)]
+        self.refused("correspond", "squarefree and the square factors", "/payload", fields)
+
     def test_the_reviewers_two_probes(self):
         fields = counted(6)
         fields["counts"][0]["equal_partitions"] = fields["classes"][0]["tau"] = 99

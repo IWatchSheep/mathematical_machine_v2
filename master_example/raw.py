@@ -14,6 +14,10 @@ takes the key columns of the tables from the rule documents. It finds a set that
 contradicts itself. A forger who changes every file, the manifest, and the
 expected values together is found only by a digest kept elsewhere; the record in
 master_example/evidence/ holds the digests of the request and the report.
+
+A file, a row, or a record of a wrong shape is a problem with a name. The checks
+go on where they can, and the exit status is 1 (R79-02). This is a check of
+consistency. It does not authenticate who made a set.
 """
 
 import hashlib
@@ -67,6 +71,54 @@ def keep(work, target, folders, about):
     with open(target / "MANIFEST.json", "x", encoding="utf-8", newline="\n") as handle:
         json.dump(dict(about, files=rows, private_originals=replaced, not_kept=["copies of the programs, see manifests"]), handle, indent=1, sort_keys=True)
         handle.write("\n")
+
+
+def _rows(value, what, cells, say):
+    """The rows of a table that are objects with these text cells. ``say`` gets a sentence for each other one."""
+
+    if type(value) is not list:
+        say("%s: not a list" % what)
+        return []
+    good = []
+    for k, row in enumerate(value):
+        if type(row) is not dict:
+            say("%s: row %d is not an object" % (what, k))
+        elif any(type(row.get(name)) is not str for name in cells):
+            say("%s: row %d has no text in %s" % (what, k, ", ".join(name for name in cells if type(row.get(name)) is not str)))
+        else:
+            good.append(row)
+    return good
+
+
+def _shape(about):
+    """What is wrong with the shape of a MANIFEST.json. Nothing is read from a manifest before this is empty."""
+
+    wrong = []
+    if type(about) is not dict:
+        return ["the manifest is not an object"]
+    files = _rows(about.get("files"), "files of the manifest", ("path", "sha256"), wrong.append)
+    if any(type(row.get("size")) is not int for row in files):
+        wrong.append("files of the manifest: a size is not an integer")
+    if len({row["path"] for row in files}) != len(files):
+        wrong.append("files of the manifest: a path stands there twice")
+    if "cases" in about:
+        for row in _rows(about["cases"], "cases of the manifest", ("case",), wrong.append):
+            if not {"exit", "expected_exit", "passed"} <= set(row):
+                wrong.append("cases of the manifest: %s has no exit, expected_exit, or passed" % row["case"])
+        return wrong
+    for row in _rows(about.get("processes"), "processes of the manifest", ("command",), wrong.append):
+        if not {"exit", "stdout", "stderr"} <= set(row):
+            wrong.append("processes of the manifest: %s has no exit, stdout, or stderr" % row["command"])
+    for name in ("fixtures", "pairs"):
+        if type(about.get(name)) is not list or any(type(item) is not str for item in about[name]):
+            wrong.append("%s of the manifest: not a list of names" % name)
+    if type(about.get("artifact_version")) is not str:
+        wrong.append("the manifest has no artifact_version")
+    return wrong
+
+
+def _reason(broken):
+    return "%s is missing" % broken.args[0] if type(broken) is KeyError and broken.args else "cannot be read, %s: %s" % (type(broken).__name__, str(broken)[:80])
 
 
 @lru_cache(None)
@@ -145,7 +197,14 @@ class Kept:
         self.files, self.about, self.check = files, about, check
         self.keys, self.rules = key_columns()
         self.report, self.request = json.loads(files["run/output.json"]), json.loads(files["run/input.json"])
-        self.stages = self.report["payload"]["stages"]
+        payload, say = self.report["payload"], lambda text: check(False, "report, " + text)
+        self.stages = _rows(payload.get("stages"), "stages", ("fixture_id", "stage_id", "schedule"), say)
+        for row in [row for row in self.stages if "run_id" in row and type(row["run_id"]) is not str]:
+            say("stages: the run_id of %s %s is not text" % (row["fixture_id"], row["stage_id"]))
+            self.stages.remove(row)
+        self.tables = {name: _rows(payload.get(name), name, cells, say) for name, cells in (
+            ("edges", ("fixture_id", "to_stage", "from_fixture", "edge_id", "outcome")), ("edge_items", ("fixture_id", "to_stage", "from_fixture", "edge_id", "check")),
+            ("contributions", ("fixture_id", "to_stage", "contribution_id", "outcome")), ("status", ("status",)))}
         self.documents, self.results, self.ledger, self.seen, self.read = {}, {}, {}, {}, []
 
     def guard(self, what, job, *given):
@@ -153,16 +212,14 @@ class Kept:
 
         try:
             job(*given)
-        except KeyError as lost:
-            self.check(False, "%s: %s is missing" % (what, lost.args[0]))
-        except (ValueError, TypeError, IndexError, AttributeError, StopIteration, RecursionError) as broken:
-            self.check(False, "%s: cannot be read, %s: %s" % (what, type(broken).__name__, str(broken)[:80]))
+        except Exception as broken:  # noqa: BLE001  whatever a malformed document causes is a problem of the set, never a pass
+            self.check(False, "%s: %s" % (what, _reason(broken)))
 
     def run(self):
         self.guard("report", self.whole)
         self.guard("ledger", self.chain)
         for row in self.stages:
-            self.guard("%s %s" % (row.get("fixture_id"), row.get("stage_id")), self.stage, row)
+            self.guard("%s %s" % (row["fixture_id"], row["stage_id"]), self.stage, row)
         for row in self.stages:
             if "run_id" in row:
                 self.guard("%s %s sources" % (row["fixture_id"], row["stage_id"]), self.sources, row)
@@ -251,16 +308,16 @@ class Kept:
 
     def edges(self):
         judged = {}
-        for row in self.report["payload"]["edge_items"]:
+        for row in self.tables["edge_items"]:
             judged.setdefault(tuple(row[k] for k in ("fixture_id", "to_stage", "from_fixture", "edge_id")), {})[row["check"]] = row["passed"]
-        for row in self.report["payload"]["edges"]:
+        for row in self.tables["edges"]:
             if row["outcome"] == "routed" and "to_run" in row:
                 key = tuple(row[k] for k in ("fixture_id", "to_stage", "from_fixture", "edge_id"))
                 self.check(judged.get(key) == dict.fromkeys(CHECKS, True), "seven passed checks of %s %s %s %s" % key)
 
     def additions(self):
         if self.about["artifact_version"] != "0.1.0":
-            _since_0_2_0(self.about["artifact_version"], self.report["payload"], self.results, self.check)
+            _since_0_2_0(self.about["artifact_version"], {"stages": self.stages, "contributions": self.tables["contributions"]}, self.results, self.check)
 
 
 def record_problems(folder):
@@ -271,14 +328,21 @@ def record_problems(folder):
         about = json.loads((folder / "MANIFEST.json").read_text(encoding="utf-8"))
         kind = "direct" if "cases" in about else "native"
         label = about["label"]
-    except (OSError, KeyError, ValueError, TypeError):
+    except (OSError, KeyError, ValueError, TypeError, RecursionError):
+        return ["no manifest that names a record"]
+    if type(label) is not str or Path(label).name != label:
         return ["no manifest that names a record"]
     path = ROOT / ("master_example/evidence/%s_%s.json" % (kind, label))
     if not path.is_file():
         return ["the record %s is missing" % path.name]
-    record = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        record = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, RecursionError) as broken:
+        return ["the record %s: %s" % (path.name, _reason(broken))]
+    if type(record) is not dict:
+        return ["the record %s is not an object" % path.name]
     if kind == "direct":
-        return [] if record["cases"] == about["cases"] else ["the record has other cases"]
+        return [] if type(record.get("cases")) is list and record["cases"] == about["cases"] else ["the record has other cases"]
     return ["the record names another %s" % name for name, place in (("request", "input"), ("report", "output"))
             if not (folder / ("run/%s.json" % place)).is_file() or record.get(name + "_sha256") != sha((folder / ("run/%s.json" % place)).read_bytes())]
 
@@ -291,14 +355,17 @@ def verify(folder):
         about = json.loads((folder / "MANIFEST.json").read_text(encoding="utf-8"))
         files = {path.relative_to(folder).as_posix(): path.read_bytes() for path in folder.rglob("*") if path.is_file()}
         files.pop("MANIFEST.json")
-        return inspect(files, about)
-    except (OSError, KeyError, ValueError, TypeError) as broken:
+    except (OSError, ValueError, RecursionError) as broken:
         return 1, ["the kept set or its manifest cannot be read: %s %s" % (type(broken).__name__, str(broken)[:80])]
+    return inspect(files, about)
 
 
 def inspect(files, about):
     """``files``: name -> bytes of everything but the manifest. ``about``: the manifest."""
 
+    wrong = _shape(about)
+    if wrong:
+        return len(wrong), wrong
     problems, made = [], 0
 
     def check(good, text):
@@ -318,7 +385,7 @@ def inspect(files, about):
         check(row["exit"] == 0 and not row["stdout"] and not row["stderr"], "exit and streams of " + row["command"])
     try:
         kept = Kept(files, about, check)
-    except (KeyError, ValueError, TypeError) as broken:
+    except Exception as broken:  # noqa: BLE001  as in Kept.guard
         check(False, "no readable report and request: %s %s" % (type(broken).__name__, str(broken)[:80]))
         return made, problems
     kept.run()
@@ -332,7 +399,7 @@ def inspect(files, about):
             shown.setdefault(row["fixture_id"], {})[row["stage_id"]] = row["schedule"]
         for name in about["fixtures"] + about["pairs"]:
             check(shown.get(name) == expected.schedules(name), "stages of " + name)
-        check(kept.report["payload"]["status"][0]["status"] == expected.machine_status(about["fixtures"]), "machine status")
+        check([row["status"] for row in kept.tables["status"]] == [expected.machine_status(about["fixtures"])], "machine status")
 
     kept.guard("expected values", mathematics)
     return made, problems
@@ -349,7 +416,7 @@ def main(argv):
         bad += bool(faults)
         print(Path(item).name, number + 1, "checks", len(faults), "problems")
         for line in faults[:20]:
-            print("   ", line)
+            print("   ", line.encode("ascii", "backslashreplace").decode("ascii"))
     return 1 if bad else 0
 
 

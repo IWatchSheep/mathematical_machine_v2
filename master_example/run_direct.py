@@ -1,4 +1,4 @@
-"""Every command of the candidate programs, started directly. README §F.5, §G.8.
+"""Every command of the built programs, started directly. README §F.5, §G.8.
 
     python -m master_example.run_direct LABEL PROGRAMS WORK RAW [GROUP ...]
 
@@ -147,7 +147,7 @@ def direct(programs, work, case):
     folder = work / uuid.uuid4().hex
     folder.mkdir()
     (folder / "input.json").write_bytes(data)
-    program = programs / ("project" + number) / ("project%s_v0.3.0" % number) / ("project%s.exe" % number)
+    program = programs / ("project" + number) / ("project%s_v%s" % (number, component.artifact_version)) / ("project%s.exe" % number)
     began = time.monotonic()
     done = subprocess.run([str(program), command, "--input", (folder / "input.json").as_posix(), "--output", (folder / "output.json.partial").as_posix()], cwd=folder, capture_output=True, timeout=60)
     seconds = round(time.monotonic() - began, 2)
@@ -167,7 +167,9 @@ def direct(programs, work, case):
 def machine(programs, work):
     """project10.exe: exit 1 and exit 2, and programs that are not the pinned ones."""
 
-    registry, program = Registry(), programs / "project10/project10_v0.3.0/project10.exe"
+    registry = Registry()
+    version = registry.program("P10").artifact_version
+    program = programs / ("project10/project10_v%s/project10.exe" % version)
     request = work / "request"
     request.mkdir()
     given = work / "M.json"
@@ -194,14 +196,14 @@ def machine(programs, work):
         shutil.copytree(request, folder / "run")
         (folder / "config.json").write_text(json.dumps({"programs": (folder / "programs").as_posix(), "work_root": (folder / "w").as_posix(), "timeout_ms": 60000}), encoding="utf-8")
         start(name, 1, folder / "run", "machine", "--config", (folder / "config.json").as_posix(), "--input", (folder / "run/input.json").as_posix(), "--output", (folder / "run/output.json").as_posix(), files=["fixtures", "input.json"], text=text)
-    inside = "project02_v0.3.0/"
+    inside = "project02_v%s/" % registry.program("P02").artifact_version
     def one_byte(folder):
         data = bytearray((folder / inside / "project02.exe").read_bytes())
         data[-1] ^= 1
         (folder / inside / "project02.exe").write_bytes(data)
     def manifest(folder):
         text = (folder / "manifest.json").read_text(encoding="utf-8")
-        (folder / "manifest.json").write_text(text.replace('"0.3.0"', '"0.3.1"', 1), encoding="utf-8", newline="")
+        (folder / "manifest.json").write_text(text.replace('"%s"' % version, '"9.9.9"', 1), encoding="utf-8", newline="")
     damaged("changed-byte", one_byte, "was refused")
     damaged("changed-manifest", manifest, "was refused")
     damaged("file-added", lambda folder: (folder / inside / "extra.txt").write_text("x"), "was refused")

@@ -5,9 +5,10 @@ Here every expected value of M is compared, and every one is damaged once.
 """
 
 import copy
+import csv
 import unittest
 
-from master_example import expected, fixtures
+from master_example import expected, fixtures, traceability
 from master_example.fingerprint import results
 from project10_full_machine.tests.standin import cached
 
@@ -52,10 +53,38 @@ class Expected(unittest.TestCase):
     def test_g_12_every_id_is_traced(self):
         """README §G.12: each ID of the architecture is in a traceability document, and the table is current."""
 
-        from master_example import traceability
-        found = list(traceability.rows())
-        self.assertEqual([identity for _number, identity, *where in found if not where[2]], [])
-        self.assertEqual(len(traceability.TARGET.read_text(encoding="utf-8").splitlines()), len(found) + 1)
+        wanted = traceability.wanted()
+        with open(traceability.TARGET, encoding="utf-8", newline="") as file:
+            head, *found = csv.reader(file)
+        self.assertEqual(head, ["project", "id", "code", "tests", "link", "named", "not seen to run"])
+        self.assertEqual([(row[0], row[1]) for row in found], [("PROJECT-" + number, identity) for number, identity in sorted(wanted, key=lambda item: item[0])])
+        for project, identity, units, tests, link, named, unseen in found:
+            with self.subTest(identity):
+                number = project[-2:]
+                # The same names as in the documents now. What ran is measured by the program itself, and not again here.
+                (now,) = [row for row in traceability.links(number, {}) if row[0] == identity]
+                self.assertTrue(now[1])
+                self.assertEqual(("; ".join(now[2]), "; ".join(now[3])), (units, tests))
+                self.assertEqual(named, traceability.named(number, identity))
+                self.assertEqual((link, unseen), ("exercised" if units else "data", ""))
+
+    def test_g_12_what_counts_as_a_link(self):
+        """A link is measured. A named unit that did not run, and a test that failed or is missing, are told apart."""
+
+        seen = {("core.py", "fit", ""), ("core.py", "fit", "VALUE_LIMIT"), ("verify.py", "v2", ""), ("core.py", "Lattice.index_of", "")}
+        for unit, answer in {
+            "fit": True, "other": False, "VALUE_LIMIT": True, "core.py": True, "x/core.py": True, "component.py": False, "verify.v2": True,
+            "verify.v3": False, "Lattice": True, "Lattice.index_of": True, "Lattice.other": False, "all": None, "rules/p02.tables.txt": None,
+        }.items():
+            self.assertIs(traceability.ran(unit, seen), answer, unit)
+        names = [name for _cell, _units, tests in traceability.table("05") for name in tests]
+        good = {name: [True, [["core.py", "refine", ""]]] for name in names}
+        def link(observed):
+            return next((row[4], row[5]) for row in traceability.links("05", observed) if row[0] == "P05.OP.REFINE")
+        self.assertEqual(link(good), ("exercised", []))
+        self.assertEqual(link({name: [True, [["core.py", "census", ""]]] for name in names}), ("partly", ["refine"]))
+        self.assertEqual(link({name: [False, rows] for name, (_good, rows) in good.items()}), ("no test", []))
+        self.assertEqual(link({}), ("no test", ["refine"]))
 
 
 if __name__ == "__main__":

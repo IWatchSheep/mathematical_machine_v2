@@ -5,7 +5,7 @@ from project07_journeys.core import (
     check_terminal, episode, journey, phases,
 )
 
-INTERFACE_VERSION = "0.3.0"
+INTERFACE_VERSION = "1.0.0"
 
 __all__ = (
     "Episode", "INTERFACE_VERSION", "JourneyStatus", "Phase", "Scale", "StoryGraph",

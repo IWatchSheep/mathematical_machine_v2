@@ -30,7 +30,7 @@ class ConfigurationFault(ValueError):
 
 @dataclass(frozen=True)
 class Program:
-    """One accepted or candidate program, by identity. It is never searched for."""
+    """One pinned program, by identity. It is never searched for."""
 
     component: str
     folder: str

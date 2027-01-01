@@ -5,7 +5,7 @@ from project04_row1.core import (
     finish_line, terminal,
 )
 
-INTERFACE_VERSION = "0.3.0"
+INTERFACE_VERSION = "1.0.0"
 
 __all__ = (
     "COLUMN_LIMIT", "INTERFACE_VERSION", "Alignment", "GroupSpan", "Piece", "Row1",

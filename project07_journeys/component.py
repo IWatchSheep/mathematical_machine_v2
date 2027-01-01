@@ -6,7 +6,7 @@ from project07_journeys import INTERFACE_VERSION
 from project07_journeys.core import StoryGraph, check_curve, check_spans, check_terminal, episode, journey, phases
 from project07_journeys.verify import CHECKS
 
-ARTIFACT_VERSION = "0.3.0"
+ARTIFACT_VERSION = "1.0.0"
 RULES_SHA256 = "c9fd18d0cdb0a5f80aa2e3ee576c8d9fc1e98a3c307852fbe90870dcffd43f2d"
 ARCHITECTURE_SHA256 = "642c2f43954dec4c1bbe7746d3d3881d2875b80242eff146ebc489f145986585"
 

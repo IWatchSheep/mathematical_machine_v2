@@ -11,7 +11,7 @@ from machine_component.adapter import (
 )
 from machine_component.rules import RulesFault, build, parse
 
-INTERFACE_VERSION = "0.3.0"
+INTERFACE_VERSION = "1.0.0"
 
 __all__ = (
     "INTERFACE_VERSION", "Component", "InputError", "Link", "Outcome", "Request",

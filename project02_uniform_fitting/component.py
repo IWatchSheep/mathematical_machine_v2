@@ -8,7 +8,7 @@ from project02_uniform_fitting.core import (
 )
 from project02_uniform_fitting.verify import CHECKS
 
-ARTIFACT_VERSION = "0.3.0"
+ARTIFACT_VERSION = "1.0.0"
 RULES_SHA256 = "ea83fe0f80bb3dbbd1996eb3b7a40f7565eabd72955a748d261beae3476ea942"
 ARCHITECTURE_SHA256 = "13b360b3feaa26f7684174ae5ecc5a861e3d31aa1f94750e49ffae0914536126"
 

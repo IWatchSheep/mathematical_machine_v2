@@ -6,7 +6,7 @@ from project05_trajectories.core import (
     trajectory,
 )
 
-INTERFACE_VERSION = "0.3.0"
+INTERFACE_VERSION = "1.0.0"
 
 __all__ = (
     "CENSUS_LIMIT", "CLASSES", "INTERFACE_VERSION", "REPRESENTATIONS", "SAMPLE_LIMIT",

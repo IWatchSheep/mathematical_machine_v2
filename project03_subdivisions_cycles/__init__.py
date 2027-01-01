@@ -5,7 +5,7 @@ from project03_subdivisions_cycles.core import (
     common_cycle, common_period, common_subdivision, merge, union_on_cycle,
 )
 
-INTERFACE_VERSION = "0.3.0"
+INTERFACE_VERSION = "1.0.0"
 
 __all__ = (
     "INTERFACE_VERSION", "NO_CYCLE", "UNION_LIMIT", "CommonCycle", "CycleCheck",

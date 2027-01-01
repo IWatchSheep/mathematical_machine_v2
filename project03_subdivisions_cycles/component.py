@@ -7,7 +7,7 @@ from project03_subdivisions_cycles import INTERFACE_VERSION
 from project03_subdivisions_cycles.core import CommonCycle, merge
 from project03_subdivisions_cycles.verify import CHECKS
 
-ARTIFACT_VERSION = "0.3.0"
+ARTIFACT_VERSION = "1.0.0"
 RULES_SHA256 = "6d0f97a901cb50cb4e41df98621122bc097432290abc2ae29e33526ed92363ac"
 ARCHITECTURE_SHA256 = "94bc03a7cdeee0a3d6e00e3fc73fa68d98f427fe1fbbf5f062c887eb13f106c0"
 

@@ -12,7 +12,7 @@ from project09_common_language.core import (
 )
 from project09_common_language.verify import CHECKS
 
-ARTIFACT_VERSION = "0.3.0"
+ARTIFACT_VERSION = "1.0.0"
 RULES_SHA256 = "67911ededcb7c4d3a7a33400d7756ab40252c329a48dd01fbc4ed5bdccc08d95"
 ARCHITECTURE_SHA256 = "d5684922385dd4869d920ee783a01c4cbaafb7ad3ed7abb0f99924f314b88316"
 

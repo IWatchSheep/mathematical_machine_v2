@@ -1,6 +1,6 @@
 # PROJECT-06 traceability
 
-**Status: candidate of Assignments 77 to 79, not accepted.** Each row: a requirement, the code that meets it, and the tests that would notice its absence. The tests are in `tests/test_project06.py`. The process contract is tested in `machine_component/tests/`.
+**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** Each row: a requirement, the code that meets it, and the tests that would notice its absence. The tests are in `tests/test_project06.py`. The process contract is tested in `machine_component/tests/`.
 
 | Requirement | Code | Tests |
 |---|---|---|

@@ -1,6 +1,6 @@
 # The full machine — consistency
 
-**Status: candidate of Assignments 77 to 79, not accepted.** Written by Claude in the same assignment as the code. The Author allowed this order for Assignments 77 to 79. ChatGPT reviewed Assignments 77 and 78; its review of this version is still to come.
+**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** Written by Claude in the same assignment as the code. The Author allowed this order for Assignments 77 to 79. ChatGPT reviewed version 0.3.0 in Assignment 79. Version 1.0.0 has the same mathematics, and its review is still to come.
 
 | README point | Here | Finding |
 |---|---|---|
@@ -19,4 +19,4 @@
 | writer kind of an assembled request | `fixture` | **limitation L6**. The accepted sorter has the kind `edge` only for one pinned edge and one producer; an assembled request has several. The real sources are in the contribution rows and in `sources` |
 | FixturePair, `requires_fixture`, `from_fixture`, `input_sha256`, `output_sha256` | tables of P10 | **additions**, so that two fixtures can meet in PROJECT-09 and a report row names its two documents |
 | two-program rule of §F.2.3, VERIFY edges | tests, not runtime calls | agree |
-| E-D.5 producer header | `P10`, 0.3.0, candidate | follows the Author's option A for the published coordinator, whose report still has none |
+| E-D.5 producer header | `P10`, 1.0.0, provisional | follows the Author's option A for the published coordinator, whose report still has none |

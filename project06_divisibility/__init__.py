@@ -5,7 +5,7 @@ from project06_divisibility.core import (
     pair_check, positive, products,
 )
 
-INTERFACE_VERSION = "0.3.0"
+INTERFACE_VERSION = "1.0.0"
 
 __all__ = (
     "DIVISOR_LIMIT", "INTERFACE_VERSION", "VALUE_LIMIT", "Arithmetic", "analyse",

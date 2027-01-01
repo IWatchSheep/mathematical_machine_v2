@@ -6,7 +6,7 @@ from project02_uniform_fitting.core import (
     lattice_through, rational_gcd, skeleton,
 )
 
-INTERFACE_VERSION = "0.3.0"
+INTERFACE_VERSION = "1.0.0"
 
 __all__ = (
     "FEW_POINTS", "INTERFACE_VERSION", "Fitted", "FitMode", "Interval", "Lattice",

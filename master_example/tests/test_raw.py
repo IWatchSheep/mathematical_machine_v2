@@ -11,6 +11,8 @@ import copy
 import hashlib
 import io
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,6 +23,7 @@ from project10_full_machine.machine import machine_request, run_machine
 from project10_full_machine.tests.standin import StandIn, documents, registry
 
 REPORT = "run/output.json"
+ROOT = Path(raw.__file__).resolve().parents[1]
 
 
 def sha(data):
@@ -259,11 +262,26 @@ class Evidence(unittest.TestCase):
             if any(pick(row) for row in self.report["payload"]["edges"]):
                 self.assertEqual(changed("edges", lambda rows, row: None, pick)[1], [])
 
+    def test_what_was_not_routed_needs_no_checks(self):
+        """A blocked source of a stage that ran, and a routed one of a stage that did not run."""
+
+        said = []
+        stages = [{"fixture_id": "M", "stage_id": "a", "run_id": "1"}, {"fixture_id": "M", "stage_id": "b"}]
+        given = [{"fixture_id": "M", "contribution_id": "c", "to_stage": stage, "outcome": outcome} for stage, outcome in (("a", "blocked"), ("b", "routed"))]
+        raw._since_0_2_0("1.0.0", {"stages": stages, "contributions": given}, {}, lambda *about: said.append(about))
+        self.assertEqual(said, [])
+        kept = object.__new__(raw.Kept)
+        edge = dict(fixture_id="M", to_stage="b", from_fixture="M", edge_id="I-01")
+        kept.tables = {"edge_items": [], "edges": [dict(edge, outcome="routed"), dict(edge, outcome="blocked", to_run="1")]}
+        kept.check = lambda *about: said.append(about)
+        kept.edges()
+        self.assertEqual(said, [])
+
     def test_what_a_witness_must_say(self):
         names = ["w1", "durations", "sound-attributes", "offsets", "fit-mode", "states", "graph", "goal", "valence"]
         for given, stage, wrong in ((names, "P09.project", 0), (names[1:], "P09.project", 1), (names[1:], "P09.losses", 0)):
             found = []
-            raw._since_0_2_0("0.3.0", {"stages": [], "contributions": []}, {("x", stage): {"witnesses": [{"not_compared": given}]}}, lambda good, text: good or found.append(text))
+            raw._since_0_2_0("1.0.0", {"stages": [], "contributions": []}, {("x", stage): {"witnesses": [{"not_compared": given}]}}, lambda good, text: good or found.append(text))
             self.assertEqual(found, ["what the witness does not compare"] * wrong)
 
     def test_processes_and_producer(self):
@@ -341,6 +359,106 @@ class Evidence(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "names a private folder"):
                 raw.keep(work, Path(top, "more"), {"work": work}, {"label": "x"})
 
+    def test_r79_02_malformed_tables_of_the_report(self):
+        """A row or a table of a wrong shape is named. The other checks go on, and nothing is raised."""
+
+        for table, cells in (("stages", "fixture_id, stage_id, schedule"), ("edges", "fixture_id, to_stage, from_fixture, edge_id, outcome"), ("edge_items", "fixture_id, to_stage, from_fixture, edge_id, check"), ("contributions", "fixture_id, to_stage, contribution_id, outcome"), ("status", "status")):
+            for wrong, text in ((None, "row 0 is not an object"), ([], "row 0 is not an object"), ("x", "row 0 is not an object"), (7, "row 0 is not an object"), ({}, "row 0 has no text in " + cells)):
+                report = copy.deepcopy(self.report)
+                report["payload"][table][0] = wrong
+                self.assertIn("report, %s: %s" % (table, text), problems(dict(self.files, **{REPORT: packed(report)})))
+            for wrong in (None, {}, "x", 7):
+                report = copy.deepcopy(self.report)
+                report["payload"][table] = wrong
+                self.assertIn("report, %s: not a list" % table, problems(dict(self.files, **{REPORT: packed(report)})))
+            report = copy.deepcopy(self.report)
+            del report["payload"][table]
+            self.assertIn("report, %s: not a list" % table, problems(dict(self.files, **{REPORT: packed(report)})))
+
+    def test_r79_02_malformed_cells_of_a_stage(self):
+        row = self.done[0]
+        for wrong in (None, 7, [], {}):
+            self.assertIn("report, stages: the run_id of %s is not text" % self.name(row), problems(self.reported(row, run_id=wrong)))
+            self.assertIn("report, stages: row 0 has no text in schedule", problems(self.reported(self.report["payload"]["stages"][0], schedule=wrong)))
+            for cell in ("execution", "publication", "input_sha256", "output_sha256"):
+                self.assertTrue(problems(self.reported(row, **{cell: wrong})), cell)
+        for cell in ("execution", "publication", "input_sha256", "output_sha256"):
+            self.assertTrue(problems(self.reported(row, drop=(cell,))), cell)
+        self.assertIn("%s: publication is missing" % self.name(self.failed), problems(self.reported(self.failed, drop=("publication",))))
+
+    def test_r79_02_malformed_documents(self):
+        """Every kept document replaced by another JSON value, one at a time of each kind."""
+
+        run = self.done[3]["run_id"]
+        for name in (REPORT, "run/input.json", "w/%s/input.json" % run, "w/requests/%s.json" % run, "w/%s/output.json" % run, "w/store/ledger/2.json", "given/0.json", "w/store/ledger/x.json"):
+            for wrong in (b"null", b"[]", b"{}", b"7", b'"x"', b'{"payload":null}', b'{"payload":{"stages":[null]}}', b"\xff", b"[" * 100000):
+                self.assertTrue(problems(dict(self.files, **{name: wrong})), (name, wrong[:30]))
+
+    def test_r79_02_malformed_manifests(self):
+        """A manifest of a wrong shape is refused before anything else of the set is read."""
+
+        row = {"path": "a", "sha256": sha(b"1"), "size": 1}
+        native = {"files": [row], "processes": [], "fixtures": [], "pairs": [], "artifact_version": "1.0.0"}
+        case = {"case": "a", "exit": 0, "expected_exit": 0, "passed": True}
+        for about, text in (
+            (None, "the manifest is not an object"), ([], "the manifest is not an object"), ({}, "files of the manifest: not a list"),
+            (dict(native, files=[None]), "files of the manifest: row 0 is not an object"), (dict(native, files=[dict(row, path=1)]), "files of the manifest: row 0 has no text in path"),
+            (dict(native, files=[dict(row, size="1")]), "files of the manifest: a size is not an integer"), (dict(native, files=[row, row]), "files of the manifest: a path stands there twice"),
+            (dict(native, processes=None), "processes of the manifest: not a list"), (dict(native, processes=[{"command": "plan"}]), "processes of the manifest: plan has no exit, stdout, or stderr"),
+            (dict(native, fixtures=[["M"]]), "fixtures of the manifest: not a list of names"), (dict(native, pairs="M-Twin"), "pairs of the manifest: not a list of names"), (dict(native, artifact_version=1), "the manifest has no artifact_version"),
+            ({"files": [], "cases": None}, "cases of the manifest: not a list"), ({"files": [], "cases": [7]}, "cases of the manifest: row 0 is not an object"),
+            ({"files": [], "cases": [{"case": "a"}]}, "cases of the manifest: a has no exit, expected_exit, or passed"),
+        ):
+            self.assertIn(text, raw.inspect({"a": b"1"}, about)[1])
+        self.assertEqual(raw.inspect({}, {"files": [], "cases": [case]})[1], [])
+
+    def test_r79_02_the_command_line(self):
+        """The real command in a process of its own: 0 for a right set, 1 and a named problem for a malformed one, no traceback."""
+
+        kept = ROOT / "master_example/tests/_no_set_here"
+        with tempfile.TemporaryDirectory(prefix="raw") as top:
+            good, lines = Path(top, "good"), {}
+            good.mkdir()
+            case = {"case": "a", "exit": 0, "expected_exit": 0, "passed": True}
+            texts = {"null": "null", "list": "[]", "cases": json.dumps({"label": "x", "files": [], "cases": [None]}), "broken": "{", "label": json.dumps({"label": "../x", "files": [], "cases": [case]}), "stage": None}
+            (good / "MANIFEST.json").write_text(json.dumps({"label": "x", "files": [], "cases": [case]}), encoding="utf-8")
+            for name, text in texts.items():
+                Path(top, name).mkdir()
+                if text is not None:
+                    Path(top, name, "MANIFEST.json").write_text(text, encoding="utf-8")
+
+            def command(*words):
+                done = subprocess.run([sys.executable, "-B", "-m", "master_example.raw", *map(str, words)], cwd=ROOT, capture_output=True, text=True)
+                self.assertNotIn("Traceback", done.stderr)
+                return done.returncode, done.stdout
+
+            with mock.patch.object(raw, "record_problems", lambda folder: []):
+                self.assertEqual(raw.verify(good)[1], [])
+            self.assertEqual(command(), (1, ""))
+            self.assertEqual(command("verify"), (1, ""))
+            self.assertEqual(command("verify", kept)[0], 1)
+            code, text = command("verify", *(Path(top, name) for name in texts))
+            self.assertEqual((code, text.count("problems")), (1, len(texts)))
+            self.assertNotIn(" 0 problems", text)
+
+    def test_r79_02_malformed_published_records(self):
+        with tempfile.TemporaryDirectory(prefix="raw") as top, mock.patch.object(raw, "ROOT", Path(top)):
+            evidence, kept = Path(top, "master_example/evidence"), Path(top, "kept")
+            evidence.mkdir(parents=True)
+            kept.mkdir()
+            (kept / "MANIFEST.json").write_text(json.dumps({"label": "x", "files": [], "cases": []}), encoding="utf-8")
+            for text, sentence in (("null", "is not an object"), ("[]", "is not an object"), ("{", "cannot be read"), ("[" * 100000, "cannot be read")):
+                (evidence / "direct_x.json").write_text(text, encoding="utf-8")
+                self.assertEqual(len([line for line in raw.record_problems(kept) if line.startswith("the record direct_x.json") and sentence in line]), 1, text[:9])
+            for text in ("{}", '{"cases":null}', '{"cases":[null]}'):
+                (evidence / "direct_x.json").write_text(text, encoding="utf-8")
+                self.assertEqual(raw.record_problems(kept), ["the record has other cases"])
+            (evidence / "direct_x.json").write_text('{"cases":[]}', encoding="utf-8")
+            self.assertEqual(raw.record_problems(kept), [])
+            for label in (None, 7, [], "a/b", "..", ""):
+                (kept / "MANIFEST.json").write_text(json.dumps({"label": label, "files": [], "cases": []}), encoding="utf-8")
+                self.assertTrue(raw.record_problems(kept), label)
+
     def test_on_the_disk(self):
         """``keep`` and ``verify``: a byte, a file, and the manifest itself."""
 
@@ -361,7 +479,7 @@ class Evidence(unittest.TestCase):
             self.assertIn("the files are not those of the manifest", raw.verify(kept)[1])
             for text in ("{", "[]", "{}"):
                 (kept / "MANIFEST.json").write_text(text, encoding="utf-8")
-                self.assertEqual(len(raw.verify(kept)[1]), 1, text)
+                self.assertTrue(raw.verify(kept)[1], text)
             (kept / "MANIFEST.json").unlink()
             self.assertIn("cannot be read", raw.verify(kept)[1][0])
 

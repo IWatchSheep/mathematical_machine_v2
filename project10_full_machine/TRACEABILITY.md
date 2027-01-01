@@ -1,6 +1,6 @@
 # The full machine — traceability
 
-**Status: candidate of Assignments 77 to 79, not accepted.** 
+**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** 
 
 | Requirement | Code | Tests |
 |---|---|---|
@@ -34,6 +34,8 @@
 | R3 to R5, details | `routing.py` | `test_an_empty_collection_is_an_explicit_field`, `test_two_sources_of_one_scalar`, `test_the_whole_request_is_sorted`, `test_what_the_checks_report`, `test_key_columns`, `test_lineage` |
 | R6, R9, P10.V2, the report | `machine.py` | `test_a_failed_check_starts_no_program`, `test_a_broken_lineage_starts_no_program`, `test_checks_that_were_not_made_are_not_passed`, `test_a_required_input_of_a_blocked_stage_blocks`, `test_counts_inputs_and_followed_references`, `test_a_document_under_another_name`, `test_a_name_of_24_characters` |
 | packaging | `packaging_candidates/build.py` | `test_every_rule_document_of_the_machine_is_packaged` |
+| `source_commit` by OD-23-2, R79-01 | `identity`, `manifest`, `checkout` | `test_the_identity_of_a_commit`, `test_every_byte_counts`, `test_the_runner_reads_this_identity_and_no_other`, `test_every_component`, `test_a_clean_checkout`, `test_another_file_even_an_ignored_one`, `test_a_missing_or_changed_file`, `test_line_endings_count`, `test_a_folder_inside_a_checkout_or_outside_of_any`, `test_the_output_is_outside`, `test_an_object_of_another_name` |
+| a repeatable build | `clean_environment`, `toolchain`, `build`, `source_digest` | `test_the_environment_is_fixed`, `test_the_version_is_the_one_of_the_components`, `test_the_locked_one`, `test_another_version_of_a_wheel`, `test_a_changed_installed_file`, `test_another_interpreter`, `test_the_manifest_and_the_record`, `test_nothing_is_overwritten`, `test_a_failed_tool_and_a_changed_checkout_give_no_manifest`, `test_the_source_digest_names_every_program_by_its_own_files`, `test_the_rules_of_all_four_counts_are_packaged` |
 | §F.6 A to F | all | `test_a_fitting`, `test_b_merger_and_row_1`, `test_c_shape_and_arithmetic`, `test_d_journey_outcome_catalogue`, `test_e_common_language`, `test_m_h4_everything_that_can_be_forgotten`, `test_f_whole_report`, and the native records in `master_example/evidence/` |
 | S-1, S-2 | all | `test_s_1_s_2_coordinates` |
 | §F.5, §G.8 variants | all | `test_completed_variants`, `test_e1_to_e4_outcome_and_shape`, `test_e5_incomplete`, `test_n_4_n_5_no_terminal_count`, `test_n_6_not_first_arrival`, `test_n_7_a_refused_input_is_a_failure_not_a_no`, `test_n_10_missing_valence`, `test_m_prime_and_gap`, `test_music_without_story`, `test_no_composition`, `test_s_fit_when_not_requested_is_a_routing_error` |

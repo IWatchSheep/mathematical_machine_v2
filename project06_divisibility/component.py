@@ -6,7 +6,7 @@ from project06_divisibility import INTERFACE_VERSION
 from project06_divisibility.core import analyse, pair_check
 from project06_divisibility.verify import CHECKS
 
-ARTIFACT_VERSION = "0.3.0"
+ARTIFACT_VERSION = "1.0.0"
 RULES_SHA256 = "40388d904842731630d893c55a703513125af3d73bcda99a5e1232bc049901b5"
 ARCHITECTURE_SHA256 = "cbdeb2b519883dccbe1ce6a843cab4dda35cfcbdceb280be4f751bb2a0029115"
 

@@ -1,6 +1,6 @@
 # PROJECT-09 traceability
 
-**Status: candidate of Assignments 77 to 79, not accepted.** Each row: a requirement, the code that meets it, and the tests that would notice its absence. The tests are in `tests/test_project09.py`. The process contract is tested in `machine_component/tests/`.
+**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** Each row: a requirement, the code that meets it, and the tests that would notice its absence. The tests are in `tests/test_project09.py`. The process contract is tested in `machine_component/tests/`.
 
 | Requirement | Code | Tests |
 |---|---|---|
@@ -20,5 +20,6 @@
 | R9, D77-03 | `component.py` | `test_the_reviewers_two_probes`<br>`test_each_table_is_complete`<br>`test_journey_and_episode_of_a_full_object_are_one_document`<br>`test_products_that_are_not_n`<br>`test_the_class_of_every_composition_to_eight`<br>`test_holds_is_about_the_supplied_rows`<br>`test_no_answer_claims_a_published_source`<br>`test_sizes_are_judged_before_any_power_is_made`<br>`test_one_document_for_each_part_of_a_reading`<br>`test_sweep_one_cell_at_a_time` |
 | rows of a reading and of the full objects | `component.py` | `test_phases_union_and_chains_of_a_reading`<br>`test_the_objects_of_losses` |
 | R10, O77-02 | `not_compared` | `test_a_witness_says_what_it_cannot_compare` |
+| R9, squarefree and square factors, R79-03 | `component.py` | `test_r79_03_squarefree_against_the_square_factors` |
 | P09.V1 to P09.V5 | `verify.py` | `test_each_check_refuses_damage` |
 | §G.5.9 columns | `rules/p09.tables.txt` | `test_declared_columns_are_those_of_the_readme` |

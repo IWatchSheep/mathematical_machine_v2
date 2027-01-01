@@ -5,7 +5,7 @@ from project08_outcomes_logic.core import (
     polygon_class, shared,
 )
 
-INTERFACE_VERSION = "0.3.0"
+INTERFACE_VERSION = "1.0.0"
 
 __all__ = (
     "INTERFACE_VERSION", "NOT_MAIN", "Implication", "Outcome", "check_complements",

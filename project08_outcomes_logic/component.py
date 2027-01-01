@@ -6,7 +6,7 @@ from project08_outcomes_logic import INTERFACE_VERSION
 from project08_outcomes_logic.core import check_complements, check_journey, implication, outcome, polygon_class, shared
 from project08_outcomes_logic.verify import CHECKS
 
-ARTIFACT_VERSION = "0.3.0"
+ARTIFACT_VERSION = "1.0.0"
 RULES_SHA256 = "f792a4b46983676b3b6b6a80da727de733e3860437c865f6472cdbe45d47d512"
 ARCHITECTURE_SHA256 = "d4cba8cc3f0b5057afb581da1bd99883bb79e98f157fe9787d1e1387ea2b0f53"
 

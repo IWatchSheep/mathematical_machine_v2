@@ -6,7 +6,7 @@ from project05_trajectories import INTERFACE_VERSION
 from project05_trajectories.core import CLASSES, REPRESENTATIONS, census, refine, trajectory
 from project05_trajectories.verify import CHECKS
 
-ARTIFACT_VERSION = "0.3.0"
+ARTIFACT_VERSION = "1.0.0"
 RULES_SHA256 = "18afc9c21e746b265e68c2be4958cbdcd38b3f22e5812f89eac2fb4d705ee97a"
 ARCHITECTURE_SHA256 = "3462832a49d775e1aa4137edf6137ce976e3cc633a37af96a1eb6c0ced0fb8de"
 

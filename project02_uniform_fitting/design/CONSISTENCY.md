@@ -1,6 +1,6 @@
 # PROJECT-02 consistency
 
-**Status: candidate of Assignments 77 to 79, not accepted.** Written by Claude in the same assignment as the code. The Author allowed this order for Assignments 77 to 79. ChatGPT reviewed Assignments 77 and 78; its review of this version is still to come. This comparison is Claude's. ChatGPT's own comparisons are in its reviews of Assignments 77 and 78.
+**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** Written by Claude in the same assignment as the code. The Author allowed this order for Assignments 77 to 79. ChatGPT reviewed version 0.3.0 in Assignment 79. Version 1.0.0 has the same mathematics, and its review is still to come. This comparison is Claude's. ChatGPT's own comparisons are in its reviews of Assignments 77 to 79.
 
 | README point | Pseudocode | Flowchart | Code | Finding |
 |---|---|---|---|---|

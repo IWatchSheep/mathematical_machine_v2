@@ -93,12 +93,12 @@ class Adapter(unittest.TestCase):
         for folder in PROJECTS:
             component = importlib.import_module(folder.name + ".component").COMPONENT
             self.assertIsNotNone(component.open(), folder.name)
-            self.assertEqual((component.interface_version, component.artifact_version), ("0.3.0", "0.3.0"))
+            self.assertEqual((component.interface_version, component.artifact_version), ("1.0.0", "1.0.0"))
 
     def test_answer_names_its_producer_and_its_input(self):
         out = run(P05, "census", self.data)
         header = json.loads(out.result)["provenance"]
-        self.assertEqual(header["producer"], {"component": "P05", "interface_version": "0.3.0", "artifact_version": "0.3.0"})
+        self.assertEqual(header["producer"], {"component": "P05", "interface_version": "1.0.0", "artifact_version": "1.0.0"})
         self.assertEqual(header["inputs"][0]["sha256"], fingerprint_of_bytes(self.data))
 
     def test_same_request_same_bytes(self):

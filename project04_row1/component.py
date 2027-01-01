@@ -7,7 +7,7 @@ from project04_row1 import INTERFACE_VERSION
 from project04_row1.core import Piece, build_row1
 from project04_row1.verify import CHECKS
 
-ARTIFACT_VERSION = "0.3.0"
+ARTIFACT_VERSION = "1.0.0"
 RULES_SHA256 = "92d8727479b8ad91cbdb87ad3e89a9b8e798050227425fc929d77a358721d25e"
 ARCHITECTURE_SHA256 = "34699033d7bb35ad890b9ae9a2f151d998e7545df1e371d959c8e12a534e27e0"
 

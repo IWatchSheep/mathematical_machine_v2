@@ -159,7 +159,7 @@ class Checks(unittest.TestCase):
 
     def test_version(self):
         from copy import copy
-        for old, new in ((b'"artifact_version":"0.3.0"', b'"artifact_version":"1.0.0"'), (b'"component":"P03"', b'"component":"P04"'), (b'"schema_version":"1.0.0"', b'"schema_version":"1.0.1"')):
+        for old, new in ((b'"artifact_version":"1.0.0"', b'"artifact_version":"9.9.9"'), (b'"component":"P03"', b'"component":"P04"'), (b'"schema_version":"1.0.0"', b'"schema_version":"1.0.1"')):
             other = copy(producer("P03.merge"))
             self.assertIn(old, other.data)
             other.data = other.data.replace(old, new, 1)

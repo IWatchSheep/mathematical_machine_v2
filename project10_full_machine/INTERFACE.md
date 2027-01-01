@@ -1,6 +1,6 @@
 # The full machine — interface
 
-**Status: candidate of Assignments 77 to 79, not accepted.** Interface version 0.3.0, schema `project10.io` 1.0.0. The published program `machine` of PROJECT-10 with PROJECT-01 is another program and stays as it is.
+**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** Interface version 1.0.0, schema `project10.io` 1.0.0. The published program `machine` of PROJECT-10 with PROJECT-01 is another program and stays as it is.
 
 ## Calls
 

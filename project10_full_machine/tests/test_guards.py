@@ -336,7 +336,7 @@ class Run(unittest.TestCase):
         self.assertEqual({(a == b, outcome) for a, b, outcome in asked}, {(True, "routed")})
 
     def test_checks_that_were_not_made_are_not_passed(self):
-        broken = StandIn({"P03.merge": lambda made: Launched(made.run_id, "ok", "accepted", made.output.replace(b'"artifact_version":"0.3.0"', b'"artifact_version":"9.9.9"'))})
+        broken = StandIn({"P03.merge": lambda made: Launched(made.run_id, "ok", "accepted", made.output.replace(b'"artifact_version":"1.0.0"', b'"artifact_version":"9.9.9"'))})
         with mock.patch.object(full.Machine, "_unbound", return_value=""):
             report = machine("M", launcher=broken)[0]
         items = [row for row in report["edge_items"] if (row["edge_id"], row["to_stage"]) == ("I-03", "P04.row1")]

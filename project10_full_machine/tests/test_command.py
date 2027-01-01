@@ -147,7 +147,7 @@ class Machine(Base):
             self.assertEqual(self.machine(self.configuration()), 0, self.error)
             report = json.loads((self.run / "output.json").read_bytes())
             self.assertEqual(report["payload"]["status"][0]["status"], "complete")
-            self.assertEqual(report["provenance"]["producer"], {"component": "P10", "interface_version": "0.3.0", "artifact_version": "0.3.0"})
+            self.assertEqual(report["provenance"]["producer"], {"component": "P10", "interface_version": "1.0.0", "artifact_version": "1.0.0"})
             self.assertEqual(self.machine(self.configuration()), 1)
 
     def test_exit_2_for_a_refused_request(self):
@@ -190,8 +190,8 @@ class Launcher(Base):
 
     def test_another_program_under_the_right_name_is_refused(self):
         folder = self.root / "programs" / "project05"
-        (folder / "project05_v0.3.0").mkdir(parents=True)
-        (folder / "project05_v0.3.0" / "project05.exe").write_bytes(b"MZ not the program")
+        (folder / "project05_v1.0.0").mkdir(parents=True)
+        (folder / "project05_v1.0.0" / "project05.exe").write_bytes(b"MZ not the program")
         (folder / "manifest.json").write_bytes(b"{}")
         from dataclasses import replace
         pin = replace(registry().program("P05"), manifest_sha256="1" * 64)

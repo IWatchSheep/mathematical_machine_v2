@@ -19,7 +19,7 @@ except the two documents of exit 2.
 
 The configuration is the operator's: {"programs": folder of the pinned programs,
 "work_root": a new folder, "timeout_ms": integer}. It holds no digest; those are
-inside this program. Every result carries a *candidate* version, 0.3.0.
+inside this program. Every result carries the version, 1.0.0.
 """
 
 import json

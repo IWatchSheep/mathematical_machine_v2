@@ -158,7 +158,7 @@ class Programs(Files):
 
     def setUp(self):
         super().setUp()
-        self.inner = self.root / "real/project05/project05_v0.3.0"
+        self.inner = self.root / "real/project05/project05_v1.0.0"
         (self.inner / "_internal/deep").mkdir(parents=True)
         self.content = {"project05.exe": b"MZ", "_internal/a.dll": b"aa", "_internal/deep/b": b""}
         for name, data in self.content.items():
@@ -177,7 +177,7 @@ class Programs(Files):
         self.assertEqual(place, self.at + "/w/project05")
         self.assertEqual(tree(self.root / "w/project05"), tree(self.inner.parent))
         for name, data in self.content.items():
-            self.assertEqual((self.root / "w/project05/project05_v0.3.0" / name).read_bytes(), data)
+            self.assertEqual((self.root / "w/project05/project05_v1.0.0" / name).read_bytes(), data)
 
     def test_each_difference(self):
         def call(text):
