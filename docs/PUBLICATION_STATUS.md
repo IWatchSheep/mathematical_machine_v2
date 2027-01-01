@@ -22,6 +22,8 @@ All are on `main` at `https://github.com/IWatchSheep/mathematical_machine_v2`. T
 
 Assignment 56 published the last two commits on 2026-12-28 with one normal push. The record of the extension is [`PROJECT_10_P01_COUNT_EXTENSION.md`](PROJECT_10_P01_COUNT_EXTENSION.md).
 
+The checkpoint "PROJECT-10 with PROJECT-01" was prepared on 2026-12-31: [`PROJECT_10_WITH_PROJECT_01.md`](PROJECT_10_WITH_PROJECT_01.md).
+
 PROJECT-10 is not complete, and PROJECT-02 through PROJECT-09 are not started.
 
 ## Records that keep their original wording
@@ -34,6 +36,8 @@ These records say that a publication, a commit, or an acceptance is still open. 
 | `machine_sorter/design/amendments/ed-25/APPROVAL.md` | Design approval |
 | `docs/PUBLICATION_PROPOSAL.md`, `docs/INFRA_01_PUBLICATION.md`, `docs/INFRA_02_PUBLICATION.md`, `docs/INFRA_03_PUBLICATION.md`, `docs/PROJECT_10_PUBLICATION.md` | File lists of each publication proposal |
 | `project10_integration/P01_COUNT_EXTENSION.md`, `project10_integration/P01_COUNT_EXTENSION_49A.md` | Implementation records, written before the native launches. They say that acceptance is open and that only `n = 6` is accepted. [`PROJECT_10_P01_COUNT_EXTENSION.md`](PROJECT_10_P01_COUNT_EXTENSION.md) gives the current state |
+| `project10_integration/p01_call_protection_design/`, `p01_operations_design/`, `coordinator_completion_design/`, `p10_correction_design/`, `p10_boundary_design/`, and `p01_count_call_binding_design/` | Designs of Assignments 64 to 71. They say that a review or an acceptance is open. [`PROJECT_10_WITH_PROJECT_01.md`](PROJECT_10_WITH_PROJECT_01.md) gives the current state |
+| `project10_integration/P01_DESCRIBE.md` | Implementation map of Assignment 62, with a note on its present state |
 | Files in a `design/` or `*_design/` folder, or a `previous/` folder | Frozen designs, proposals, and earlier versions |
 | `project01_ordered_units/COMPLETION_RECORD.md`, on Assignment 06A | The correction it calls proposed is published as `5840e1a9927460993178adb9d2cbfa02b7cfff4b` |
 | `project01_ordered_units/COMPLETION_RECORD.md`, on ChatGPT's comparison | Section 3 calls it still open. The first paragraph of the same record states ChatGPT's technical acceptance of 2026-12-17 |
@@ -65,6 +69,8 @@ On 2026-12-28 a second correction of status wording, commit `4b600412dd95fb78eb8
 
 Assignment 57 prepared a third correction, of publication and backup status only. It changes `project10_integration/INTERFACE.md` and `reference/PROJECT_10_GOVERNING_PASSAGES.md` again. Their bytes between the second and the third correction are in commit `4b600412dd95fb78eb8b0a1e8445abcba63b5cc0`.
 
+Assignment 73 corrected status wording in `project10_integration/INTERFACE.md`, `TRACEABILITY.md`, and `COMPLETION_RECORD.md`, and in `reference/PROJECT_10_GOVERNING_PASSAGES.md`. The first three also have additions of Assignments 65 to 71. Their bytes before that are in commit `18981abf6d74e28f02ce0b62e1deddeac41be745`.
+
 No test checks the bytes of these eight documents. The files that tests do check, the frozen designs and the locked source files, are unchanged.
 
 ## Records of procedural exceptions
@@ -73,5 +79,6 @@ No test checks the bytes of these eight documents. The files that tests do check
 |---|---|
 | [`NONCONFORMANCE_P50_01.md`](NONCONFORMANCE_P50_01.md) | Work continued after a failed preflight in Assignment 50. The record also holds the rules for review scripts |
 | [`NONCONFORMANCE_P52_01.md`](NONCONFORMANCE_P52_01.md) | Work continued after a reading command hung in Assignment 52 |
+| [`NONCONFORMANCE_P72_01.md`](NONCONFORMANCE_P72_01.md) | Part of a rehearsal was done after the launches of Assignment 72 |
 
-The Author accepted each one as a single exception. Neither authorizes a similar deviation.
+The Author accepted each one as a single exception. None authorizes a similar deviation.

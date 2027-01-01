@@ -4,7 +4,7 @@
 
 ## Current state
 
-**Accepted implementation and executable.** The PROJECT-01 v1.0.0 executable is built, and native `P01.count` is accepted for `n` = 1, 4, 6, and 12. The records are [`PROJECT_10_P01_COUNT_INTEGRATION.md`](PROJECT_10_P01_COUNT_INTEGRATION.md) and [`PROJECT_10_P01_COUNT_EXTENSION.md`](PROJECT_10_P01_COUNT_EXTENSION.md). The executable is in ignored `dist/`. Git does not store it, so a commit or a push does not back it up.
+**Accepted implementation and executable.** The PROJECT-01 v1.0.0 executable is built, and native results of all five PROJECT-01 commands are accepted for ten named inputs. The records are [`PROJECT_10_WITH_PROJECT_01.md`](PROJECT_10_WITH_PROJECT_01.md), [`PROJECT_10_P01_COUNT_INTEGRATION.md`](PROJECT_10_P01_COUNT_INTEGRATION.md) and [`PROJECT_10_P01_COUNT_EXTENSION.md`](PROJECT_10_P01_COUNT_EXTENSION.md). The executable is in ignored `dist/`. Git does not store it, so a commit or a push does not back it up.
 
 **Designations.** A designation names a physical device. A drive letter is not an identity, because it changes when a device moves.
 

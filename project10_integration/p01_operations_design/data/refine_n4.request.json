@@ -1,0 +1,1 @@
+{"format":"machine_exchange","format_version":"1.0.0","payload":{"chains":[{"chain_id":"a.fine","cuts":[1,2,3],"n":4,"type":"Chain"},{"chain_id":"b.coarse","cuts":[2],"n":4,"type":"Chain"}],"pairs":[{"a_chain_id":"a.fine","b_chain_id":"b.coarse","pair_id":"p1","type":"ChainPair"}],"type":"RefineRequest"},"schema":"project01.io","schema_version":"1.0.0"}

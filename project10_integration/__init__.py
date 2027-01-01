@@ -5,7 +5,8 @@ is the contract. This package performs no mathematical operation,
 converts no unit, guesses no missing value, and overwrites no
 conflicting record.
 
-No command-line program and no executable packaging live here.
+The command ``machine`` is in ``command`` and ``__main__``. No executable
+packaging lives here.
 The exact exchange, the process runner, and the sorter are used and
 not modified. PROJECT-01 is not imported.
 """

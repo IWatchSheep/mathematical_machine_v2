@@ -1,8 +1,10 @@
-"""Recovery of a count store that proves its case first. ED-48A-6. D48-02.
+"""Recovery of a store that proves its case first. ED-48A-6. D48-02. ED-61-14.
 
 Accepted ``recover`` is not changed. With nothing requested it never looks at the
 container, so its empty answer does not prove which case a store belongs to. A
-store of n = 1, 4, or 12 is recovered only through ``recover_count``. Read only.
+store of n = 1, 4, or 12 is recovered only through ``recover_count``, and a describe
+store only through ``recover_describe``. A store of the other three operations is
+recovered only through ``recover_operation``. Read only.
 """
 
 from project10_integration import real_pins as pins
@@ -24,6 +26,7 @@ def _needed_problem(case, needed):
     malformed = "malformed trusted configuration"
     if type(needed) is not list:
         return malformed
+    op = pins.operation_of(case)
     for item in needed:
         if (
             type(item) is not dict or set(item) != _ITEM
@@ -32,7 +35,7 @@ def _needed_problem(case, needed):
             return malformed
         if (
             item["ruleset_id"] != case.ruleset_id
-            or item["bundle"] not in (pins.REQUEST_BUNDLE, pins.RESULT_BUNDLE)
+            or item["bundle"] not in (op.request_bundle, op.result_bundle)
         ):
             return "wrong container"
     return None
@@ -45,6 +48,39 @@ def recover_count(case_name, section_root, trusted_seq, trusted_head,
     case = pins.approved_case(case_name)
     if case is None:
         return refuse_configuration("wrong container")
+    return _recover_case(
+        case, section_root, trusted_seq, trusted_head, rule_bytes, architecture_bytes, needed,
+    )
+
+
+def recover_describe(case_name, section_root, trusted_seq, trusted_head,
+                     rule_bytes, architecture_bytes, needed):
+    """The same for a describe store. A store that is still empty has no head."""
+
+    case = pins.approved_describe_case(case_name)
+    if case is None:
+        return refuse_configuration("unknown describe case")
+    return _recover_case(
+        case, section_root, trusted_seq, trusted_head, rule_bytes, architecture_bytes, needed,
+    )
+
+
+def recover_operation(case_name, section_root, trusted_seq, trusted_head,
+                      rule_bytes, architecture_bytes, needed):
+    """The same for a store of equal-partitions, refine, or join-meet. ED-67-5."""
+
+    case = pins.approved_table_case(case_name)
+    if case is None:
+        return refuse_configuration("unknown operation case")
+    return _recover_case(
+        case, section_root, trusted_seq, trusted_head, rule_bytes, architecture_bytes, needed,
+    )
+
+
+def _recover_case(case, section_root, trusted_seq, trusted_head,
+                  rule_bytes, architecture_bytes, needed):
+    """The accepted steps in the accepted order, for one approved case."""
+
     view = count_container_view(case, rule_bytes, architecture_bytes)
     if type(view) is ConfigurationRefusal:
         return view

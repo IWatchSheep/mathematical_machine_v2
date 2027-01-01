@@ -286,7 +286,8 @@ def run_machine(request_bytes, config):
     decision = _real_dispatch(config)
     if type(decision) is ConfigurationRefusal:
         return decision
-    if decision == "bound":
+    # None is fixture mode, and unbound is a real run without an operation.
+    if decision not in (None, "unbound"):
         from project10_integration.real_count import run_bound
         return run_bound(request_bytes, config, decision)
     opened = open_configuration(config)

@@ -1,0 +1,42 @@
+a082bf4e8c2f186b84b1a307c818d0ca9bd55f30a95c0c54260cca70d7a49e9e 2637 D02.N01.routing-defect | routing-error | - | routing defect
+8c80421f43283e80c35919397fbd72c0192215d45f7e007e01b0bc37445b9382 2645 D02.N02.input-store-refused | routing-error | - | normalization-mismatch
+77ba0a202fc2ec5f67730ee78991cbb425e3e558666c6417f1265ce975e65c72 2632 D02.N03.prepare-refused | not-run | - | prepare-refused
+4a6cdc5d1a7c26e3fa2bdb2e9692388b03bd652b763c9ea6c35b18f9a0665e26 2744 D02.N04.abnormal-termination | failed | abnormal-termination | publication not attempted
+6843aaf6c6b8831709cbe7db7e8fac75c16a3f116dbd8a6ac2d96e03dec662de 2740 D02.N04.artifact-refused | failed | artifact-refused | publication not attempted
+fe3a8c27a4bed0f3b306314d687507f3b99afd245396203feb6ac5c03d4c638d 2735 D02.N04.input-error | failed | input-error | publication not attempted
+2a597220f3ee74e1d8018e72b65a81a18d77d7626fd1269bd8981845559c455b 2738 D02.N04.internal-error | failed | internal-error | publication not attempted
+3a854a3637478670c12bdea2721c4c1dfc2ca6932257bd168e0763cfd0acd416 2738 D02.N04.invalid-output | failed | invalid-output | publication not attempted
+37923325673fc95414ba5ebad3333ea286a9a3bb2dfe8c8589a4c7552a930667 2738 D02.N04.missing-output | failed | missing-output | publication not attempted
+49bbd05cfc8d51559774695338219f459bae67f5393b0324b9d31b2f3ecc001e 2736 D02.N04.stale-output | failed | stale-output | publication not attempted
+5bd3c21d993216b911b3169ebd14390ad9d484bc670a2346920677df2a3f1fc6 2736 D02.N04.start-failed | failed | start-failed | publication not attempted
+ab6aea43b768c34b1f61af2e2a2337a38705d99a0207d60d5aa28406271a447d 2731 D02.N04.timeout | failed | timeout | publication not attempted
+eb2ed2c9058d9ca9606874cd98c17f67370bcf02303aaebeb06a7868b658fbd3 2718 D02.N05.output-unreadable | failed | ok | output unreadable
+00e22efddae16e5b18d661a533a2c2f5f72cd64194278fcc4085edb13b685b90 2723 D02.N06.output-digest-mismatch | failed | ok | output digest mismatch
+7ce365008541dedda3c36359e4b87186f3cee365f93d90f9a32cb9907bb18a4e 2722 D02.N07.output-decode-failure | failed | ok | output decode failure
+a326352226827eccd8100fbdd0eb8ddb7676ab6d9d48645c5490e6d03d3724f5 2727 D02.N08.output-provenance-mismatch | failed | ok | output provenance mismatch
+99755baf39b119b47d7a1f5efb5f1984a40dd481de3bef0517d2a085d2b479bc 2724 D02.N09.describe-chain-mismatch | failed | ok | describe chain mismatch
+f07ce15e77bb498e5daaca9f55d85d28c7d1047efd510a73d55254a799596eb8 2724 D02.N09.describe-block-mismatch | failed | ok | describe block mismatch
+b1d66a6136639e18c489eb1392769216413aee475e2ae03a8f80399a24be39c2 2729 D02.N09.describe-properties-mismatch | failed | ok | describe properties mismatch
+e1a1c4a4cafa03bb2d8c7a6b88e08927f4fd0beb9d4a94edb46c0b62d4bebf01 2724 D02.N10.output-witness-mismatch | failed | ok | output witness mismatch
+1365fc5cd6ddca2b94996c505817359a85d6913367cb1c71527c1b519fda0711 2712 D02.N11.output-store-refused | failed | ok | publication
+8ec1312dca974319e247ac4a55e5386d8c56b63c66bc6701af202683e0763464 1571 D03.N01.routing-defect | routing-error | - | routing defect
+2ca9a58d066ed6a104a6f8a3e677d21ccc5d096dfe0a1b4f73eaf461d909c069 1579 D03.N02.input-store-refused | routing-error | - | normalization-mismatch
+214d93a0543f5d4bd252c89a53b63f3cf7a218a5e11edf3cbb43d649831faa60 1566 D03.N03.prepare-refused | not-run | - | prepare-refused
+77e45e75c6115800acfee3fa1d7edde285e9b8e6496758c515fbf39f5dec1e50 1678 D03.N04.abnormal-termination | failed | abnormal-termination | publication not attempted
+09ac923b16238ba95375d9f1b9043e72a576bb0fa013a40a5bf351ab03e33fd5 1674 D03.N04.artifact-refused | failed | artifact-refused | publication not attempted
+9f3060e858381837b635688c5a4e6bb98e68bd9c89e29fc9f84b2ec4c7c602e8 1669 D03.N04.input-error | failed | input-error | publication not attempted
+d7dc27285cd3bebfe20fa6669d883205c84c8da3b9394710e9485945d8407229 1672 D03.N04.internal-error | failed | internal-error | publication not attempted
+9664d843771d06f819f786adde576bbec4c3a75afc01ef0265315ff185399a92 1672 D03.N04.invalid-output | failed | invalid-output | publication not attempted
+ab10d3edc876ce8b5df5b914ed3a930cd6cf118035647c4a527a95381364e6f0 1672 D03.N04.missing-output | failed | missing-output | publication not attempted
+8697095346605e819ab7a0369a22673f5150ba23261b91afeb8ef284c29692bb 1670 D03.N04.stale-output | failed | stale-output | publication not attempted
+bbe5898dabef96f4686ded4976af03bf80ad2885b446731359670bdee7c3fdaa 1670 D03.N04.start-failed | failed | start-failed | publication not attempted
+a883856d789fca623c097a18f73fef7beb07e4909be9cf7f14d829c0fec778b6 1665 D03.N04.timeout | failed | timeout | publication not attempted
+588e3252777ba6b696568f7f10ee6904b7060825f0ef1a0658892e5e91b27faa 1652 D03.N05.output-unreadable | failed | ok | output unreadable
+11d76ad818c1347bd6930986f409512909127f8ba0929494f0dca7539e331bf9 1657 D03.N06.output-digest-mismatch | failed | ok | output digest mismatch
+375c99ea7a75c1ec770165d0ea9474c0cebebeee3361c7722888aef3222b34ac 1656 D03.N07.output-decode-failure | failed | ok | output decode failure
+392da889a8995cf4bbb6d4d76ae4f12874d5d22c8414a632ee08ed27cfa4eeda 1661 D03.N08.output-provenance-mismatch | failed | ok | output provenance mismatch
+0354ad07caadef68ac5301f17640ac044d2f01cc7c24bd3bcad6c580772d90bb 1658 D03.N09.describe-chain-mismatch | failed | ok | describe chain mismatch
+6354759f141f46937520f1b2ac8df491b669f37a6d54382179f899534b0cb9ba 1658 D03.N09.describe-block-mismatch | failed | ok | describe block mismatch
+ad137ba46d03943bac50d4d83a833a4786f2741356a3298a1a8784dd5ca46694 1663 D03.N09.describe-properties-mismatch | failed | ok | describe properties mismatch
+9bfdf6df6096551594eaf741d5b0f4af6553d1eac2e5bd0791eaac19dae91eb8 1658 D03.N10.output-witness-mismatch | failed | ok | output witness mismatch
+e238c65dd2f00b2e139132dec3e3fa38f0fe6749f9804e72f6b23520bf5b036b 1646 D03.N11.output-store-refused | failed | ok | publication

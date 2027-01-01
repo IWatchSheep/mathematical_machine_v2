@@ -51,3 +51,57 @@
 | 17C | Matching restart, recover, genesis, and canonical controls | `run_machine`, `recover`, `persist_anchor` | `test_matching_restart_control`, `test_empty_genesis_and_canonical_control` |
 
 T07 and T07b are injected scheduler-state unit tests. T12 is a direct ASSEMBLE case. T24, T25, and T26b are restricted scheduling shapes. T28 is six-stage fixture-process execution through the accepted runner and sorter. Assignment 17A, 17B, and 17C tests are permanent. A Windows symlink skip is not a pass. A simulated Windows path-identity check is not a live Windows filesystem test. Fixture complete is not real complete.
+
+## Assignments 65 to 69
+
+| Requirement | Design | Function | Test |
+|---|---|---|---|
+| E64A.1 to E64A.9, ED-64B-1 to ED-64B-4, call record of a count | `p01_count_call_binding_design` | `call_problem`, `installed_problem`, `binding_problem`, `run_refusal`, `_final_check` | `test_assignment_65`: `Opening`, `DuringTheRun_*`, `InsideTheInstalledCheck_*` |
+| E66.1 the same for every operation | `p01_call_protection_design` | the same, with the operation as an argument | the same classes, all ten cases |
+| E66.2, E66.3 time limit | the same | `bind_run`, `binding_problem`, `RunState.timeout_ms` | `TimeLimit` |
+| E66.4, E66.5 the runner's own record | the same | `private_call`, `RunState.new_call` | `RunnerRecords` |
+| E67.1 to E67.3 three more commands | `p01_operations_design` | `TableCase`, `closed_table_configuration`, `commands_by_decision` | `test_assignment_67`: `Records`, `SuccessfulRuns`, `Selection` |
+| E67.4 every value of every table | the same | `table_request_problem`, `table_result_problem` | `Mathematics`, `Comparison` |
+| E67.5, E67.6 absence and failure | the same | `output_problem`, `invoke_real_count` | `SuccessfulRuns`, `Failures` |
+| E67.7 store and recovery | the same | `case_folders`, `store_owner_problem`, `recover_operation` | `Stores`, `ChangedCase_*` |
+| E68.1 to E68.4 command | `coordinator_completion_design` | `command.machine`, `read_configuration` | `test_assignment_68`: `Command` |
+| E68.5 demonstration | the same | `demo.main` | `Demonstration` |
+| E68.6, E68.7 entry points and gates | the same | `verification` | `Verification` |
+
+Native evidence: `review/native_69`. Planned mistakes: `review/MUTATION_69B.txt`.
+
+## Assignment 70, corrections
+
+The full table is in [`p10_correction_design/CONSISTENCY.md`](p10_correction_design/CONSISTENCY.md).
+
+| Finding | Code | Tests |
+|---|---|---|
+| D66-01 | `real_trust`, `real_count` | `test_assignment_70.Identity_*` |
+| D66-02 | `real_trust`, `real_count` | `LateChanges_*`, `HeldValues` |
+| D66-03 | `real_config`, `real_trust` | `OpeningRecords_*`, `KeptRecord` |
+| D68-01 | `command` | `Folders` |
+| D68-02, O68-01 | `verification` | `Outcomes`, `Gates` |
+| D68-03 | none, a proposal | `review/check_report_producer_70.py` |
+
+Planned mistakes: `review/MUTATION_70D.txt`. No native run was made with this code.
+
+## Assignment 71, last boundary corrections
+
+The full table is in [`p10_boundary_design/CONSISTENCY.md`](p10_boundary_design/CONSISTENCY.md).
+
+| Finding | Code | Tests |
+|---|---|---|
+| D70-01 | `real_trust.opened_problem`, `tools_problem`, `bind_run`, `binding_problem`; `real_count.run_bound` | `test_assignment_71`: `Malformed_*`, `Priorities`, `LaterChecks` |
+| D70-02 | `verification.class_outcomes`, `TestRecord.fixtures` | `FixtureEvents`, `Nested`, `Answers` |
+| D70-03 | `verification._system` | `NoProcess` |
+| E-D.5, option A | none | pending |
+
+Planned mistakes: `review/MUTATION_71B.txt`. The native runs with this code are those of Assignment 72, `review/native_72`.
+
+## Assignment 73, registration of the native evidence
+
+| Item | Code | Tests |
+|---|---|---|
+| `native_72`, and the acceptance of `native_69` as historical evidence | `verification.EVIDENCE` | `test_assignment_70.Gates.test_the_record`, `test_recorded_evidence` |
+
+ChatGPT reviewed Assignments 65 to 72. Files named as `review/...` are in the review archives, not in Git.

@@ -50,3 +50,19 @@ This record does not claim real PROJECT-01 integration, PROJECT-02 through PROJE
 - Independent review: ChatGPT recommended technical acceptance of the Assignment 17C archive on 2026-12-22.
 - Author's decision: accepted the fixture-verified coordinator on 2026-12-22 and authorized Assignment 18.
 - Authorized commit: `07d22b437ecfb104957cde2c5c331576dacc2d12`, tree `31ba877b6827497833bc725c19a67baa515e68ad`. When this record was first written, publication was only proposed.
+
+## 7. Later work, Assignments 65 to 69
+
+This record is that of the accepted fixture-verified coordinator. What was added on 2026-12-31 is not part of that acceptance. Section 10 gives its state. PROJECT-10 is not complete, because it depends on PROJECT-02 to PROJECT-09. The state of every requirement is in [`COMPLETION_CHECKLIST.md`](COMPLETION_CHECKLIST.md).
+
+## 8. Assignment 70, corrections
+
+On 2026-12-31 the Author accepted ChatGPT's review of Assignments 65 to 69 and authorized Assignment 70. It corrects D66-01, D66-02, D66-03, D68-01, D68-02, and O68-01, and proposes a producer header for D68-03. The design is [`p10_correction_design/`](p10_correction_design/). No native launch was made. PROJECT-10 is not complete.
+
+## 9. Assignment 71, last boundary corrections
+
+On 2026-12-31 the Author accepted ChatGPT's review of Assignment 70, chose option A for the producer header, and authorized Assignment 71. It corrects D70-01, D70-02, and D70-03. The design is [`p10_boundary_design/`](p10_boundary_design/). No native launch was made. PROJECT-10 is not complete.
+
+## 10. Assignments 72 and 73, native results and checkpoint
+
+On 2026-12-31 ChatGPT recommended technical acceptance of the corrections up to Assignment 71, and the Author accepted that review. Assignment 72 made ten native launches with that code. The Author accepted their results and the exception P72-01 on the same day, and the fourteen observations of Assignment 69 as historical evidence only. Assignment 73 registered the evidence and prepared the checkpoint. Its acceptance and publication are a separate decision. The record is [`../docs/PROJECT_10_WITH_PROJECT_01.md`](../docs/PROJECT_10_WITH_PROJECT_01.md). PROJECT-10 is not complete.
