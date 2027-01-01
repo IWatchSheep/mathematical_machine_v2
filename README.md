@@ -1,6 +1,6 @@
 # Mathematical Machine
 
-## Current status, 2026-12-31
+## Current status, 2027-01-01
 
 | Part | State |
 |---|---|
@@ -13,8 +13,8 @@
 | Native `P01.count` through the coordinator, `n = 6` | Accepted and published, `0b58b3299a796190ae7e795804c3b7eeecc9597d` |
 | Native `P01.count` through the coordinator, `n` = 1, 4, and 12 | Accepted and published, `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827` |
 | PROJECT-10 with PROJECT-01: all five commands, ten named inputs, and the command `machine` | Reviews and native results accepted on 2026-12-31. [`docs/PROJECT_10_WITH_PROJECT_01.md`](docs/PROJECT_10_WITH_PROJECT_01.md) |
-| Complete PROJECT-10 real-mode integration | Incomplete |
-| PROJECT-02 through PROJECT-09 | Not started |
+| PROJECT-02 through PROJECT-09 | **Candidates 0.3.0 of Assignments 77 to 79, not accepted, not published.** Waiting for ChatGPT's independent review and the Author's decision |
+| Complete PROJECT-10 real-mode integration, all nine projects | **Candidate 0.3.0 of Assignments 77 to 79, not accepted, not published.** [`docs/CANDIDATE_79.md`](docs/CANDIDATE_79.md) |
 
 On 2026-12-28 Assignment 56 published commit `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827` and its documentation correction, commit `4b600412dd95fb78eb8b0a1e8445abcba63b5cc0`, on `main`. The Git history shows every later publication.
 

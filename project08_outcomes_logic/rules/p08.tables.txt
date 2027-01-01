@@ -1,0 +1,81 @@
+# PROJECT-08 tables. README §G.5.8. Candidate of Assignments 77 and 78.
+# Outcome is one row; §G.5.8 names no key, so its key is its first column.
+# Outcome.shape and training_match need a completed episode, which no column of
+# the row states, so the rules call them optional and P08.V2 checks the "iff".
+# episode, curve, and shape depend on the journey row; the component checks that.
+ruleset p08 1.0.0 project08.io 1.0.0
+component P08
+command outcome OutcomeRequest OutcomeResult
+command catalogue CatalogueRequest CatalogueResult
+
+table Journey P07.T.Journey one row = the status of the path and of the episode
+  journey_id | ID | - | R | PK
+  status | ENUM(main-journey,not-first-arrival,not-arrived) | - | R
+  first_arrival_index | NAT | step | C
+  last_index | NAT | step | R
+  episode_status | ENUM(produced,journey-not-main,not-arrived,terminal-not-valid,no-terminal-supplied) | - | R
+table Episode P07.T.Episode one row = one completed episode
+  episode_id | ID | - | R | PK
+  journey_id | ID | - | R
+  n2 | POS | cols1 | R
+  n3 | POS | cols1 | R
+  n1 | POS | cols1 | R
+  skeleton_chain_id | ID | - | R
+table Curve P05.T.Curve one row = the terminal transition structure
+  curve_id | ID | - | R | PK
+  n1 | POS | cols1 | R
+  composition | LIST(POS) nonempty | cols1 | R
+table Shape P05.T.Shape one row = the class of the terminal curve in one representation
+  curve_id | ID | - | R | PK
+  representation | ENUM(polygon,staircase) | - | R | PK
+  class | ENUM(affine,convex,concave,mixed) | - | R
+table Valuation P08.T.Valuation one row = the supplied valence and reference transition
+  episode_ref | ID | - | R | PK
+  valence | ENUM(success,disappointment) | - | O
+  reference_c | POS | cols1 | O
+table Outcome P08.T.Outcome one row = the outcome, or why there is no evaluation
+  evaluation | ENUM(evaluated,not-evaluated) | - | R | PK
+  outcome | ENUM(incomplete,success,disappointment) | - | C
+  shape | ENUM(affine,convex,concave,mixed) | - | O
+  training_match | BOOL | - | O
+  reason | TEXT | - | C
+table CatalogueItem P08.T.CatalogueItem one row = one attribute of one item
+  item_id | ID | - | R | PK
+  attribute | ID | - | R | PK
+table Complement P08.T.Complement one row = one pair of complementary attributes
+  attribute | ID | - | R | PK
+  complement | ID | - | R | PK
+table ImplicationRequest P08.T.ImplicationRequest one row = one implication to test
+  implication_id | ID | - | R | PK
+  premise | LIST(ID) unique | - | R
+  conclusion | LIST(ID) unique | - | R
+table Shared P08.T.Shared one row = one attribute every item has
+  attribute | ID | - | R | PK
+table Implication P08.T.Implication one row = one implication in this catalogue
+  implication_id | ID | - | R | PK
+  valid | BOOL | - | R
+  vacuous | BOOL | - | R
+  counterexample | ID | - | C
+
+fk Episode.journey_id -> Journey
+fk Shape.curve_id -> Curve
+when Journey.first_arrival_index : status = main-journey,not-first-arrival
+when Outcome.outcome : evaluation = evaluated
+when Outcome.reason : evaluation = not-evaluated
+when Implication.counterexample : valid = false
+
+bundle OutcomeRequest
+  journey | Journey | R | 1..1
+  episode | Episode | O | 0..1
+  curve | Curve | O | 0..1
+  shape | Shape | O | 0..1
+  valuation | Valuation | R | 1..1
+bundle OutcomeResult
+  outcome | Outcome | R | 1..1
+bundle CatalogueRequest
+  items | CatalogueItem | R | 1..
+  complements | Complement | O | 0..
+  implications | ImplicationRequest | O | 0..
+bundle CatalogueResult
+  shared | Shared | R | 0..
+  implications | Implication | R | 0..

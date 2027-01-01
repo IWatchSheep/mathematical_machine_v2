@@ -1,0 +1,20 @@
+# PROJECT-06 pseudocode
+
+**Status: candidate of Assignments 77 to 79, not accepted.** Written by Claude in the same assignment as the code. The Author allowed this order for Assignments 77 to 79. ChatGPT reviewed Assignments 77 and 78; its review of this version is still to come.
+
+The step names S1, S2, … are cited in `core.py`. "refuse" means malformed or unsupported input, exit 2. Every other outcome is an answer.
+
+```
+S1  factorize(n):  n is not an exact integer, below 1, above 10^12 -> refuse
+                   trial division by 2, 3, 5, 7, ... while p * p <= the rest
+                   the rest above 1 is the last prime
+S2  divisors:      all products p^k, 0 <= k <= e, increasing
+                   more than 240 -> refuse, unsupported size
+S3  coprime pairs: each whole p^e goes to the left or to the right
+S4  square factors: for each d made of p^k with 2k <= e:
+                   for each coprime pair (u, v) of n / d^2 : (d, u, v)
+                   class: 1 unit; one prime with exponent 1 prime; else composite
+                   B = 2^omega; squarefree = every exponent is 1
+S5  pair(m, n):    coprime = gcd is 1; product = m * n
+                   a cycle-count row with that value -> is (m, n) one of its coprime pairs?
+```

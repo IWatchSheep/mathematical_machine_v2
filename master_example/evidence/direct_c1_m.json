@@ -1,0 +1,103 @@
+{
+ "cases": [
+  {
+   "case": "no words",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": null,
+   "passed": true,
+   "program": "project10",
+   "stderr": "usage: plan --fixtures F.json[,G.json] [--pairs A-B[,C-D]] --output DIR\n       machine --config C.json --input DIR/input.json --output DIR/output.json\n"
+  },
+  {
+   "case": "plan M",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": ""
+  },
+  {
+   "case": "PROJECT-01 has no n = 5",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "output.json",
+    "problems.csv"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": ""
+  },
+  {
+   "case": "changed-byte",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: the program project02 was refused: [('modified-file', 'project02.exe')]\n"
+  },
+  {
+   "case": "changed-manifest",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: the program project02 was refused: [('manifest-digest-mismatch', '<root>/programs/project02/manifest.json')]\n"
+  },
+  {
+   "case": "file-added",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: the program project02 was refused: [('unexpected-file', 'extra.txt')]\n"
+  },
+  {
+   "case": "file-missing",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: the program project02 was refused: [('missing-file', '_internal/base_library.zip')]\n"
+  },
+  {
+   "case": "program-missing",
+   "exit": 1,
+   "expected_exit": 1,
+   "files": [
+    "fixtures",
+    "input.json"
+   ],
+   "passed": true,
+   "program": "project10",
+   "stderr": "machine: the program project02 is not supplied\n"
+  }
+ ],
+ "groups": [
+  "machine"
+ ],
+ "label": "c1_m",
+ "system": "Windows-11-10.0.26300-SP0",
+ "utc": "2027-01-01T09:51:33Z"
+}

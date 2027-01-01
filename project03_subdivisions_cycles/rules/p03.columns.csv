@@ -1,0 +1,28 @@
+architecture_id,column,type,item_type,unit,presence,key,enum_values,constraints
+P02.T.Lattice,lattice_id,ID,,—,required,PK,,
+P02.T.Lattice,width,RAT,,u,required,,,S.C.nonneg S.C.nonzero
+P02.T.Lattice,offset,RAT,,u,required,,,S.C.nonneg
+P03.T.M1,lattice_id,ID,,—,required,PK,,
+P03.T.M1,width,RAT,,u,required,,,S.C.nonneg S.C.nonzero
+P03.T.M1,offset,RAT,,u,required,,,S.C.nonneg
+P03.T.Period,lcm,WIDTH,,u,required,PK,,
+P03.T.M2,status,ENUM,,—,required,PK,exists no-common-cycle,
+P03.T.M2,base,TIME,,u,conditional,,,
+P03.T.M2,period,WIDTH,,u,conditional,,,
+P03.T.M2,cycle_units,POS,,cols1,conditional,,,
+P03.T.M2,reason,TEXT,,—,conditional,,,
+P03.T.RowUnits,lattice,ENUM,,—,required,PK,a b,
+P03.T.RowUnits,units,POS,,cols1,required,,,
+P03.T.Identity,identity,ENUM,,—,required,PK,width-product m1-product coprime-units cycle-units,
+P03.T.Identity,applicable,BOOL,,—,required,,,
+P03.T.Identity,holds,BOOL,,—,conditional,,,
+P03.T.CycleCheck,cycle_start,TIME,,u,required,PK,,
+P03.T.CycleCheck,on_a,BOOL,,—,required,,,
+P03.T.CycleCheck,on_b,BOOL,,—,required,,,
+P03.T.CycleCheck,status,ENUM,,—,required,,shared not-shared,
+P03.T.Union,start,TIME,,u,required,PK,,
+P03.T.Union,chain_id,ID,,—,required,,,
+P03.T.Union,uniform,BOOL,,—,required,,,
+P01.T.Chain,chain_id,ID,,—,required,PK,,
+P01.T.Chain,n,POS,,cols1,required,,,
+P01.T.Chain,cuts,LIST,NAT,cols1,required,,,S.C.strictly-increasing

@@ -34,6 +34,8 @@ A project starts only after every project it depends on has been accepted here. 
 
 ## PROJECT-02 — Independent uniform column fitting
 
+**PROJECT-02 to PROJECT-10 here:** unaccepted candidates 0.3.0 of Assignments 77 to 79, 2027-01-01. See [`../docs/CANDIDATE_79.md`](../docs/CANDIDATE_79.md).
+
 - **Here:** not started.
 - **Source:** 06 §3; 02 Props. 2–4; 02a.
 - **Depends on:** 01, for the finite unit representation only.

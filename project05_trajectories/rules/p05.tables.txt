@@ -1,0 +1,69 @@
+# PROJECT-05 tables. README §G.5.5. Candidate of Assignments 77 and 78.
+ruleset p05 1.0.0 project05.io 1.0.0
+component P05
+command trajectory TrajectoryRequest TrajectoryResult
+command refine RefineRequest RefineResult
+command census CensusRequest CensusResult
+
+table Curve P05.T.Curve one row = one terminal transition structure
+  curve_id | ID | - | R | PK
+  n1 | POS | cols1 | R
+  composition | LIST(POS) nonempty | cols1 | R
+table Knot P05.T.Knot one row = one knot of one curve
+  curve_id | ID | - | R | PK
+  j | NAT | level | R | PK
+  column | NAT | term | R
+  height | HEIGHT | - | R
+table Sample P05.T.Sample one row = one height at one terminal column line
+  curve_id | ID | - | R | PK
+  representation | ENUM(polygon,staircase) | - | R | PK
+  k | NAT | term | R | PK
+  height | HEIGHT | - | R
+table SecondDifference P05.T.SecondDifference one row = one second difference
+  curve_id | ID | - | R | PK
+  representation | ENUM(polygon,staircase) | - | R | PK
+  k | NAT | term | R | PK
+  value | RAT | - | R
+table Shape P05.T.Shape one row = the class of one curve in one representation
+  curve_id | ID | - | R | PK
+  representation | ENUM(polygon,staircase) | - | R | PK
+  class | ENUM(affine,convex,concave,mixed) | - | R
+table CensusRow P05.T.CensusRow one row = the number of polygon structures of one class
+  n | POS | cols1 | R | PK
+  class | ENUM(affine,convex,concave,mixed) | - | R | PK
+  count | NAT | - | R
+table Refined P05.T.Refined one row = one curve and its refinement
+  curve_id | ID | - | R | PK
+  factor | POS | - | R | PK
+  refined_curve_id | ID | - | R
+  polygon_class_same | BOOL | - | R
+  staircase_class_same | BOOL | - | R
+
+fk Knot.curve_id -> Curve
+fk Sample.curve_id -> Curve
+fk SecondDifference.curve_id -> Curve
+fk Shape.curve_id -> Curve
+fk Refined.curve_id -> Curve
+fk Refined.refined_curve_id -> Curve
+
+bundle TrajectoryRequest
+  curves | Curve | R | 1..
+bundle TrajectoryResult
+  curves | Curve | R | 1..
+  knots | Knot | R | 2..
+  samples | Sample | R | 4..
+  second_differences | SecondDifference | R | 0..
+  shapes | Shape | R | 2..
+bundle RefineRequest
+  curve | Curve | R | 1..1
+  factor | POS | - | R
+bundle RefineResult
+  curves | Curve | R | 2..2
+  knots | Knot | R | 4..
+  samples | Sample | R | 8..
+  shapes | Shape | R | 4..4
+  refined | Refined | R | 1..1
+bundle CensusRequest
+  n | POS | cols1 | R
+bundle CensusResult
+  census | CensusRow | R | 4..4

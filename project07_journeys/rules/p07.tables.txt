@@ -1,0 +1,116 @@
+# PROJECT-07 tables. README §G.5.7. Candidate of Assignments 77 and 78.
+# Edge is a rule-language name too, but not a reserved one.
+# TerminalSpan, GroupSpan, Curve, and Knot are the producers' tables, unchanged.
+ruleset p07 1.0.0 project07.io 1.0.0
+component P07
+command journey JourneyRequest JourneyResult
+
+table State P07.T.State one row = one story state
+  state | ID | - | R | PK
+table Edge P07.T.Edge one row = one allowed step
+  from_state | ID | - | R | PK
+  to_state | ID | - | R | PK
+table Goal P07.T.Goal one row = one goal state
+  state | ID | - | R | PK
+table PathStep P07.T.PathStep one row = one state of the supplied path
+  step_index | NAT | step | R | PK
+  state | ID | - | R
+table StepGroup P07.T.StepGroup one row = the group one step corresponds to
+  step | POS | step | R | PK
+  row_id | ID | - | R
+  group_index | NAT | - | R
+table GroupSpan P04.T.GroupSpan one row = one group seen on Row 1
+  row_id | ID | - | R | PK
+  group_index | NAT | - | R | PK
+  phase | ENUM(A,B) | - | R
+  span_start | TIME | u | R
+  span_end | TIME | u | R
+  start_abs | INT | abs1 | R
+  end_abs | INT | abs1 | R
+  start_piece | INT | piece | R
+  end_piece | INT | piece | R
+table TerminalSpan P04.T.TerminalSpan one row = the terminal interval or why it has no count
+  status | ENUM(valid,absent,not-at-finish,off-grid,invalid-span,outside-piece) | - | R | PK
+  finish | TIME | u | R
+  finish_abs | INT | abs1 | R
+  terminal_start | TIME | u | C
+  terminal_end | TIME | u | C
+  start_abs | INT | abs1 | C
+  end_abs | INT | abs1 | C
+  start_piece | INT | piece | C
+  end_piece | INT | piece | C
+  n1 | POS | cols1 | C
+  reason | TEXT | - | C
+table Curve P05.T.Curve one row = the terminal transition structure
+  curve_id | ID | - | R | PK
+  n1 | POS | cols1 | R
+  composition | LIST(POS) nonempty | cols1 | R
+table Knot P05.T.Knot one row = one knot of the curve
+  curve_id | ID | - | R | PK
+  j | NAT | level | R | PK
+  column | NAT | term | R
+  height | HEIGHT | - | R
+table Journey P07.T.Journey one row = the status of the path and of the episode
+  journey_id | ID | - | R | PK
+  status | ENUM(main-journey,not-first-arrival,not-arrived) | - | R
+  first_arrival_index | NAT | step | C
+  last_index | NAT | step | R
+  episode_status | ENUM(produced,journey-not-main,not-arrived,terminal-not-valid,no-terminal-supplied) | - | R
+table Prefix P07.T.Prefix one row = one state of the main journey inside a longer path
+  step_index | NAT | step | R | PK
+  state | ID | - | R
+table Phase P07.T.Phase one row = one step on Row 1
+  step | POS | step | R | PK
+  phase | ENUM(A,B) | - | R
+  start_abs | INT | abs1 | R
+  end_abs | INT | abs1 | R
+table TerminalStep P07.T.TerminalStep one row = one level of the terminal journey
+  level | NAT | level | R | PK
+  knot_term | NAT | term | R
+  knot_abs | INT | abs1 | R
+table Episode P07.T.Episode one row = one completed episode
+  episode_id | ID | - | R | PK
+  journey_id | ID | - | R
+  n2 | POS | cols1 | R
+  n3 | POS | cols1 | R
+  n1 | POS | cols1 | R
+  skeleton_chain_id | ID | - | R
+table Chain P01.T.Chain one row = one segmented chain
+  chain_id | ID | - | R | PK
+  n | POS | cols1 | R
+  cuts | LIST(NAT) increasing | cols1 | R
+
+fk Edge.from_state -> State
+fk Edge.to_state -> State
+fk Goal.state -> State
+fk PathStep.state -> State
+fk Prefix.state -> State
+fk Knot.curve_id -> Curve
+fk Episode.journey_id -> Journey
+fk Episode.skeleton_chain_id -> Chain
+when Journey.first_arrival_index : status = main-journey,not-first-arrival
+when TerminalSpan.terminal_start,terminal_end : status = valid,not-at-finish,off-grid,invalid-span,outside-piece
+when TerminalSpan.start_abs,end_abs : status = valid,invalid-span
+when TerminalSpan.start_piece,end_piece,n1 : status = valid
+when TerminalSpan.reason : status = absent,not-at-finish,off-grid,invalid-span,outside-piece
+
+bundle JourneyRequest
+  states | State | R | 1..
+  edges | Edge | R | 0..
+  goals | Goal | R | 1..
+  path | PathStep | R | 1..
+  step_groups | StepGroup | R | 0..
+  group_spans | GroupSpan | R | 1..
+  terminal | TerminalSpan | O | 0..1
+  curve | Curve | O | 0..1
+  knots | Knot | O | 0..
+bundle JourneyResult
+  journey | Journey | R | 1..1
+  prefix | Prefix | O | 1..
+  phases | Phase | R | 0..
+  terminal_steps | TerminalStep | O | 2..
+  episode | Episode | O | 1..1
+  chains | Chain | O | 1..1
+  states | State | R | 1..
+  edges | Edge | R | 0..
+  goals | Goal | R | 1..

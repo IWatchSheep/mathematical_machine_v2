@@ -1,0 +1,104 @@
+# PROJECT-04 tables. README §G.5.4. Candidate of Assignments 77 and 78.
+# Row1 also carries width and offset (§F.3: the output Row1 includes its lattice).
+# §G.5.9 compares w1 and the offsets in `losses`, and I-21 carries only Row1 there.
+# TerminalSpan is one row; §G.5.4 names no key, so its key is its first column.
+# ENUM conditions follow the presence table of TerminalSpan exactly.
+ruleset p04 1.0.0 project04.io 1.0.0
+component P04
+command row1 Row1Request Row1Result
+
+table Lattice P02.T.Lattice one row = the M1 lattice received from the merger
+  lattice_id | ID | - | R | PK
+  width | RAT nonneg nonzero | u | R
+  offset | RAT nonneg | u | R
+table Row P02.T.Row one row = one temporary row
+  row_id | ID | - | R | PK
+  phase | ENUM(A,B) | - | R
+table Sound P02.T.Sound one row = one sound of one group of one row
+  row_id | ID | - | R | PK
+  group_index | NAT | - | R | PK
+  sound_index | NAT | - | R | PK
+  start | TIME | u | R
+  end | TIME | u | R
+  attribute | TEXT | - | O
+table Group P02.T.Group one row = one group with its span
+  row_id | ID | - | R | PK
+  group_index | NAT | - | R | PK
+  span_start | TIME | u | R
+  span_end | TIME | u | R
+table Piece P04.T.Piece one row = the piece
+  piece_id | ID | - | R | PK
+  span_start | TIME | u | R
+  span_end | TIME | u | R
+  finish | TIME | u | O
+  terminal_start | TIME | u | O
+  terminal_end | TIME | u | O
+table Row1 P04.T.Row1 one row = Row 1 over the piece
+  row1_id | ID | - | R | PK
+  fit_mode | ENUM(G,S) | - | R
+  start_abs | INT | abs1 | R
+  column_count | POS | cols1 | R
+  width | RAT nonneg nonzero | u | R
+  offset | RAT nonneg | u | R
+table Column P04.T.Column one row = one Row 1 column
+  piece_index | NAT | piece | R | PK
+  abs_index | INT | abs1 | R
+  start | TIME | u | R
+  end | TIME | u | R
+table Alignment P04.T.Alignment one row = one source boundary seen on Row 1
+  row_id | ID | - | R | PK
+  kind | ENUM(group,sound) | - | R | PK
+  boundary_index | NAT | - | R | PK
+  t | TIME | u | R
+  required | BOOL | - | R
+  status | ENUM(aligned,non-aligned) | - | R
+  abs_index | INT | abs1 | C
+  piece_index | INT | piece | C
+table GroupSpan P04.T.GroupSpan one row = one group seen on Row 1
+  row_id | ID | - | R | PK
+  group_index | NAT | - | R | PK
+  phase | ENUM(A,B) | - | R
+  span_start | TIME | u | R
+  span_end | TIME | u | R
+  start_abs | INT | abs1 | R
+  end_abs | INT | abs1 | R
+  start_piece | INT | piece | R
+  end_piece | INT | piece | R
+table TerminalSpan P04.T.TerminalSpan one row = the terminal interval or why it has no count
+  status | ENUM(valid,absent,not-at-finish,off-grid,invalid-span,outside-piece) | - | R | PK
+  finish | TIME | u | R
+  finish_abs | INT | abs1 | R
+  terminal_start | TIME | u | C
+  terminal_end | TIME | u | C
+  start_abs | INT | abs1 | C
+  end_abs | INT | abs1 | C
+  start_piece | INT | piece | C
+  end_piece | INT | piece | C
+  n1 | POS | cols1 | C
+  reason | TEXT | - | C
+
+fk Sound.row_id -> Row
+fk Group.row_id -> Row
+when Alignment.abs_index,piece_index : status = aligned
+when TerminalSpan.terminal_start,terminal_end : status = valid,not-at-finish,off-grid,invalid-span,outside-piece
+when TerminalSpan.start_abs,end_abs : status = valid,invalid-span
+when TerminalSpan.start_piece,end_piece,n1 : status = valid
+when TerminalSpan.reason : status = absent,not-at-finish,off-grid,invalid-span,outside-piece
+relation Lattice : offset lt width
+relation Row1 : offset lt width
+relation Piece : span_start lt span_end
+relation Column : start lt end
+
+bundle Row1Request
+  lattice | Lattice | R | 1..1
+  fit_mode | ENUM(G,S) | - | R
+  rows | Row | R | 1..
+  sounds | Sound | R | 1..
+  groups | Group | R | 1..
+  piece | Piece | R | 1..1
+bundle Row1Result
+  row1 | Row1 | R | 1..1
+  columns | Column | R | 1..
+  alignments | Alignment | R | 2..
+  group_spans | GroupSpan | R | 1..
+  terminal | TerminalSpan | R | 1..1

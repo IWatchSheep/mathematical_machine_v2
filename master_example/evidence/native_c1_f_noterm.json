@@ -1,0 +1,402 @@
+{
+ "comparisons": 18,
+ "differences": [],
+ "edge_items": 231,
+ "edges": 33,
+ "failed_items_of_routed_edges": 0,
+ "fixtures": [
+  "N4",
+  "N5a",
+  "N5b"
+ ],
+ "label": "c1_f_noterm",
+ "launches": 21,
+ "machine": {
+  "exit": 0,
+  "seconds": 18.8,
+  "stderr": "",
+  "stdout": ""
+ },
+ "manifests": {
+  "project01": "d54a4ec3c7194a44894a948c9fc1e88ac00073ba5d9f99c0b4e780d3f405fc14",
+  "project02": "bc1067504ae80ded9a8af285d675ee923b08a3ae515f36c3c76fdedffb67afd1",
+  "project03": "fe861087398b841b2a0912f7c4fca6f9d81eb2b29ac115843e3861f0877f2ae0",
+  "project04": "b1b1f3dc67d81dc726c5e111a7dfb7cec605292b9f29cccf52ac2a97d1694c34",
+  "project05": "59c42cbf9f4ea8261409adf66d795f8a49860105d412743a9fac0c9734f53eda",
+  "project06": "2af43ca03cb0f8b8df4ef8d9031f095b5464ee480287f9a3a1fc33117869063c",
+  "project07": "3adc17b40b173594c41ba69204541bd6682fe2381381244f4aee13c0aac5335c",
+  "project08": "6d16cd04233f7c5997a9ee4bc6d266d54b5ce2e4935a66790c4a1acd25b11e5a",
+  "project09": "9f014e7e5a87b13a7614875963eccda41f103af4e378a3720b5c3fbc9e534353",
+  "project10": "8ba4f24b8da80391686c33af9b8538b01d20f6fcab1a3575212e92f398f7a8e7"
+ },
+ "notes": [
+  {
+   "fixture_id": "N4",
+   "note_id": "I-09.N4",
+   "stage_id": "P06.arithmetic",
+   "text": "optional input absent: blocked by P04.row1 (TerminalSpan.status is off-grid)",
+   "type": "StageNote"
+  },
+  {
+   "fixture_id": "N4",
+   "note_id": "I-07.N4",
+   "stage_id": "P07.journey",
+   "text": "optional input absent: blocked by P05.trajectory (the producer is blocked)",
+   "type": "StageNote"
+  },
+  {
+   "fixture_id": "N4",
+   "note_id": "I-10.N4",
+   "stage_id": "P08.outcome",
+   "text": "optional input absent: blocked by P05.trajectory (the producer is blocked)",
+   "type": "StageNote"
+  },
+  {
+   "fixture_id": "N5a",
+   "note_id": "I-09.N5a",
+   "stage_id": "P06.arithmetic",
+   "text": "optional input absent: blocked by P04.row1 (TerminalSpan.status is invalid-span)",
+   "type": "StageNote"
+  },
+  {
+   "fixture_id": "N5a",
+   "note_id": "I-07.N5a",
+   "stage_id": "P07.journey",
+   "text": "optional input absent: blocked by P05.trajectory (the producer is blocked)",
+   "type": "StageNote"
+  },
+  {
+   "fixture_id": "N5a",
+   "note_id": "I-10.N5a",
+   "stage_id": "P08.outcome",
+   "text": "optional input absent: blocked by P05.trajectory (the producer is blocked)",
+   "type": "StageNote"
+  },
+  {
+   "fixture_id": "N5b",
+   "note_id": "I-09.N5b",
+   "stage_id": "P06.arithmetic",
+   "text": "optional input absent: blocked by P04.row1 (TerminalSpan.status is not-at-finish)",
+   "type": "StageNote"
+  },
+  {
+   "fixture_id": "N5b",
+   "note_id": "I-07.N5b",
+   "stage_id": "P07.journey",
+   "text": "optional input absent: blocked by P05.trajectory (the producer is blocked)",
+   "type": "StageNote"
+  },
+  {
+   "fixture_id": "N5b",
+   "note_id": "I-10.N5b",
+   "stage_id": "P08.outcome",
+   "text": "optional input absent: blocked by P05.trajectory (the producer is blocked)",
+   "type": "StageNote"
+  }
+ ],
+ "pairs": [],
+ "passed": true,
+ "plan": {
+  "exit": 0,
+  "seconds": 0.6,
+  "stderr": "",
+  "stdout": ""
+ },
+ "program_sha256": "86236d47c74bca669567d2c663765aa9597a832651444221c8913a31e961fdc4",
+ "python_of_this_script": "3.15.2",
+ "report_sha256": "565f963f8e69f392cdb2f99f6103c516a831ef00757a1d46e789089e40da3f71",
+ "request_sha256": "a8b8b4ded32189a7c4c9fd5e3048523b5404753957870616f9a228d54ec12c5b",
+ "stages": [
+  {
+   "execution": "ok",
+   "fixture_id": "N4",
+   "input_sha256": "3ad41e7418f31d5d7e28a2ef9945a072ad5b301c9b15d7a25173f58901be964b",
+   "output_sha256": "61c9a7b708d8850e9d5700b954ed1adbc62b33a4516cee8d0b385840e76fcf11",
+   "publication": "accepted",
+   "run_id": "1b8e88ef7198edeaec460fcf930bad93",
+   "schedule": "completed",
+   "stage_id": "P02.fit-rows",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N4",
+   "input_sha256": "d33c988de427092ef81c074d9c96b3bd1a68cf09be7bb3fa27e24697278c54b5",
+   "output_sha256": "07aec1a171d06c652a51381a5dda2cda1611cecba3b0ff97febcceed6f4285aa",
+   "publication": "accepted",
+   "run_id": "b1cf254149ca41fed1ab2b3e07f576df",
+   "schedule": "completed",
+   "stage_id": "P02.skeleton",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N4",
+   "input_sha256": "7279b78cf21daf77477228afc424a038d5bb8791bd97a9a1d3578df75a0ea36c",
+   "output_sha256": "179c9f97ad0d0e213b44d5b47a61a97978ff11eae68b2306d3d6f5b4f1ad7180",
+   "publication": "accepted",
+   "run_id": "894fe6c09b375297997453bf9d09bff8",
+   "schedule": "completed",
+   "stage_id": "P03.merge",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N4",
+   "input_sha256": "d07d2d55f997da4d868340ad38d30c5ac57c5160a7c24f300863d14c36c1bb11",
+   "output_sha256": "129c58af017276981f027a3a9288e4fdeb3fce8198aeb3c54919ec991ac7bfc6",
+   "publication": "accepted",
+   "run_id": "88e941f93cd9cb3401311a580469a48f",
+   "schedule": "completed",
+   "stage_id": "P04.row1",
+   "type": "Stage"
+  },
+  {
+   "blocked_by": "P04.row1",
+   "fixture_id": "N4",
+   "reason": "I-05: TerminalSpan.status is off-grid",
+   "schedule": "blocked",
+   "stage_id": "P05.trajectory",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N4",
+   "input_sha256": "546d89056a3be0c271eb52f0fac6a40913bf122a5d176c4a336cfab0fc53b54c",
+   "output_sha256": "9dfeeb04e169ff14962747be8ceee6405aca65a11e5612f6087d715dfb0a9ee2",
+   "publication": "accepted",
+   "run_id": "ccdd48440c29bc56528daeee6e575061",
+   "schedule": "completed",
+   "stage_id": "P06.arithmetic",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N4",
+   "input_sha256": "158fa6571aed74891620155e1895949f99215dbd612023f05f21830e4b452558",
+   "output_sha256": "cc7b47acab733a002f3e4c4893e1e6223d4c867a5d7c5e65e513e4ff7f4d272a",
+   "publication": "accepted",
+   "run_id": "b3d074be1a6678d96e90bc8a25d6d28e",
+   "schedule": "completed",
+   "stage_id": "P07.journey",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N4",
+   "input_sha256": "e1b82bcb8878e208f1af9b7622ba59d921c9157e26d9bfc7d7a89c5a3df7c308",
+   "output_sha256": "3ffee12965ea9e7b646dfec41a09ac4672bececbeab7c957b9200afcf536137a",
+   "publication": "accepted",
+   "run_id": "a89b384f09754afa97cf1b05b16b5dab",
+   "schedule": "completed",
+   "stage_id": "P08.outcome",
+   "type": "Stage"
+  },
+  {
+   "blocked_by": "P07.journey",
+   "fixture_id": "N4",
+   "reason": "I-15: Journey.episode_status is terminal-not-valid",
+   "schedule": "blocked",
+   "stage_id": "P09.project",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N5a",
+   "input_sha256": "e00d825544a07223b3ecec8369bde898c56c790228b24957e6d89ed513b564fb",
+   "output_sha256": "f77369f28f37bb7692b166d1c47fbe6ddd1df2a5e498b1bc83e15bba96538930",
+   "publication": "accepted",
+   "run_id": "66af2bd3b16153c1e4cecae99395e14e",
+   "schedule": "completed",
+   "stage_id": "P02.fit-rows",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N5a",
+   "input_sha256": "1bde36ff444ff366203f5d1d53aa230311d9af05c318aaf5332e739e1422f6d5",
+   "output_sha256": "8dc3b9c8c579be94aaa1ccaeca68cb9cdcf793e1badd7d068ccd767a6bbad918",
+   "publication": "accepted",
+   "run_id": "75a435995ed7c07ca746873325bad2bc",
+   "schedule": "completed",
+   "stage_id": "P02.skeleton",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N5a",
+   "input_sha256": "8e6cbbdaa22319157a842970ff524f2f89bb78d51b13322c29e702d2af938f9d",
+   "output_sha256": "4690ed24c4cf8d25e29dc07a483e9143a4e6b35611593d616de5afc3bbfa1ccf",
+   "publication": "accepted",
+   "run_id": "d33f1aa42d534db25831a1bc1fad7d9e",
+   "schedule": "completed",
+   "stage_id": "P03.merge",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N5a",
+   "input_sha256": "38a6f723dba42d9a1510a6bb3ec409ef522ddd0ece0c5ca9885b87e1cba6d7cd",
+   "output_sha256": "960fefefceffcd6d8f0841416f48fe64392e307b3d798c6082db735238d52e90",
+   "publication": "accepted",
+   "run_id": "da99c4d6f74dda2ccfaf0c603bae1ab2",
+   "schedule": "completed",
+   "stage_id": "P04.row1",
+   "type": "Stage"
+  },
+  {
+   "blocked_by": "P04.row1",
+   "fixture_id": "N5a",
+   "reason": "I-05: TerminalSpan.status is invalid-span",
+   "schedule": "blocked",
+   "stage_id": "P05.trajectory",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N5a",
+   "input_sha256": "91afe2d612417e97d2093551481fd2396d5cb485837f6c5e7426aba4e2059700",
+   "output_sha256": "adf2f0b944465d8c88ba3be87d1709caa41f76d0087e9c79832ec52d97203ae1",
+   "publication": "accepted",
+   "run_id": "1c11b858b9de4501518be48c143a1117",
+   "schedule": "completed",
+   "stage_id": "P06.arithmetic",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N5a",
+   "input_sha256": "5fdbb7bdaf9a843305d19ddc81c89e8b862877726db0f7c91353b474c4fa0f95",
+   "output_sha256": "fa6533e22128a6fa3f64d7acfd007813da882080a015d69e872fc1f78e09b9be",
+   "publication": "accepted",
+   "run_id": "090ab59fcc26cb0cef26ec36480883ac",
+   "schedule": "completed",
+   "stage_id": "P07.journey",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N5a",
+   "input_sha256": "cd72342b8fc90e0fc16666a37df61a22672338402d65960c6eab2445067ff56e",
+   "output_sha256": "f8f03ac2797c359ea0b2524df8210e497236b9581d57a85e922ea9eba8b805da",
+   "publication": "accepted",
+   "run_id": "3e5cb8849d9786587a4a46ca13a32fc9",
+   "schedule": "completed",
+   "stage_id": "P08.outcome",
+   "type": "Stage"
+  },
+  {
+   "blocked_by": "P07.journey",
+   "fixture_id": "N5a",
+   "reason": "I-15: Journey.episode_status is terminal-not-valid",
+   "schedule": "blocked",
+   "stage_id": "P09.project",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N5b",
+   "input_sha256": "c36553e517ecbeb2b4a6535912a9683b7b20d2fe2211ccbf6113d9d6ee95d8a6",
+   "output_sha256": "fa725c87a0242133f8f9066dc33451cd50af347de86fe52a1f105463b7b1b34a",
+   "publication": "accepted",
+   "run_id": "431647f03e4163b468c850f45ebefe7f",
+   "schedule": "completed",
+   "stage_id": "P02.fit-rows",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N5b",
+   "input_sha256": "607e94795f7fb8a9529f1af2c24d2e7178b19b693d3ef07f12263fad6827a84d",
+   "output_sha256": "7493f2a0fe0e28b3885fdc3a72ab7138be0aa2c34bf5766431450967b58b817a",
+   "publication": "accepted",
+   "run_id": "b346bfbe45ddea42de91a60b93d522d5",
+   "schedule": "completed",
+   "stage_id": "P02.skeleton",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N5b",
+   "input_sha256": "c7b5501f742360c849b3213dde53bc391c8ceb6a156e5b593d8fc35d1587470d",
+   "output_sha256": "8e9af953bd2ea97d1c299fe49e9f64368f1a1f6c8945b09c42ab3daf77024034",
+   "publication": "accepted",
+   "run_id": "3b45be3d5f38d44c85271cf5763d500c",
+   "schedule": "completed",
+   "stage_id": "P03.merge",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N5b",
+   "input_sha256": "d703085ea853a729d1e7fb5081df52cbf006a1f2fe13a1186c93507af44c706e",
+   "output_sha256": "e9dcaac35fd074604f6bb9d760b175368986dff945c37937f35fcb976dd6077e",
+   "publication": "accepted",
+   "run_id": "70ffbee6f822f6461dfdb63f82370134",
+   "schedule": "completed",
+   "stage_id": "P04.row1",
+   "type": "Stage"
+  },
+  {
+   "blocked_by": "P04.row1",
+   "fixture_id": "N5b",
+   "reason": "I-05: TerminalSpan.status is not-at-finish",
+   "schedule": "blocked",
+   "stage_id": "P05.trajectory",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N5b",
+   "input_sha256": "c11bc857879bb5de2e940c01c6e0e5672db75b821122017217720e7bb91ae895",
+   "output_sha256": "6b19ef927b0c302e7266638028be8f8b280ad88180781c4ed79610665d50b780",
+   "publication": "accepted",
+   "run_id": "2dfb771afd0e3108d8218924b69327ac",
+   "schedule": "completed",
+   "stage_id": "P06.arithmetic",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N5b",
+   "input_sha256": "016570e06c3e50959993a908cadc625ca302dd23dcb26b0eee87ce88c0df6f2b",
+   "output_sha256": "889c0f049e8aabe4ee15f66f8a79151abb7676e869b53bb850f298c422532425",
+   "publication": "accepted",
+   "run_id": "c33b77f6cdad715ff94a5ee8017f57ca",
+   "schedule": "completed",
+   "stage_id": "P07.journey",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "N5b",
+   "input_sha256": "d38fbf46a162a67ee8a671385c02f9304bfe6f54da3eddeb4f07c6139fe0df1e",
+   "output_sha256": "73ba661e1c1d363ff68c1ee5149542020874966d134f43867fa3a64130a14b02",
+   "publication": "accepted",
+   "run_id": "165b25e00ab4103f73cfd2d6191e8f4c",
+   "schedule": "completed",
+   "stage_id": "P08.outcome",
+   "type": "Stage"
+  },
+  {
+   "blocked_by": "P07.journey",
+   "fixture_id": "N5b",
+   "reason": "I-15: Journey.episode_status is terminal-not-valid",
+   "schedule": "blocked",
+   "stage_id": "P09.project",
+   "type": "Stage"
+  }
+ ],
+ "status": {
+  "blocked": 6,
+  "completed": 21,
+  "failed": 0,
+  "not_run": 0,
+  "routing_error": 0,
+  "status": "complete-with-nonexistence",
+  "status_id": "machine",
+  "type": "MachineStatus"
+ },
+ "system": "Windows-11-10.0.26300-SP0",
+ "utc": "2027-01-01T10:19:03Z"
+}

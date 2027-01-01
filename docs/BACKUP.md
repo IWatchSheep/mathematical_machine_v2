@@ -1,6 +1,6 @@
 # Backup arrangements
 
-**Status, 2026-12-28.** The next section is the current state. The sections under "Historical setup text" were written on 2026-12-16, before any executable existed. They are kept as a record, and their present tense describes that date.
+**Status, 2027-01-01.** The next section is the current state. The sections under "Historical setup text" were written on 2026-12-16, before any executable existed. They are kept as a record, and their present tense describes that date.
 
 ## Current state
 
@@ -17,7 +17,7 @@
 
 Earlier local records of this repository exchanged designations 01 and 02. The table is the corrected identification. Designation 02 is not retired, replaced, or reassigned. That needs the Author's separate approval. Other copies of designation 01 do not take its place.
 
-**Backups of this repository.** On 2026-12-27 the Author authorized new external backups, and on 2026-12-28 one more supplement. Each folder below exists on two devices: the `BACKUPS` USB device and a second external drive. The folders are separate from every designation above, and they have no designation id.
+**Backups of this repository.** On 2026-12-27 the Author authorized new external backups, and on 2026-12-28 one more supplement. On 2027-01-01 the Author authorized two more, on the `BACKUPS` USB device only. Each folder below, except the last two, was made on two devices: the `BACKUPS` USB device and a second external drive. The folders are separate from every designation above, and they have no designation id.
 
 | Folder | Content | State |
 |---|---|---|
@@ -25,13 +25,22 @@ Earlier local records of this repository exchanged designations 01 and 02. The t
 | `MMV2-20261227-C42` | Supplement with the committed history through `0b58b3299a796190ae7e795804c3b7eeecc9597d` | **Flawed. Do not use it for a normal restore.** The history is complete, but the bundle has no `HEAD`, so a plain `git clone` checks out no files. It works only with `git clone --branch main` |
 | `MMV2-20261227-C42B` | Corrected supplement with the same history | Verified. Cloned from both devices, and all 809 files matched. Older than the next one |
 | `MMV2-20261227-C46` | Supplement with the committed history through `66f8349377983cc01dc26145c56b0ba9fed4c875` | Verified. Restored from both devices, and all 810 files matched. Older than the next one |
-| `MMV2-20261228-C54` | Supplement with the committed history through `4b600412dd95fb78eb8b0a1e8445abcba63b5cc0`, 11 commits and 844 tracked files, and with private review records and evidence that are not in the full backup. 4,830 files on each device | Verified on 2026-12-28 in Assignment 55. Read back and restored from both devices, and all 844 tracked files matched. This is the recommended supplement |
+| `MMV2-20261228-C54` | Supplement with the committed history through `4b600412dd95fb78eb8b0a1e8445abcba63b5cc0`, 11 commits and 844 tracked files, and with private review records and evidence that are not in the full backup. 4,830 files on each device | Verified on 2026-12-28 in Assignment 55. Read back and restored from both devices, and all 844 tracked files matched. Older than the next ones, and still needed for its private records |
+| `MMV2-20261228-C58` | Supplement with the committed history through `18981abf6d74e28f02ce0b62e1deddeac41be745`, and with the private review records up to the start of Assignment 60. 357 files, 307,975,772 bytes on each device | Verified on 2026-12-28 in Assignment 60. Read back and restored from both devices. Older than the next one, and still needed for its private records |
+| `MMV2-20270101-C74` | Supplement with the committed history through `9a660fea1c627eb8403b9cc99a68aa26ce2bc0ce`, 13 commits and 946 tracked files, with the private review records since `C58` and the exact Windows bytes of the tracked files. 5,577 files, 771,795,112 bytes. SHA-256 of its manifest: `9200ba04d8007a970e172de54b263a5d9ef0950f4b6331fbf84fe2b8844daf61` | **On one device only, the `BACKUPS` USB device.** Verified on 2027-01-01 in Assignment 75: every byte read back, and the complete project restored from the disk and compared, 14,880 files in scope. Older than the next one, and still needed |
+| `MMV2-20270101-CANDIDATE78` | Supplement with the **unaccepted** candidate 0.2.0 of PROJECT-02 to PROJECT-10 as it was at the end of Assignment 78: every tracked and new source file with its exact bytes, the candidate programs of Assignments 77 and 78, and the review records since `C74`. 4,888 files, 1,202,635,811 bytes. SHA-256 of its manifest: `5a7b1fcb50c56bf84e01650bb1a1a448c1e3059f528d252a54629cc4ef106ed7` | **On one device only, the `BACKUPS` USB device.** Verified on 2027-01-01 in Assignment 79: every byte read back, and the complete project restored from the disk and compared, 18,877 files. This is the newest state |
 
-A supplement does not replace the full backup. Among these folders, only the full backup holds the approved program. To restore the complete project, follow `RESTORE.md` in the older full backup `MMV2-20261227`, and then `RESTORE.md` in `MMV2-20261228-C54`.
+**One device is enough, by the Author's amendment AM-78-13 of 2027-01-01** ([`AMENDMENTS_79.md`](AMENDMENTS_79.md)). Before it, the Author had accepted one verified external backup instead of two for `C74` alone. The earlier folders were verified on two devices when they were made; the second drive was not opened in Assignment 75, so its present state is not known. The amendment replaces the two locations asked for under "When a future artifact needs a backup" below; the other rules there still hold. One device is less safe than two.
+
+A supplement does not replace the full backup. Among these folders, only the full backup holds the approved program. To restore the complete project, all five folders are needed, in this order:
+
+`MMV2-20261227` → `MMV2-20261228-C54` → `MMV2-20261228-C58` → `MMV2-20270101-C74` → `MMV2-20270101-CANDIDATE78`
+
+Follow the restore guide in `MMV2-20270101-CANDIDATE78`, or the one in `MMV2-20270101-C74` for the state of that commit. Git does not keep the Windows line endings of 224 tracked files, so the guide lays the exact working files over the clone as the last step. Do not discard an older folder: each holds private files that no later one repeats. The private folders are kept apart from the shareable ones and are never published.
 
 The flawed folders are kept unchanged. The verification is in the local review records for Assignments 41, 42, 46, and 55. Assignment 56 only confirmed that both `C54` folders were present with their recorded manifest. It did not read their content again.
 
-**What `C54` does not hold.** It ends at commit `4b600412dd95fb78eb8b0a1e8445abcba63b5cc0`. Private review records written after its content was collected in Assignment 55 are in no external backup listed here. The private review archives of Assignments 42, 43, and 44 are not in any of these backups. Their files are kept elsewhere, except their own versions of two local status records and of the archive's file list.
+**What these folders do not hold.** They end with the state of Assignment 78. Everything of Assignment 79 is in no external backup listed here. That includes the candidate 0.3.0 and its programs. Intermediate files of the program builder were left out; the list is in the folder. The private review archives of Assignments 42, 43, and 44 are not in any of these backups. Their files are kept elsewhere, except their own versions of two local status records and of the archive's file list.
 
 An existing backup is not overwritten, changed, or deleted. A later state needs a new folder and the Author's authorization.
 

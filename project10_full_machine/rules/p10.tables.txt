@@ -1,0 +1,189 @@
+# PROJECT-10 full machine. README §G.5.10 and §G.4.4.4. Candidate of Assignments 77 and 78.
+# Command `plan` reads one fixture document and lists its stages. §G.5.10 wants the
+# plan known before anything runs. Command `machine` runs the plan.
+# Against the accepted fixture-mode container this one adds: FixturePair, and the
+# producing fixture in StageRequirement and EdgeCheck, because `losses` has one
+# consumer stage and two source fixtures; and the digest of each published result.
+ruleset p10 1.0.0 project10.io 1.0.0
+component P10
+command plan FixtureDocument FixturePlan
+command machine MachineRequest MachineReport
+
+table Setting P10.T.Setting one row = the choices of one fixture
+  fixture_id | ID | - | R | PK
+  fit_mode | ENUM(G,S) | - | R
+  modes | LIST(ID) unique nonempty | - | R
+  composition | LIST(POS) nonempty | cols1 | O
+  cycle_start | TIME | u | O
+  correspond_n | POS | - | O
+table Row P02.T.Row one row = one temporary row
+  row_id | ID | - | R | PK
+  phase | ENUM(A,B) | - | R
+table Sound P02.T.Sound one row = one sound of one group of one row
+  row_id | ID | - | R | PK
+  group_index | NAT | - | R | PK
+  sound_index | NAT | - | R | PK
+  start | TIME | u | R
+  end | TIME | u | R
+  attribute | TEXT | - | O
+table Piece P04.T.Piece one row = the piece
+  piece_id | ID | - | R | PK
+  span_start | TIME | u | R
+  span_end | TIME | u | R
+  finish | TIME | u | O
+  terminal_start | TIME | u | O
+  terminal_end | TIME | u | O
+table RowPair P06.T.RowPair one row = one requested pair of integers
+  pair_id | ID | - | R | PK
+  m_id | ID | - | R
+  n_id | ID | - | R
+table State P07.T.State one row = one story state
+  state | ID | - | R | PK
+table Edge P07.T.Edge one row = one allowed step
+  from_state | ID | - | R | PK
+  to_state | ID | - | R | PK
+table Goal P07.T.Goal one row = one goal state
+  state | ID | - | R | PK
+table PathStep P07.T.PathStep one row = one state of the supplied path
+  step_index | NAT | step | R | PK
+  state | ID | - | R
+table StepGroup P07.T.StepGroup one row = the group one step corresponds to
+  step | POS | step | R | PK
+  row_id | ID | - | R
+  group_index | NAT | - | R
+table Valuation P08.T.Valuation one row = the supplied valence and reference transition
+  episode_ref | ID | - | R | PK
+  valence | ENUM(success,disappointment) | - | O
+  reference_c | POS | cols1 | O
+table CatalogueItem P08.T.CatalogueItem one row = one attribute of one item
+  item_id | ID | - | R | PK
+  attribute | ID | - | R | PK
+table Complement P08.T.Complement one row = one pair of complementary attributes
+  attribute | ID | - | R | PK
+  complement | ID | - | R | PK
+table ImplicationRequest P08.T.ImplicationRequest one row = one implication to test
+  implication_id | ID | - | R | PK
+  premise | LIST(ID) unique | - | R
+  conclusion | LIST(ID) unique | - | R
+table FixtureRef P10.T.FixtureRef one row = one fixture document
+  fixture_id | ID | - | R | PK
+  document_sha256 | SHA | - | R
+table FixturePair P10.T.FixturePair one row = two fixtures whose readings are compared
+  pair_id | ID | - | R | PK
+  fixture_a | ID | - | R
+  fixture_b | ID | - | R
+table StagePlan P10.T.StagePlan one row = one planned stage
+  fixture_id | ID | - | R | PK
+  stage_id | ID | - | R | PK
+  component | ID | - | R
+  command | ID | - | R
+table StageRequirement P10.T.StageRequirement one row = one carrying edge of one planned stage
+  fixture_id | ID | - | R | PK
+  stage_id | ID | - | R | PK
+  requires_fixture | ID | - | R | PK
+  requires_stage | ID | - | R | PK
+  edge_id | ID | - | R | PK
+  mode | ENUM(required,optional) | - | R
+table Stage P10.T.Stage one row = one planned stage and what became of it
+  fixture_id | ID | - | R | PK
+  stage_id | ID | - | R | PK
+  schedule | ENUM(completed,blocked,not-run,routing-error,failed) | - | R
+  run_id | RUN | - | C
+  execution | ENUM(ok,artifact-refused,stale-output,start-failed,timeout,abnormal-termination,input-error,internal-error,missing-output,invalid-output) | - | C
+  publication | ENUM(accepted,refused) | - | C
+  input_sha256 | SHA | - | C
+  output_sha256 | SHA | - | C
+  blocked_by | ID | - | C
+  reason | TEXT | - | C
+table StageNote P10.T.StageNote one row = one optional input that was absent
+  fixture_id | ID | - | R | PK
+  stage_id | ID | - | R | PK
+  note_id | ID | - | R | PK
+  text | TEXT | - | R
+table Contribution S.T.Contribution one row = one source of one stage's request
+  fixture_id | ID | - | R | PK
+  to_stage | ID | - | R | PK
+  contribution_id | ID | - | R | PK
+  source | ENUM(edge,fixture) | - | R
+  edge_id | ID | - | C
+  from_run | RUN | - | C
+  outcome | ENUM(routed,blocked,routing-error) | - | R
+  reason | TEXT | - | C
+  checks_passed | NAT | - | O
+table EdgeCheck P10.T.EdgeCheck one row = one routing attempt
+  fixture_id | ID | - | R | PK
+  from_fixture | ID | - | R | PK
+  edge_id | ID | - | R | PK
+  to_stage | ID | - | R | PK
+  from_run | RUN | - | R
+  outcome | ENUM(routed,blocked,routing-error) | - | R
+  to_run | RUN | - | O
+  reason | TEXT | - | C
+table EdgeCheckItem P10.T.EdgeCheckItem one row = one check of one routing attempt
+  fixture_id | ID | - | R | PK
+  from_fixture | ID | - | R | PK
+  edge_id | ID | - | R | PK
+  to_stage | ID | - | R | PK
+  check | ENUM(X.V1,X.V2,X.V3,X.V4,version,units,assumptions) | - | R | PK
+  passed | BOOL | - | R
+  detail | TEXT | - | R
+table MachineStatus P10.T.MachineStatus one row = the whole run
+  status_id | ID | - | R | PK
+  status | ENUM(complete,complete-with-nonexistence,incomplete) | - | R
+  completed | NAT | - | R
+  blocked | NAT | - | R
+  not_run | NAT | - | R
+  routing_error | NAT | - | R
+  failed | NAT | - | R
+table Assumption P10.T.Assumption one row = one recorded assumption
+  assumption_id | ID | - | R | PK
+  statement | TEXT | - | R
+table Limitation P10.T.Limitation one row = one stated limitation
+  limitation_id | ID | - | R | PK
+  statement | TEXT | - | R
+
+fk Sound.row_id -> Row
+fk StageRequirement.fixture_id,stage_id -> StagePlan
+fk StageRequirement.requires_fixture,requires_stage -> StagePlan
+fk EdgeCheckItem.fixture_id,from_fixture,edge_id,to_stage -> EdgeCheck
+when Stage.run_id,execution,publication,input_sha256 : schedule = completed,failed
+when Stage.output_sha256 : schedule = completed
+when Stage.blocked_by : schedule = blocked,not-run
+when Stage.reason : schedule = blocked,not-run,routing-error,failed
+when Contribution.edge_id,from_run : source = edge
+when Contribution.reason : outcome = blocked,routing-error
+when EdgeCheck.reason : outcome = blocked,routing-error
+
+bundle FixtureDocument
+  setting | Setting | R | 1..1
+  rows | Row | R | 1..
+  sounds | Sound | R | 1..
+  piece | Piece | O | 0..1
+  pairs | RowPair | O | 0..
+  states | State | O | 0..
+  edges | Edge | O | 0..
+  goals | Goal | O | 0..
+  path | PathStep | O | 0..
+  step_groups | StepGroup | O | 0..
+  valuation | Valuation | O | 0..1
+  items | CatalogueItem | O | 0..
+  complements | Complement | O | 0..
+  implications | ImplicationRequest | O | 0..
+bundle FixturePlan
+  plan | StagePlan | R | 1..
+  requirements | StageRequirement | R | 0..
+bundle MachineRequest
+  fixtures | FixtureRef | R | 1..
+  pairs | FixturePair | O | 0..
+  plan | StagePlan | R | 1..
+  requirements | StageRequirement | R | 0..
+  edges | SHA | - | R
+bundle MachineReport
+  stages | Stage | R | 1..
+  contributions | Contribution | R | 0..
+  edges | EdgeCheck | R | 0..
+  edge_items | EdgeCheckItem | R | 0..
+  notes | StageNote | R | 0..
+  status | MachineStatus | R | 1..1
+  assumptions | Assumption | R | 6..6
+  limitations | Limitation | R | 1..

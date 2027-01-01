@@ -1,0 +1,396 @@
+# Edge rule set of the full machine. README §G.4.4.4 and §G.6.
+# One `edge` line is one S.T.Edge row, one step line one S.T.EdgeStep row, and one
+# item of a `rows` or `scalar` line one S.T.EdgeMap row.
+#   key same      the source row's key, unchanged         (same-key)
+#   key fixture   the producing fixture, then that key    (fixture-qualified)
+#   key built     the key columns stand among the items   (from-columns)
+#   dest=T.c      copied; type and unit are equal
+#   dest~T.c      copied; one of the two columns is dimensionless, and the unit is
+#                 recorded by the row's role or by the table itself (U2)
+#   dest='text'   a fixed identifier or ENUM member, for a label the producer does
+#                 not have (§G.6 "role row-units", "role cycle-count")
+#   $fit_mode     the fit mode of the fixture (§G.6 I-01 "the requested fit mode")
+# `optional` at the end of an edge line: §G.5.10, the optional-dependency rules.
+# `lineage E T role F` : in the producer document of edge E, the source of table T
+# with this role is the producer document of edge F. These are the preconditions
+# "the same run" and "the same curve" of §G.6.
+
+edge fixture P10 FixtureDocument -> P01 CountRequest
+  pipeline n
+    start Setting
+    expect exactly-one
+    scalar n ~ Setting.correspond_n
+
+edge fixture P10 FixtureDocument -> P02 FitRowsRequest
+  pipeline modes
+    start Setting
+    expect exactly-one
+    scalar modes = Setting.modes
+  pipeline rows
+    start Row
+    expect one-or-more
+    rows rows Row key same role row : phase
+  pipeline sounds
+    start Sound
+    expect one-or-more
+    rows sounds Sound key same role sound : start end attribute
+
+edge fixture P10 FixtureDocument -> P02 SkeletonRequest
+  pipeline rows
+    start Row
+    expect one-or-more
+    rows rows Row key same role row : phase
+  pipeline sounds
+    start Sound
+    expect one-or-more
+    rows sounds Sound key same role sound : start end attribute
+
+edge fixture P10 FixtureDocument -> P03 MergeRequest
+  pipeline cycle_start
+    start Setting
+    expect exactly-one
+    scalar cycle_start = Setting.cycle_start
+
+edge fixture P10 FixtureDocument -> P04 Row1Request
+  pipeline fit_mode
+    start Setting
+    expect exactly-one
+    scalar fit_mode = Setting.fit_mode
+  pipeline piece
+    start Piece
+    expect exactly-one
+    rows piece Piece key same role piece : span_start span_end finish terminal_start terminal_end
+
+edge fixture P10 FixtureDocument -> P05 TrajectoryRequest
+  pipeline composition
+    start Setting
+    expect exactly-one
+    rows curves Setting key built role composition : curve_id='terminal' composition=Setting.composition
+
+edge fixture P10 FixtureDocument -> P05 CensusRequest
+  pipeline n
+    start Setting
+    expect exactly-one
+    scalar n ~ Setting.correspond_n
+
+edge fixture P10 FixtureDocument -> P06 ArithmeticRequest
+  pipeline pairs
+    start RowPair
+    expect zero-or-more
+    rows pairs RowPair key same role pair : m_id n_id
+
+edge fixture P10 FixtureDocument -> P07 JourneyRequest
+  pipeline states
+    start State
+    expect one-or-more
+    rows states State key same role graph :
+  pipeline edges
+    start Edge
+    expect zero-or-more
+    rows edges Edge key same role graph :
+  pipeline goals
+    start Goal
+    expect one-or-more
+    rows goals Goal key same role graph :
+  pipeline path
+    start PathStep
+    expect one-or-more
+    rows path PathStep key same role path : state
+  pipeline step_groups
+    start StepGroup
+    expect zero-or-more
+    rows step_groups StepGroup key same role step_group : row_id group_index
+
+edge fixture P10 FixtureDocument -> P08 OutcomeRequest
+  pipeline valuation
+    start Valuation
+    expect exactly-one
+    rows valuation Valuation key same role valuation : valence reference_c
+
+edge fixture P10 FixtureDocument -> P08 CatalogueRequest
+  pipeline items
+    start CatalogueItem
+    expect one-or-more
+    rows items CatalogueItem key same role item :
+  pipeline complements
+    start Complement
+    expect zero-or-more
+    rows complements Complement key same role complement :
+  pipeline implications
+    start ImplicationRequest
+    expect zero-or-more
+    rows implications ImplicationRequest key same role implication : premise conclusion
+
+edge fixture P10 FixtureDocument -> P09 CorrespondRequest
+  pipeline n
+    start Setting
+    expect exactly-one
+    scalar n = Setting.correspond_n
+
+edge fixture P10 FixtureDocument -> P09 ProjectRequest
+  pipeline reading
+    start Setting
+    expect exactly-one
+    rows readings Setting key same role reading : composition
+
+edge fixture P10 FixtureDocument -> P09 LossesRequest
+  pipeline reading
+    start Setting
+    expect exactly-one
+    rows readings Setting key same role reading : composition
+
+edge I-01 P02 FitRowsResult -> P03 MergeRequest assume A1,A3
+  pipeline lattice_a
+    start Row
+    filter Row.phase = A
+    expect exactly-one
+    join Fit on Row.row_id = Fit.row_id
+    filter Fit.mode = $fit_mode
+    expect exactly-one
+    status Fit.status ok fitted blocked unconstrained
+    join Lattice on Fit.lattice_id = Lattice.lattice_id
+    expect exactly-one
+    scalar lattice_a = Lattice.lattice_id
+    rows lattices Lattice key same role lattice_a : width offset
+
+edge I-02 P02 FitRowsResult -> P03 MergeRequest assume A1,A3
+  pipeline lattice_b
+    start Row
+    filter Row.phase = B
+    expect exactly-one
+    join Fit on Row.row_id = Fit.row_id
+    filter Fit.mode = $fit_mode
+    expect exactly-one
+    status Fit.status ok fitted blocked unconstrained
+    join Lattice on Fit.lattice_id = Lattice.lattice_id
+    expect exactly-one
+    scalar lattice_b = Lattice.lattice_id
+    rows lattices Lattice key same role lattice_b : width offset
+
+edge I-03 P03 MergeResult -> P04 Row1Request assume A2
+  pipeline lattice
+    start M1
+    expect exactly-one
+    rows lattice M1 key same role row1_lattice : width offset
+
+edge I-04 P02 FitRowsResult -> P04 Row1Request assume A3
+  pipeline rows
+    start Row
+    expect one-or-more
+    rows rows Row key same role row : phase
+  pipeline sounds
+    start Sound
+    expect one-or-more
+    rows sounds Sound key same role sound : start end attribute
+  pipeline groups
+    start Group
+    expect one-or-more
+    rows groups Group key same role group : span_start span_end
+
+edge I-05 P04 Row1Result -> P05 TrajectoryRequest assume A4,A5
+  pipeline terminal
+    start TerminalSpan
+    expect exactly-one
+    status TerminalSpan.status ok valid blocked absent,not-at-finish,off-grid,invalid-span,outside-piece
+    rows curves TerminalSpan key built role terminal_span : curve_id='terminal' n1=TerminalSpan.n1
+
+edge I-06 P04 Row1Result -> P07 JourneyRequest assume A3,A4
+  pipeline terminal
+    start TerminalSpan
+    expect zero-or-one
+    rows terminal TerminalSpan key same role terminal_span : finish finish_abs terminal_start terminal_end start_abs end_abs start_piece end_piece n1 reason
+  pipeline group_spans
+    start GroupSpan
+    expect one-or-more
+    rows group_spans GroupSpan key same role group_span : phase span_start span_end start_abs end_abs start_piece end_piece
+
+edge I-07 P05 TrajectoryResult -> P07 JourneyRequest assume A4 optional
+  pipeline curve
+    start Curve
+    expect exactly-one
+    rows curve Curve key same role terminal_curve : n1 composition
+  pipeline knots
+    start Knot
+    expect one-or-more
+    rows knots Knot key same role terminal_curve : column height
+
+edge I-08 P03 MergeResult -> P06 ArithmeticRequest
+  pipeline row_units
+    start RowUnits
+    expect one-or-more
+    rows integers RowUnits key built role row_units : integer_id=RowUnits.lattice value~RowUnits.units role='row-units'
+  pipeline cycle
+    start M2
+    filter M2.status = exists
+    expect zero-or-one
+    rows integers M2 key built role cycle : integer_id='cycle' value~M2.cycle_units role='cycle-count'
+
+edge I-09 P04 Row1Result -> P06 ArithmeticRequest assume A4 optional
+  pipeline terminal_count
+    start TerminalSpan
+    expect exactly-one
+    status TerminalSpan.status ok valid blocked absent,not-at-finish,off-grid,invalid-span,outside-piece
+    rows integers TerminalSpan key built role terminal_count : integer_id='terminal' value~TerminalSpan.n1 role='terminal-count'
+
+edge I-10 P05 TrajectoryResult -> P08 OutcomeRequest assume A5 optional
+  pipeline curve
+    start Curve
+    expect exactly-one
+    rows curve Curve key same role terminal_curve : n1 composition
+  pipeline shape
+    start Shape
+    filter Shape.representation = polygon
+    expect exactly-one
+    rows shape Shape key same role terminal_shape : class
+
+edge I-11 P07 JourneyResult -> P08 OutcomeRequest assume A6
+  pipeline journey
+    start Journey
+    expect exactly-one
+    rows journey Journey key same role journey : status first_arrival_index last_index episode_status
+  pipeline episode
+    start Episode
+    expect zero-or-one
+    rows episode Episode key same role episode : journey_id n2 n3 n1 skeleton_chain_id
+
+edge I-12 P03 MergeResult -> P09 ProjectRequest optional
+  pipeline exists
+    start M2
+    expect exactly-one
+    status M2.status ok exists blocked no-common-cycle
+  pipeline union
+    start Union
+    expect zero-or-one
+    rows unions Union key fixture role union : chain_id uniform
+  pipeline chain
+    start Union
+    join Chain on Union.chain_id = Chain.chain_id
+    expect zero-or-one
+    rows chains Chain key fixture role union : n cuts
+
+edge I-13 P05 CensusResult -> P09 CorrespondRequest
+  pipeline census
+    start CensusRow
+    expect one-or-more
+    rows census CensusRow key same role census : count
+
+edge I-14 P06 ArithmeticResult -> P09 CorrespondRequest
+  pipeline integer
+    start Integer
+    filter Integer.role = terminal-count
+    expect exactly-one
+    rows integers Integer key same role arithmetic : value role
+  pipeline class
+    start Integer
+    filter Integer.role = terminal-count
+    join Class on Integer.integer_id = Class.integer_id
+    expect exactly-one
+    rows classes Class key same role arithmetic : class tau omega B squarefree
+  pipeline coprime
+    start Integer
+    filter Integer.role = terminal-count
+    join CoprimePair on Integer.integer_id = CoprimePair.integer_id
+    expect one-or-more
+    rows coprime_pairs CoprimePair key same role arithmetic : b
+  pipeline factor
+    start Integer
+    filter Integer.role = terminal-count
+    join FactorPair on Integer.integer_id = FactorPair.integer_id
+    expect one-or-more
+    rows factor_pairs FactorPair key same role arithmetic : b
+  pipeline square
+    start Integer
+    filter Integer.role = terminal-count
+    join SquareFactor on Integer.integer_id = SquareFactor.integer_id
+    expect one-or-more
+    rows square_factors SquareFactor key same role arithmetic : v
+
+edge I-15 P07 JourneyResult -> P09 ProjectRequest assume A3
+  pipeline exists
+    start Journey
+    expect exactly-one
+    status Journey.episode_status ok produced blocked journey-not-main,not-arrived,terminal-not-valid,no-terminal-supplied
+  pipeline episode
+    start Episode
+    expect zero-or-one
+    rows episodes Episode key fixture role episode : n2 n3 n1 skeleton_chain_id
+  pipeline skeleton
+    start Episode
+    join Chain on Episode.skeleton_chain_id = Chain.chain_id
+    expect zero-or-one
+    rows chains Chain key fixture role episode : n cuts
+  pipeline phases
+    start Phase
+    expect zero-or-more
+    rows phases Phase key fixture role phases : phase start_abs end_abs
+
+# §G.6 names only ProjectRequest for I-15. §G.5.9 gives LossesRequest the same two
+# FixtureReadings, which are these rows, so the edge has a second consumer.
+edge I-15 P07 JourneyResult -> P09 LossesRequest assume A3
+  pipeline exists
+    start Journey
+    expect exactly-one
+    status Journey.episode_status ok produced blocked journey-not-main,not-arrived,terminal-not-valid,no-terminal-supplied
+  pipeline episode
+    start Episode
+    expect zero-or-one
+    rows episodes Episode key fixture role episode : n2 n3 n1 skeleton_chain_id
+  pipeline skeleton
+    start Episode
+    join Chain on Episode.skeleton_chain_id = Chain.chain_id
+    expect zero-or-one
+    rows chains Chain key fixture role episode : n cuts
+  pipeline phases
+    start Phase
+    expect zero-or-more
+    rows phases Phase key fixture role phases : phase start_abs end_abs
+
+edge I-17 P08 OutcomeResult -> P09 LossesRequest assume A6
+  pipeline outcome
+    start Outcome
+    expect exactly-one
+    status Outcome.evaluation ok evaluated blocked not-evaluated
+    rows outcomes Outcome key fixture role outcome : outcome shape
+
+edge I-18 P02 FitRowsResult -> P09 LossesRequest
+  pipeline sounds
+    start Sound
+    expect one-or-more
+    rows sounds Sound key fixture role sound : start end attribute
+
+edge I-19 P07 JourneyResult -> P09 LossesRequest
+  pipeline journey
+    start Journey
+    expect exactly-one
+    rows journeys Journey key fixture role journey : status
+  pipeline states
+    start State
+    expect one-or-more
+    rows states State key fixture role graph :
+  pipeline edges
+    start Edge
+    expect zero-or-more
+    rows edges Edge key fixture role graph :
+  pipeline goals
+    start Goal
+    expect one-or-more
+    rows goals Goal key fixture role graph :
+
+edge I-20 P01 CountResult -> P09 CorrespondRequest
+  pipeline counts
+    start Count
+    expect exactly-one
+    rows counts Count key built role counts : n~Count.n partitions equal_partitions
+
+edge I-21 P04 Row1Result -> P09 LossesRequest assume A2
+  pipeline row1
+    start Row1
+    expect exactly-one
+    rows row1 Row1 key fixture role row1 : fit_mode start_abs column_count width offset
+
+lineage I-03 M1 lattice_a I-04
+lineage I-03 M1 lattice_b I-04
+lineage I-09 TerminalSpan row1_lattice I-08
+lineage I-07 Curve terminal_span I-06
+lineage I-11 Episode terminal_curve I-10
+lineage I-17 Outcome journey I-19

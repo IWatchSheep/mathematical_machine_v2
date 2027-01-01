@@ -1,0 +1,324 @@
+{
+ "comparisons": 69,
+ "differences": [],
+ "edge_items": 301,
+ "edges": 43,
+ "failed_items_of_routed_edges": 0,
+ "fixtures": [
+  "M",
+  "Twin"
+ ],
+ "label": "c1_f_m",
+ "launches": 24,
+ "machine": {
+  "exit": 0,
+  "seconds": 23.5,
+  "stderr": "",
+  "stdout": ""
+ },
+ "manifests": {
+  "project01": "d54a4ec3c7194a44894a948c9fc1e88ac00073ba5d9f99c0b4e780d3f405fc14",
+  "project02": "bc1067504ae80ded9a8af285d675ee923b08a3ae515f36c3c76fdedffb67afd1",
+  "project03": "fe861087398b841b2a0912f7c4fca6f9d81eb2b29ac115843e3861f0877f2ae0",
+  "project04": "b1b1f3dc67d81dc726c5e111a7dfb7cec605292b9f29cccf52ac2a97d1694c34",
+  "project05": "59c42cbf9f4ea8261409adf66d795f8a49860105d412743a9fac0c9734f53eda",
+  "project06": "2af43ca03cb0f8b8df4ef8d9031f095b5464ee480287f9a3a1fc33117869063c",
+  "project07": "3adc17b40b173594c41ba69204541bd6682fe2381381244f4aee13c0aac5335c",
+  "project08": "6d16cd04233f7c5997a9ee4bc6d266d54b5ce2e4935a66790c4a1acd25b11e5a",
+  "project09": "9f014e7e5a87b13a7614875963eccda41f103af4e378a3720b5c3fbc9e534353",
+  "project10": "8ba4f24b8da80391686c33af9b8538b01d20f6fcab1a3575212e92f398f7a8e7"
+ },
+ "notes": [],
+ "pairs": [
+  "M-Twin"
+ ],
+ "passed": true,
+ "plan": {
+  "exit": 0,
+  "seconds": 0.6,
+  "stderr": "",
+  "stdout": ""
+ },
+ "program_sha256": "86236d47c74bca669567d2c663765aa9597a832651444221c8913a31e961fdc4",
+ "python_of_this_script": "3.15.2",
+ "report_sha256": "1954a03cfb41a5b4538e8b3abf5bb8242099723236409c000ea1fe68ab59aa25",
+ "request_sha256": "d42366d47e89ba87880f569fd9772853a89b0169f3d706b3ef11df36c74168eb",
+ "stages": [
+  {
+   "execution": "ok",
+   "fixture_id": "M",
+   "input_sha256": "a57f3138a8b629f232350520482e23a793c7a1350c7801d9568e9c32160b3216",
+   "output_sha256": "36d4df7eedf32f3be876a5a89173b60f78417dc2726e58fab8ed4b1d1df5d590",
+   "publication": "accepted",
+   "run_id": "77bff73caa3612e8d7e18c6ba3ca8ec2",
+   "schedule": "completed",
+   "stage_id": "P01.count",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "M",
+   "input_sha256": "fed7e9c673acf18e0741703946b5ff2be2af043fa3c15e71276a34a6fb2e4609",
+   "output_sha256": "c7ddab7cfbed3cb9720e0bf47530f5ef3c124cc91c6b20f8e98a19efe167c926",
+   "publication": "accepted",
+   "run_id": "3041155f03b734e6b42e39d75dada204",
+   "schedule": "completed",
+   "stage_id": "P02.fit-rows",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "M",
+   "input_sha256": "a7a1e41f8a6850cf54facfb82ab17ce42ed4951de2fc6ae6c534a92c1f4fa0e7",
+   "output_sha256": "d2ee47b3b16e19bc132f33738aba70b4004a7c8c29317b899f115c4a7e5a7bf6",
+   "publication": "accepted",
+   "run_id": "3593a78302fa6d7dabedb192ce514a3b",
+   "schedule": "completed",
+   "stage_id": "P02.skeleton",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "M",
+   "input_sha256": "eb6818f0ef9ae4b3fa0961a3f1afeb511026b06e4836fee090b4ddf058ca942c",
+   "output_sha256": "54dcf6df9080ab7197055326993b1fef383394c42d13d35321c53999eefd1831",
+   "publication": "accepted",
+   "run_id": "6d47c2deaee83aed90b4827d46cc0b04",
+   "schedule": "completed",
+   "stage_id": "P03.merge",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "M",
+   "input_sha256": "d4781401777b01c679134e050a5f5889de76a9fc74b9a56ab4ff541782651916",
+   "output_sha256": "11b35c60a154c612fbe9145769d090881d17ec5e042e8378171d1be82acf5aa1",
+   "publication": "accepted",
+   "run_id": "ebb3ab9861a29419a92453a0faa2339b",
+   "schedule": "completed",
+   "stage_id": "P04.row1",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "M",
+   "input_sha256": "89f7994ed0d8c6e02fa7efde9fb8dfbe63b7e209e4ef83863360024bf120263e",
+   "output_sha256": "48f9fd043cf3339fe3d2844c67c08a8b8fa83fc63dfa9aa0392dd75e0f9d9c3c",
+   "publication": "accepted",
+   "run_id": "1117967ddc76ec934f32662bb945b2e9",
+   "schedule": "completed",
+   "stage_id": "P05.census",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "M",
+   "input_sha256": "e574ec0ac752b58475f1bd7ef8128c3254112eb175fcc42e72822866a816b6db",
+   "output_sha256": "f44efa1fed00eea280d464ab7873f3e9d6608edb932ac2f60a02526e2c45c254",
+   "publication": "accepted",
+   "run_id": "a2b46bf2f75bcd691d738988743d969e",
+   "schedule": "completed",
+   "stage_id": "P05.trajectory",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "M",
+   "input_sha256": "b5fbf4f6db4be658c8db2eb4d4b022e5c75bc01d9419bacde16d5c90a9c2f821",
+   "output_sha256": "5a4a8261696233fabf09f9595030186bcf6cb49184bfadd5b07f4e9bd0c486e4",
+   "publication": "accepted",
+   "run_id": "e3e3d7bd2e0ff46df32288a62cc42b0b",
+   "schedule": "completed",
+   "stage_id": "P06.arithmetic",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "M",
+   "input_sha256": "8f40b5ceaa830e1aa02c97a24cd84e13bf93c2455a6a19c99cfe73c76635ab77",
+   "output_sha256": "6a2c5af45e7077c97176ca28d463ccb2b00edf83e1055a66627ef12b15e8ac1d",
+   "publication": "accepted",
+   "run_id": "c0614af99a90c92ff9fd7a3880981dad",
+   "schedule": "completed",
+   "stage_id": "P07.journey",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "M",
+   "input_sha256": "4fcdbc7ed1ffeb6a5b58be7659d18dcf6fae8e21fcda34191d6cccc518141b53",
+   "output_sha256": "03eb25d9af0f870dd540187bcf9f3173c5227cb9cefc2e14d20c9edb454c8969",
+   "publication": "accepted",
+   "run_id": "efd409c35736190aefddd68097cc3b8d",
+   "schedule": "completed",
+   "stage_id": "P08.catalogue",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "M",
+   "input_sha256": "91e7345f35b5a4907dbdc44c05a0ed49adcc9f5409f440366881e25e1dab55ed",
+   "output_sha256": "2b4fa49d56bea1b5b6625cef29a5a8fbc30f466b14c5d5d51c8d38e804cb7fc3",
+   "publication": "accepted",
+   "run_id": "ec3963d5609de22be267619746c738cd",
+   "schedule": "completed",
+   "stage_id": "P08.outcome",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "M",
+   "input_sha256": "6d37f63d45007c6add03a8971cd0048e614f4ad3d65183390de7920d05a7da6b",
+   "output_sha256": "eb75b2e7b8a1448d74ec2da0861c8438dbe8c9fecea171dc33adb421cef9be98",
+   "publication": "accepted",
+   "run_id": "0a12333dacd8a47ee1bdf57e904f2f77",
+   "schedule": "completed",
+   "stage_id": "P09.correspond",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "M",
+   "input_sha256": "08f764db11a6ecefd5847fb4c70d71f98dd75ceab9c5e71747b847617ba3fd4e",
+   "output_sha256": "fbab54d259aeec423bb3756f85d8c27ce209ae278b07fda748efea75d1ddc351",
+   "publication": "accepted",
+   "run_id": "03414192233aec1b3f0e9a52a35967e1",
+   "schedule": "completed",
+   "stage_id": "P09.project",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "M-Twin",
+   "input_sha256": "8c6cc4935dc082c6563573136bd8a06e76854746a24d91a93ec4576abe103a65",
+   "output_sha256": "851f79e484db79425e0ffdf58c69ef0a2be3e0d41afd65182b5d83c21fa5e9df",
+   "publication": "accepted",
+   "run_id": "8ae19fb8edff017c17e1a0784aa9bd48",
+   "schedule": "completed",
+   "stage_id": "P09.losses",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "M-Twin",
+   "input_sha256": "3f76d32bbb7f4cac341382cba0882c0e09a9daa0a9173b124bd1ac483899748d",
+   "output_sha256": "612e7e3ed699d06f74d963067ab5a7aa01bd87e5810da26e0e07316c6a6988bb",
+   "publication": "accepted",
+   "run_id": "739dcdeb97b98ce73d324aaccfa18537",
+   "schedule": "completed",
+   "stage_id": "P09.project",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "Twin",
+   "input_sha256": "1b18f392520004454715ca1430e27fa671d79581b5d3b9349839b19836dea097",
+   "output_sha256": "00ed88a8282a9a352441319ec753647381e302e828f7e968337549f9e44cdc89",
+   "publication": "accepted",
+   "run_id": "9094e8931e89aa967da727bd7b1a06f3",
+   "schedule": "completed",
+   "stage_id": "P02.fit-rows",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "Twin",
+   "input_sha256": "482695655d77736866b39425184cbbb731311886552b78f261b7f1ac7c24eae6",
+   "output_sha256": "a7ad0dd9ff7793d6caa22091b4ce7a634cd5dc220ea052fbd692296dd50a618c",
+   "publication": "accepted",
+   "run_id": "4a405d7874d2bb2108d506f02b0aecaa",
+   "schedule": "completed",
+   "stage_id": "P02.skeleton",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "Twin",
+   "input_sha256": "6479116996e7ef02b6e57ddc15bdbdfdec7a50687690f1d6b0e9f512414a146b",
+   "output_sha256": "9398dba34b5aee7f2cb4765490279962a10c5328cdbf57979df92e43065a1aac",
+   "publication": "accepted",
+   "run_id": "761b49b9b143b0d067b1c7ec9858b702",
+   "schedule": "completed",
+   "stage_id": "P03.merge",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "Twin",
+   "input_sha256": "e36e89c89b8d980a16563b5c5b6c35e5a76b620e68a81f6ca7d3552f1237bbe0",
+   "output_sha256": "e8bf5379bfb3bedf6e6c0376a10ef8063bb3f9a1347f7be08c9386bfafad3a82",
+   "publication": "accepted",
+   "run_id": "a8deb9c5d9cdb4e9530170955afba60f",
+   "schedule": "completed",
+   "stage_id": "P04.row1",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "Twin",
+   "input_sha256": "9d4b4e33590cdf254611f32fda293398bd9c74003188fb477a5b6739c5c4a240",
+   "output_sha256": "1f408f97cea3dd3cb6263485723f46d4fa8c02e63aea140a7a7afb10b7b2e0ef",
+   "publication": "accepted",
+   "run_id": "db48b64b7fac7b3a009211dcb0dd430f",
+   "schedule": "completed",
+   "stage_id": "P05.trajectory",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "Twin",
+   "input_sha256": "0ffc088ee053d5415945162400a5d8dcef0579250b9f1ee1f8456e1ed9bc53bb",
+   "output_sha256": "36f28b10c826fb760eb1cb07978f88b4c045ac949d304e548fb41a43671f59b2",
+   "publication": "accepted",
+   "run_id": "8caf735bef819f0d1f298c29738ca279",
+   "schedule": "completed",
+   "stage_id": "P06.arithmetic",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "Twin",
+   "input_sha256": "dabc3e6523a578c236289edd6f148a6e61a324a9bceaae22b7b7a3fdfad53cde",
+   "output_sha256": "74c3079f9badc2c65db3c3106733f9d54502bf0d2ff6b037dd5c09012103431d",
+   "publication": "accepted",
+   "run_id": "c3876cbf82b2b9dd5b66a8e51b25c481",
+   "schedule": "completed",
+   "stage_id": "P07.journey",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "Twin",
+   "input_sha256": "044b80e2ea78ab99c7eec148704e12b05a515866e6681c6336f69d389b4f8967",
+   "output_sha256": "2530fb6b191b6c227e865162c9d1fc05c07670ec5c5932ee1776aaf7ba745f3e",
+   "publication": "accepted",
+   "run_id": "d5610d41c91d7c91b84bc021f7e5affb",
+   "schedule": "completed",
+   "stage_id": "P08.outcome",
+   "type": "Stage"
+  },
+  {
+   "execution": "ok",
+   "fixture_id": "Twin",
+   "input_sha256": "32b183cad6f473efaa485d836e9fe7ae9fb172110207f13fe2dab5524d2cac82",
+   "output_sha256": "a079b24c95ec11e24d15d1ea77667b402b8abbfdfd35a1b1b5031868a4a93dc2",
+   "publication": "accepted",
+   "run_id": "1821e1988d6351596a8155e476e03c31",
+   "schedule": "completed",
+   "stage_id": "P09.project",
+   "type": "Stage"
+  }
+ ],
+ "status": {
+  "blocked": 0,
+  "completed": 24,
+  "failed": 0,
+  "not_run": 0,
+  "routing_error": 0,
+  "status": "complete",
+  "status_id": "machine",
+  "type": "MachineStatus"
+ },
+ "system": "Windows-11-10.0.26300-SP0",
+ "utc": "2027-01-01T10:18:42Z"
+}

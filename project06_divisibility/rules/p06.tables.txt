@@ -1,0 +1,83 @@
+# PROJECT-06 tables. README §G.5.6. Candidate of Assignments 77 and 78.
+# The result also repeats `integers`: §G.6 I-14 needs "n equal", and no other
+# result row says which value and role an integer_id has.
+# PairCheck.product_integer_id and is_coprime_pair_of_product depend on another
+# table, so the rules call them optional and P06.V5 checks when they appear.
+ruleset p06 1.0.0 project06.io 1.0.0
+component P06
+command arithmetic ArithmeticRequest ArithmeticResult
+
+table Integer P06.T.Integer one row = one positive integer and its role
+  integer_id | ID | - | R | PK
+  value | POS | - | R
+  role | ENUM(terminal-count,cycle-count,row-units,other) | - | R
+table RowPair P06.T.RowPair one row = one requested pair of integers
+  pair_id | ID | - | R | PK
+  m_id | ID | - | R
+  n_id | ID | - | R
+table Divisor P06.T.Divisor one row = one divisor of one integer
+  integer_id | ID | - | R | PK
+  d | POS | - | R | PK
+table PrimePower P06.T.PrimePower one row = one prime of one integer
+  integer_id | ID | - | R | PK
+  p | POS | - | R | PK
+  exponent | POS | - | R
+table Class P06.T.Class one row = the class and counts of one integer
+  integer_id | ID | - | R | PK
+  class | ENUM(unit,prime,composite) | - | R
+  tau | POS | - | R
+  omega | NAT | - | R
+  B | POS | - | R
+  squarefree | BOOL | - | R
+table FactorPair P06.T.FactorPair one row = one ordered factor pair
+  integer_id | ID | - | R | PK
+  a | POS | - | R | PK
+  b | POS | - | R
+table CoprimePair P06.T.CoprimePair one row = one ordered coprime factor pair
+  integer_id | ID | - | R | PK
+  a | POS | - | R | PK
+  b | POS | - | R
+table SquareFactor P06.T.SquareFactor one row = one (d, u, v) with d*d*u*v the value
+  integer_id | ID | - | R | PK
+  d | POS | - | R | PK
+  u | POS | - | R | PK
+  v | POS | - | R
+table AffineStructure P06.T.AffineStructure one row = J equal transitions of c columns
+  integer_id | ID | - | R | PK
+  J | POS | transition | R | PK
+  c | POS | - | R
+table PairCheck P06.T.PairCheck one row = the answer for one requested pair
+  pair_id | ID | - | R | PK
+  m_id | ID | - | R
+  n_id | ID | - | R
+  coprime | BOOL | - | R
+  product | POS | - | R
+  product_integer_id | ID | - | O
+  is_coprime_pair_of_product | BOOL | - | O
+
+fk RowPair.m_id -> Integer
+fk RowPair.n_id -> Integer
+fk Divisor.integer_id -> Integer
+fk PrimePower.integer_id -> Integer
+fk Class.integer_id -> Integer
+fk FactorPair.integer_id -> Integer
+fk CoprimePair.integer_id -> Integer
+fk SquareFactor.integer_id -> Integer
+fk AffineStructure.integer_id -> Integer
+fk PairCheck.m_id -> Integer
+fk PairCheck.n_id -> Integer
+fk PairCheck.product_integer_id -> Integer optional
+
+bundle ArithmeticRequest
+  integers | Integer | R | 1..
+  pairs | RowPair | O | 0..
+bundle ArithmeticResult
+  integers | Integer | R | 1..
+  divisors | Divisor | R | 1..
+  prime_powers | PrimePower | R | 0..
+  classes | Class | R | 1..
+  factor_pairs | FactorPair | R | 1..
+  coprime_pairs | CoprimePair | R | 1..
+  square_factors | SquareFactor | R | 1..
+  affine_structures | AffineStructure | R | 1..
+  pair_checks | PairCheck | O | 0..

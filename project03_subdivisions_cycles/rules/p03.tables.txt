@@ -1,0 +1,65 @@
+# PROJECT-03 tables. README §G.5.3. Candidate of Assignments 77 and 78.
+# §G.5.3 names no key for the one-row tables Period, M2, CycleCheck, and Union.
+# The key is their first column, and the bundle allows one row. No column is added.
+ruleset p03 1.0.0 project03.io 1.0.0
+component P03
+command merge MergeRequest MergeResult
+
+table Lattice P02.T.Lattice one row = one input lattice
+  lattice_id | ID | - | R | PK
+  width | RAT nonneg nonzero | u | R
+  offset | RAT nonneg | u | R
+table M1 P03.T.M1 one row = the coarsest common subdivision
+  lattice_id | ID | - | R | PK
+  width | RAT nonneg nonzero | u | R
+  offset | RAT nonneg | u | R
+table Period P03.T.Period one row = the common period of the two widths
+  lcm | WIDTH | u | R | PK
+table M2 P03.T.M2 one row = the common cycle, or that there is none
+  status | ENUM(exists,no-common-cycle) | - | R | PK
+  base | TIME | u | C
+  period | WIDTH | u | C
+  cycle_units | POS | cols1 | C
+  reason | TEXT | - | C
+table RowUnits P03.T.RowUnits one row = one input width in Row 1 columns
+  lattice | ENUM(a,b) | - | R | PK
+  units | POS | cols1 | R
+table Identity P03.T.Identity one row = one product or coprimality identity
+  identity | ENUM(width-product,m1-product,coprime-units,cycle-units) | - | R | PK
+  applicable | BOOL | - | R
+  holds | BOOL | - | C
+table CycleCheck P03.T.CycleCheck one row = one requested cycle start
+  cycle_start | TIME | u | R | PK
+  on_a | BOOL | - | R
+  on_b | BOOL | - | R
+  status | ENUM(shared,not-shared) | - | R
+table Union P03.T.Union one row = the boundary union over one cycle
+  start | TIME | u | R | PK
+  chain_id | ID | - | R
+  uniform | BOOL | - | R
+table Chain P01.T.Chain one row = one segmented chain
+  chain_id | ID | - | R | PK
+  n | POS | cols1 | R
+  cuts | LIST(NAT) increasing | cols1 | R
+
+fk Union.chain_id -> Chain
+when M2.base,period,cycle_units : status = exists
+when M2.reason : status = no-common-cycle
+when Identity.holds : applicable = true
+relation Lattice : offset lt width
+relation M1 : offset lt width
+
+bundle MergeRequest
+  lattices | Lattice | R | 2..2
+  lattice_a | ID | - | R
+  lattice_b | ID | - | R
+  cycle_start | TIME | u | O
+bundle MergeResult
+  m1 | M1 | R | 1..1
+  period | Period | R | 1..1
+  m2 | M2 | R | 1..1
+  row_units | RowUnits | R | 2..2
+  identities | Identity | R | 4..4
+  union | Union | O | 1..1
+  chains | Chain | O | 1..1
+  cycle_check | CycleCheck | O | 1..1

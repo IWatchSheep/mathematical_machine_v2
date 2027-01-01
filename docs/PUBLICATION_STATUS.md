@@ -24,7 +24,9 @@ Assignment 56 published the last two commits on 2026-12-28 with one normal push.
 
 The checkpoint "PROJECT-10 with PROJECT-01" was prepared on 2026-12-31: [`PROJECT_10_WITH_PROJECT_01.md`](PROJECT_10_WITH_PROJECT_01.md).
 
-PROJECT-10 is not complete, and PROJECT-02 through PROJECT-09 are not started.
+That checkpoint was published on 2027-01-01 as commit `9a660fea1c627eb8403b9cc99a68aa26ce2bc0ce`.
+
+PROJECT-10 is not complete. PROJECT-02 through PROJECT-09 and the full machine exist as unaccepted, unpublished candidates: [`CANDIDATE_79.md`](CANDIDATE_79.md).
 
 ## Records that keep their original wording
 

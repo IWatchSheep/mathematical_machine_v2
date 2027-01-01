@@ -1,0 +1,198 @@
+# PROJECT-09 tables. README §G.5.9. Candidate of Assignments 77 and 78.
+# A producer's table that needs the fixture in its key is named Fixture...; its
+# columns are the producer's, unchanged, after the fixture_id.
+# FixtureReading.composition is the fixture's supplied terminal composition.
+# Additions of this design, each explained in design/REQUIREMENTS.md:
+# Projection.equals_row1, Loss.differs, Witness.not_compared, and `readings` in the two results.
+ruleset p09 1.0.0 project09.io 1.0.0
+component P09
+command project ProjectRequest ProjectResult
+command correspond CorrespondRequest CorrespondResult
+command losses LossesRequest LossesResult
+
+table FixtureReading P09.T.FixtureReading one row = one fixture to be read
+  fixture_id | ID | - | R | PK
+  composition | LIST(POS) nonempty | cols1 | R
+table FixtureEpisode P07.T.Episode one row = the completed episode of one fixture
+  fixture_id | ID | - | R | PK
+  episode_id | ID | - | R | PK
+  n2 | POS | cols1 | R
+  n3 | POS | cols1 | R
+  n1 | POS | cols1 | R
+  skeleton_chain_id | ID | - | R
+table FixtureChain P01.T.Chain one row = one chain of one fixture
+  fixture_id | ID | - | R | PK
+  chain_id | ID | - | R | PK
+  n | POS | cols1 | R
+  cuts | LIST(NAT) increasing | cols1 | R
+table FixturePhase P07.T.Phase one row = one step of one fixture on Row 1
+  fixture_id | ID | - | R | PK
+  step | POS | step | R | PK
+  phase | ENUM(A,B) | - | R
+  start_abs | INT | abs1 | R
+  end_abs | INT | abs1 | R
+table FixtureUnion P03.T.Union one row = the boundary union of one fixture
+  fixture_id | ID | - | R | PK
+  start | TIME | u | R | PK
+  chain_id | ID | - | R
+  uniform | BOOL | - | R
+table FixtureSound P02.T.Sound one row = one sound of one fixture
+  fixture_id | ID | - | R | PK
+  row_id | ID | - | R | PK
+  group_index | NAT | - | R | PK
+  sound_index | NAT | - | R | PK
+  start | TIME | u | R
+  end | TIME | u | R
+  attribute | TEXT | - | O
+table FixtureRow1 P04.T.Row1 one row = Row 1 of one fixture
+  fixture_id | ID | - | R | PK
+  row1_id | ID | - | R | PK
+  fit_mode | ENUM(G,S) | - | R
+  start_abs | INT | abs1 | R
+  column_count | POS | cols1 | R
+  width | RAT nonneg nonzero | u | R
+  offset | RAT nonneg | u | R
+table FixtureJourney P07.T.Journey one row = the journey of one fixture
+  fixture_id | ID | - | R | PK
+  journey_id | ID | - | R | PK
+  status | ENUM(main-journey,not-first-arrival,not-arrived) | - | R
+table FixtureState P07.T.State one row = one story state of one fixture
+  fixture_id | ID | - | R | PK
+  state | ID | - | R | PK
+table FixtureEdge P07.T.Edge one row = one allowed step of one fixture
+  fixture_id | ID | - | R | PK
+  from_state | ID | - | R | PK
+  to_state | ID | - | R | PK
+table FixtureGoal P07.T.Goal one row = one goal state of one fixture
+  fixture_id | ID | - | R | PK
+  state | ID | - | R | PK
+table FixtureOutcome P08.T.Outcome one row = the outcome of one fixture
+  fixture_id | ID | - | R | PK
+  evaluation | ENUM(evaluated,not-evaluated) | - | R | PK
+  outcome | ENUM(incomplete,success,disappointment) | - | C
+  shape | ENUM(affine,convex,concave,mixed) | - | O
+table Count P01.T.CountResult one row = the partition counts of one n
+  n | POS | - | R | PK
+  partitions | POS | - | R
+  equal_partitions | POS | - | R
+table CensusRow P05.T.CensusRow one row = the number of polygon structures of one class
+  n | POS | cols1 | R | PK
+  class | ENUM(affine,convex,concave,mixed) | - | R | PK
+  count | NAT | - | R
+table Integer P06.T.Integer one row = one positive integer and its role
+  integer_id | ID | - | R | PK
+  value | POS | - | R
+  role | ENUM(terminal-count,cycle-count,row-units,other) | - | R
+table Class P06.T.Class one row = the class and counts of one integer
+  integer_id | ID | - | R | PK
+  class | ENUM(unit,prime,composite) | - | R
+  tau | POS | - | R
+  omega | NAT | - | R
+  B | POS | - | R
+  squarefree | BOOL | - | R
+table CoprimePair P06.T.CoprimePair one row = one ordered coprime factor pair
+  integer_id | ID | - | R | PK
+  a | POS | - | R | PK
+  b | POS | - | R
+table FactorPair P06.T.FactorPair one row = one ordered factor pair
+  integer_id | ID | - | R | PK
+  a | POS | - | R | PK
+  b | POS | - | R
+table SquareFactor P06.T.SquareFactor one row = one (d, u, v) with d*d*u*v the value
+  integer_id | ID | - | R | PK
+  d | POS | - | R | PK
+  u | POS | - | R | PK
+  v | POS | - | R
+table Projection P09.T.Projection one row = one reading of one fixture as a chain
+  fixture_id | ID | - | R | PK
+  reading | ENUM(row1-columns,arithmetic,story-steps,boundary-union) | - | R | PK
+  chain_id | ID | - | R
+  unit | ENUM(cols1,unit(n),step) | - | R
+  equals_row1 | BOOL | - | R
+table Chain P01.T.Chain one row = one projected chain, in the unit of its projection
+  chain_id | ID | - | R | PK
+  n | POS | - | R
+  cuts | LIST(NAT) increasing | - | R
+table Witness P09.T.Witness one row = two fixtures compared
+  witness_id | ID | - | R | PK
+  fixture_a | ID | - | R
+  fixture_b | ID | - | R
+  same_skeleton | BOOL | - | R
+  differs_in | LIST(ID) unique | - | R
+  not_compared | LIST(ID) unique | - | R
+table Correspondence P09.T.Correspondence one row = one counted correspondence
+  name | ENUM(cuts-compositions,equal-divisors,affine-divisors,coprime-subsets,factor-square) | - | R | PK
+  n | POS | - | R | PK
+  left_count | NAT | - | R
+  right_count | NAT | - | R
+  method | TEXT | - | R
+  holds | BOOL | - | R
+table Loss P09.T.Loss one row = one property of one pair of fixtures
+  fixture_pair | ID | - | R | PK
+  property | ENUM(n,block-order,block-lengths,equality,cuts,w1,durations,sound-attributes,heights,offsets,fit-mode,states,graph,goal,valence) | - | R | PK
+  differs | BOOL | - | R
+  status | ENUM(preserved,forgotten) | - | R
+
+fk FixtureEpisode.fixture_id -> FixtureReading
+fk FixtureEpisode.fixture_id,skeleton_chain_id -> FixtureChain
+fk FixtureChain.fixture_id -> FixtureReading
+fk FixturePhase.fixture_id -> FixtureReading
+fk FixtureUnion.fixture_id,chain_id -> FixtureChain
+fk FixtureSound.fixture_id -> FixtureReading
+fk FixtureRow1.fixture_id -> FixtureReading
+fk FixtureJourney.fixture_id -> FixtureReading
+fk FixtureState.fixture_id -> FixtureReading
+fk FixtureEdge.fixture_id -> FixtureReading
+fk FixtureEdge.fixture_id,from_state -> FixtureState
+fk FixtureEdge.fixture_id,to_state -> FixtureState
+fk FixtureGoal.fixture_id,state -> FixtureState
+fk FixtureOutcome.fixture_id -> FixtureReading
+fk Class.integer_id -> Integer
+fk CoprimePair.integer_id -> Integer
+fk FactorPair.integer_id -> Integer
+fk SquareFactor.integer_id -> Integer
+fk Projection.fixture_id -> FixtureReading
+fk Projection.chain_id -> Chain
+fk Witness.fixture_a -> FixtureReading
+fk Witness.fixture_b -> FixtureReading
+when FixtureOutcome.outcome : evaluation = evaluated
+relation FixtureSound : start lt end
+relation FixtureRow1 : offset lt width
+
+bundle ProjectRequest
+  readings | FixtureReading | R | 1..
+  episodes | FixtureEpisode | R | 1..
+  chains | FixtureChain | R | 1..
+  phases | FixturePhase | R | 2..
+  unions | FixtureUnion | O | 0..
+bundle ProjectResult
+  readings | FixtureReading | R | 1..
+  projections | Projection | R | 3..
+  chains | Chain | R | 3..
+  witnesses | Witness | R | 0..
+bundle CorrespondRequest
+  n | POS | - | R
+  counts | Count | R | 1..1
+  census | CensusRow | R | 4..4
+  integers | Integer | R | 1..
+  classes | Class | R | 1..
+  coprime_pairs | CoprimePair | R | 1..
+  factor_pairs | FactorPair | R | 1..
+  square_factors | SquareFactor | R | 1..
+bundle CorrespondResult
+  correspondences | Correspondence | R | 5..5
+bundle LossesRequest
+  readings | FixtureReading | R | 2..2
+  episodes | FixtureEpisode | R | 2..2
+  chains | FixtureChain | R | 2..2
+  phases | FixturePhase | R | 4..
+  sounds | FixtureSound | R | 2..
+  row1 | FixtureRow1 | R | 2..2
+  journeys | FixtureJourney | R | 2..2
+  states | FixtureState | R | 2..
+  edges | FixtureEdge | R | 0..
+  goals | FixtureGoal | R | 2..
+  outcomes | FixtureOutcome | R | 2..2
+bundle LossesResult
+  readings | FixtureReading | R | 2..2
+  losses | Loss | R | 15..15
