@@ -1,6 +1,6 @@
 # machine_component — interface
 
-**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** Interface version 1.0.0. Shared infrastructure of PROJECT-02 to PROJECT-10, not a mathematical project (README §F.2.3).
+**Status: version 1.0.0, shared source of the nine components that the Author accepted on 2027-01-01:** [`docs/ACCEPTANCE_82.md`](../docs/ACCEPTANCE_82.md). Interface version 1.0.0. Shared infrastructure of PROJECT-02 to PROJECT-10, not a mathematical project (README §F.2.3).
 
 It exists so that the eight new programs do not each carry their own copy of the same request handling.
 

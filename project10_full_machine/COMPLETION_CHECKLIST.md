@@ -1,6 +1,6 @@
 # The full machine — completion checklist
 
-**Status: version 1.0.0, provisional. Not accepted, not published.** ChatGPT recommended technical acceptance in its review of Assignment 80, on the condition that the corrected evidence of Assignment 81 passes its last check. The Author's decision is open. It continues [`../project10_integration/COMPLETION_CHECKLIST.md`](../project10_integration/COMPLETION_CHECKLIST.md), which describes the accepted coordinator with PROJECT-01 and is not changed.
+**Status: version 1.0.0, accepted by the Author on 2027-01-01 after ChatGPT's review of Assignment 81:** [`docs/ACCEPTANCE_82.md`](../docs/ACCEPTANCE_82.md). README §F.8 is not met; the formal checkpoints are open. It continues [`../project10_integration/COMPLETION_CHECKLIST.md`](../project10_integration/COMPLETION_CHECKLIST.md), which describes the accepted coordinator with PROJECT-01 and is not changed.
 
 | State | Meaning |
 |---|---|
@@ -13,7 +13,7 @@
 
 | Requirement | State |
 |---|---|
-| Dependencies 01–09 accepted | **open**: only PROJECT-01 is |
+| Dependencies 01–09 accepted | **done** on 2027-01-01 |
 | Inspectable result with assumptions and limitations | **native** |
 | Component contracts still hold | **native**: each component checks its own P0x.V before it answers, and the machine checks X.V1 to X.V4 |
 | Input provenance retained | **native**: every row that came over an edge names its run, document, and key |
@@ -21,19 +21,19 @@
 | 4/3 merger · offset failure · prime total with a non-affine ending · staircase refinement · outcome and shape independence | **native**: fixture `Other` · N-1 · N-8 · group `shape` of the direct runs · E2, E3 |
 | Expected results derived by hand | **done**: `master_example/expected.py`, the `EXPECTED_RESULTS.md` files |
 | Interface, limits, regression | **done** |
-| Source and evidence reviewed; the Author accepts | **open** |
+| Source and evidence reviewed; the Author accepts | **done** for this component on 2027-01-01. The complete machine: **open** |
 
 ## 2. §F.2.6, separate programs
 
 | Item | State |
 |---|---|
-| E-A.1, E-A.4 one program and manifest per project | **native**, provisional. PROJECT-01 is the accepted release, unchanged |
+| E-A.1, E-A.4 one program and manifest per project | **native**, accepted. PROJECT-01 is the earlier accepted release, unchanged |
 | E-A.3 an accepted version is never overwritten | **done**: each version is in a folder of its own, and the recipe refuses an existing one |
-| E-A.5 two backups of every accepted program | **open**: nothing here is accepted. Amendment AM-78-13 allows one device instead of two |
+| E-A.5 two backups of every accepted program | one device by amendment AM-78-13: the folder `MMV2-20270101-RELEASE80` has these programs, and a new folder is made before the publication |
 | E-B.1 to E-B.3 own process, fresh folder, output checked | **native** |
 | E-B.4 failures are recorded as failures | **stand-in** for each execution status; **native** for a refused and for a missing or changed program |
 | E-C exit 0, 1, 2 | **native**, components and machine |
-| E-D.1 to E-D.6, with the producer header | **native**. Version 1.0.0 is provisional, not an accepted release |
+| E-D.1 to E-D.6, with the producer header | **native**. Version 1.0.0 is accepted |
 | E-E call manifest and pins | **native**: changed byte, changed manifest, added file, missing file, and missing program were refused |
 | E-F.2 fault tests | **done** |
 
@@ -54,7 +54,7 @@ I-01 to I-15 and I-17 to I-21 are **native**, each with the seven checks. I-16, 
 
 ## 5. §F.6, the checkpoints
 
-The values of A to F pass natively, and every earlier suite was run again: [`../docs/CHECKPOINTS_80.md`](../docs/CHECKPOINTS_80.md). The plan for the formal ones, which wait for publication, is in [`../docs/VERIFICATION_81.md`](../docs/VERIFICATION_81.md). The values here are **not formal checkpoints**: rule 1 wants accepted and published components first, and rule 2 an independent review.
+The values of A to F pass natively, and every earlier suite was run again: [`../docs/CHECKPOINTS_80.md`](../docs/CHECKPOINTS_80.md). The plan for the formal ones, which wait for publication, is in [`../docs/VERIFICATION_81.md`](../docs/VERIFICATION_81.md). The values here are **not formal checkpoints**: they ran before the acceptance and the publication. By the approved amendment AM-80-01 the formal ones run after both, in order, and get one review together.
 
 | Checkpoint | Values | Negative examples |
 |---|---|---|
@@ -67,7 +67,7 @@ The values of A to F pass natively, and every earlier suite was run again: [`../
 
 ## 6. §F.8
 
-Each gate with its evidence is in [`../docs/VERIFICATION_81.md`](../docs/VERIFICATION_81.md). Criteria 1, 1a, 2, 3, 4, and 5 are **open**.
+Each gate with its evidence is in [`../docs/ACCEPTANCE_82.md`](../docs/ACCEPTANCE_82.md) section 4. §F.8 is **not met**.
 
 ## 7. Earlier observations
 

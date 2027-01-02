@@ -1,6 +1,6 @@
 # PROJECT-04 interface
 
-**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** Interface version 1.0.0, schema `project04.io` 1.0.0.
+**Status: version 1.0.0, accepted by the Author on 2027-01-01 after ChatGPT's review of Assignment 81:** [`docs/ACCEPTANCE_82.md`](../docs/ACCEPTANCE_82.md). README §F.8 is not met; the formal checkpoints are open. Interface version 1.0.0, schema `project04.io` 1.0.0.
 
 ## Python
 

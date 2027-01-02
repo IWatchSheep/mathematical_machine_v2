@@ -1,11 +1,11 @@
 # PROJECT-08 completion record — Goals, outcomes and catalogue logic
 
-**Status: version 1.0.0, provisional. Not accepted, not published.** ChatGPT recommended technical acceptance in its review of Assignment 80, on the condition that the corrected evidence of Assignment 81 passes its last check. The Author's decision is open. This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
+**Status: version 1.0.0, accepted by the Author on 2027-01-01 after ChatGPT's review of Assignment 81:** [`docs/ACCEPTANCE_82.md`](../docs/ACCEPTANCE_82.md). README §F.8 is not met; the formal checkpoints are open. This record describes the accepted version.
 
 ## 1. Identity
 
 - Project id: PROJECT-08
-- Interface version and artifact version: 1.0.0, provisional. Schema `project08.io` 1.0.0
+- Interface version and artifact version: 1.0.0. Schema `project08.io` 1.0.0
 - Component directory: `project08_outcomes_logic/`
 - Date of this record: 2027-01-01
 
@@ -21,7 +21,7 @@
 ## 3. Design
 
 - Five documents in [`design/`](design/). They were written in the same assignment as the code; the code was not started from an approved design. The Author allowed this for Assignments 77 to 79
-- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79, and approved Assignment 81. A separate approval of this design: **none yet**
+- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79, approved Assignment 81, and then accepted the component. The Author gave no separate approval of this design and accepted the reviewed component as a whole
 - Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 80, in the review archive
 - Expected results: from README §F.5, §G.7, §G.8 and by hand. None was taken from the program
 
@@ -38,7 +38,7 @@
 - Independent oracle: described in [`design/EXPECTED_RESULTS.md`](design/EXPECTED_RESULTS.md)
 - Mutation test of `core.py`, `component.py`, `verify.py`: 180 changed programs were noticed, 0 were not. Each of those is judged in `review/MUTATION_JUDGEMENT_78.md`, `_79.md`, and `_80.md`, which are in the review archive and not in the repository
 - Failures kept in the record: `review/FAULTS_77.txt` to `review/FAULTS_80.txt` of the review archive
-- ChatGPT ran the 1,511 tests of version 1.0.0, as it stood in Assignment 80, twice on Linux: 1,506 passed, 5 skipped, none failed, with the fingerprints of Windows. After the correction of the evidence checker in Assignment 81 this is to be repeated. A second Windows computer: not run
+- ChatGPT ran the 1,511 tests of version 1.0.0, as it stood in Assignment 80, twice on Linux: 1,506 passed, 5 skipped, none failed, with the fingerprints of Windows. After the correction of the evidence checker in Assignment 81 it ran the 1,516 tests twice: 1,511 passed, 5 skipped, none failed, again with the fingerprints of Windows. A second Windows computer: not run
 
 ## 6. Program
 
@@ -73,6 +73,6 @@ Read from [`../docs/EVIDENCE_LINKS_81.csv`](../docs/EVIDENCE_LINKS_81.csv). "Cod
 
 - None beyond the 1 MiB document.
 - Dependencies: none; `machine_component` 1.0.0; the accepted exchange, runner, and sorter
-- Independent review: ChatGPT recommends technical acceptance of this component in its review of Assignment 80. Its check of Assignment 81 is **open**
-- Author's decision: **open**
-- Commits: local only, authorized in Assignment 80. This record is part of a proposed fifth commit. Publication: **not authorized**
+- Independent review: ChatGPT recommended the acceptance of this component in its review of Assignment 81
+- Author's decision: **accepted** on 2027-01-01, within the reviewed functional scope and the limits above
+- Commits: authorized in Assignments 80 and 82. Publication of the source on GitHub: authorized in Assignment 82. The program is not published as a file, and there is no tag

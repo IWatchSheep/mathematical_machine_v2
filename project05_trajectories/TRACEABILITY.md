@@ -1,6 +1,6 @@
 # PROJECT-05 traceability
 
-**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** Each row: a requirement, the code that meets it, and the tests that would notice its absence. The tests are in `tests/test_project05.py`. The process contract is tested in `machine_component/tests/`.
+**Status: version 1.0.0, accepted by the Author on 2027-01-01 after ChatGPT's review of Assignment 81:** [`docs/ACCEPTANCE_82.md`](../docs/ACCEPTANCE_82.md). README §F.8 is not met; the formal checkpoints are open. Each row: a requirement, the code that meets it, and the tests that would notice its absence. The tests are in `tests/test_project05.py`. The process contract is tested in `machine_component/tests/`.
 
 | Requirement | Code | Tests |
 |---|---|---|

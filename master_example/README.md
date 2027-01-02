@@ -1,6 +1,6 @@
 # The master example
 
-**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** README §G.7 and §F.5: one musical-row example M with its twin, its variants, and the values that every project must give for it.
+**Status: version 1.0.0, shared source of the nine components that the Author accepted on 2027-01-01:** [`docs/ACCEPTANCE_82.md`](../docs/ACCEPTANCE_82.md). README §G.7 and §F.5: one musical-row example M with its twin, its variants, and the values that every project must give for it.
 
 | File | Content |
 |---|---|

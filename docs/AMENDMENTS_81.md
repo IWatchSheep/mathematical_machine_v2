@@ -6,6 +6,10 @@
 
 It changes rule 1 of README §F.6 for this version, and nothing else. It accepts no component and authorizes no publication and no launch. The README is not changed.
 
-## Open: one review for A to F
+## One review for A to F
 
-ChatGPT proposes a clarification: the records of A to F may be collected in order, each only after the one before has passed, and then go to **one** independent review together. A material failure stops the sequence at once. The Author's message does not name this clarification, so it is **not** taken as approved. Without it, each checkpoint goes to review on its own, as the text above says.
+**Approved by the Author on 2027-01-01**, in a message of its own after Assignment 81:
+
+> I approve one combined independent review for checkpoints A through F. Run them in order, proceed only after each checkpoint passes, and stop immediately at the first unexpected failure. Preserve every checkpoint's evidence.
+
+So the words "each goes to independent review" in the text above now mean one review of all six records together. Each checkpoint keeps its own record and evidence. This changes the schedule of the review only. It authorizes no launch: the formal checkpoints need a separate authorization after publication.
