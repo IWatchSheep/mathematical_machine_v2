@@ -34,7 +34,7 @@ A project starts only after every project it depends on has been accepted here. 
 
 ## PROJECT-02 — Independent uniform column fitting
 
-**PROJECT-02 to PROJECT-10 here:** version 1.0.0, accepted on 2027-01-01: [`../docs/ACCEPTANCE_82.md`](../docs/ACCEPTANCE_82.md). Checkpoints A to F and §F.8 are open. See also [`../docs/RELEASE_80.md`](../docs/RELEASE_80.md) and [`../docs/VERIFICATION_81.md`](../docs/VERIFICATION_81.md). The reviewed candidate 0.3.0 before it: [`../docs/CANDIDATE_79.md`](../docs/CANDIDATE_79.md).
+**PROJECT-02 to PROJECT-10 here:** version 1.0.0, accepted on 2027-01-01: [`../docs/ACCEPTANCE_82.md`](../docs/ACCEPTANCE_82.md). Checkpoints A to F passed on 2027-01-01, and the Author accepted the complete abstract machine on 2027-01-02: [`../docs/COMPLETION_84.md`](../docs/COMPLETION_84.md). See also [`../docs/RELEASE_80.md`](../docs/RELEASE_80.md) and [`../docs/VERIFICATION_81.md`](../docs/VERIFICATION_81.md). The reviewed candidate 0.3.0 before it: [`../docs/CANDIDATE_79.md`](../docs/CANDIDATE_79.md).
 
 - **Here:** not started.
 - **Source:** 06 §3; 02 Props. 2–4; 02a.

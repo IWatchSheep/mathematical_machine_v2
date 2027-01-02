@@ -1,6 +1,6 @@
 # Mathematical Machine
 
-## Current status, 2027-01-01
+## Current status, 2027-01-02
 
 | Part | State |
 |---|---|
@@ -14,11 +14,11 @@
 | Native `P01.count` through the coordinator, `n` = 1, 4, and 12 | Accepted and published, `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827` |
 | PROJECT-10 with PROJECT-01: all five commands, ten named inputs, and the command `machine` | Reviews and native results accepted on 2026-12-31. [`docs/PROJECT_10_WITH_PROJECT_01.md`](docs/PROJECT_10_WITH_PROJECT_01.md) |
 | PROJECT-02 through PROJECT-09 | **Version 1.0.0, accepted on 2027-01-01.** [`docs/ACCEPTANCE_82.md`](docs/ACCEPTANCE_82.md). The source is published; the programs are not published as files |
-| Complete PROJECT-10 real-mode integration, all nine projects | The component PROJECT-10 1.0.0 is **accepted**. The complete machine is **not**: the formal checkpoints A to F of §F.6 and the final decision of §F.8 are open. [`docs/ACCEPTANCE_82.md`](docs/ACCEPTANCE_82.md) |
+| Complete PROJECT-10 real-mode integration, all nine projects | **The complete abstract machine, version 1.0.0, was accepted by the Author on 2027-01-02** under §F.8 of the original README, after the formal checkpoints A to F and ChatGPT's combined review. [`docs/COMPLETION_84.md`](docs/COMPLETION_84.md) |
 
 On 2026-12-28 Assignment 56 published commit `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827` and its documentation correction, commit `4b600412dd95fb78eb8b0a1e8445abcba63b5cc0`, on `main`. The Git history shows every later publication.
 
-The Mathematical Machine is not complete. What is accepted, unsupported, limited, and still to be designed is in [`docs/PROJECT_10_P01_COUNT_INTEGRATION.md`](docs/PROJECT_10_P01_COUNT_INTEGRATION.md) for `n = 6` and in [`docs/PROJECT_10_P01_COUNT_EXTENSION.md`](docs/PROJECT_10_P01_COUNT_EXTENSION.md) for `n` = 1, 4, and 12, and in [`docs/PROJECT_10_WITH_PROJECT_01.md`](docs/PROJECT_10_WITH_PROJECT_01.md) for all ten named inputs. No mathematical capability beyond that scope is claimed. The dated decisions below are history. This table governs where they differ.
+The abstract mathematical machine is complete in the reviewed scope, with the limits in [`docs/COMPLETION_84.md`](docs/COMPLETION_84.md). **Completing the abstract machine is not completing an audio, visual or storytelling system.** For PROJECT-01, what is accepted, unsupported, limited, and still to be designed is in [`docs/PROJECT_10_P01_COUNT_INTEGRATION.md`](docs/PROJECT_10_P01_COUNT_INTEGRATION.md) for `n = 6` and in [`docs/PROJECT_10_P01_COUNT_EXTENSION.md`](docs/PROJECT_10_P01_COUNT_EXTENSION.md) for `n` = 1, 4, and 12, and in [`docs/PROJECT_10_WITH_PROJECT_01.md`](docs/PROJECT_10_WITH_PROJECT_01.md) for all ten named inputs. No mathematical capability beyond these scopes is claimed. The dated decisions below are history. This table governs where they differ.
 
 ## How it reached this state
 

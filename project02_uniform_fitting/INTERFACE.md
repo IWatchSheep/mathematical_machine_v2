@@ -1,6 +1,6 @@
 # PROJECT-02 interface
 
-**Status: version 1.0.0, accepted by the Author on 2027-01-01 after ChatGPT's review of Assignment 81:** [`docs/ACCEPTANCE_82.md`](../docs/ACCEPTANCE_82.md). README §F.8 is not met; the formal checkpoints are open. Interface version 1.0.0, schema `project02.io` 1.0.0.
+**Status: version 1.0.0, accepted by the Author on 2027-01-01 after ChatGPT's review of Assignment 81:** [`docs/ACCEPTANCE_82.md`](../docs/ACCEPTANCE_82.md). The complete abstract machine was accepted on 2027-01-02: [`docs/COMPLETION_84.md`](../docs/COMPLETION_84.md). Interface version 1.0.0, schema `project02.io` 1.0.0.
 
 ## Python
 

@@ -1,6 +1,6 @@
 # PROJECT-08 completion record — Goals, outcomes and catalogue logic
 
-**Status: version 1.0.0, accepted by the Author on 2027-01-01 after ChatGPT's review of Assignment 81:** [`docs/ACCEPTANCE_82.md`](../docs/ACCEPTANCE_82.md). README §F.8 is not met; the formal checkpoints are open. This record describes the accepted version.
+**Status: version 1.0.0, accepted by the Author on 2027-01-01 after ChatGPT's review of Assignment 81:** [`docs/ACCEPTANCE_82.md`](../docs/ACCEPTANCE_82.md). The complete abstract machine was accepted on 2027-01-02: [`docs/COMPLETION_84.md`](../docs/COMPLETION_84.md). This record describes the accepted version.
 
 ## 1. Identity
 
@@ -75,4 +75,4 @@ Read from [`../docs/EVIDENCE_LINKS_81.csv`](../docs/EVIDENCE_LINKS_81.csv). "Cod
 - Dependencies: none; `machine_component` 1.0.0; the accepted exchange, runner, and sorter
 - Independent review: ChatGPT recommended the acceptance of this component in its review of Assignment 81
 - Author's decision: **accepted** on 2027-01-01, within the reviewed functional scope and the limits above
-- Commits: authorized in Assignments 80 and 82. Publication of the source on GitHub: authorized in Assignment 82. The program is not published as a file, and there is no tag
+- Commits: authorized in Assignments 80 and 82. Publication of the source on GitHub: done in Assignment 82, commit `74563fc44241837c67680a9398f4195b74182698`. The program is not published as a file, and there is no tag

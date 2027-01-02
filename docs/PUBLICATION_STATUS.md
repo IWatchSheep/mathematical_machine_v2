@@ -26,7 +26,7 @@ The checkpoint "PROJECT-10 with PROJECT-01" was prepared on 2026-12-31: [`PROJEC
 
 That checkpoint was published on 2027-01-01 as commit `9a660fea1c627eb8403b9cc99a68aa26ce2bc0ce`.
 
-The Author accepted PROJECT-02 through PROJECT-10, version 1.0.0, on 2027-01-01 and authorized the publication of their source: [`ACCEPTANCE_82.md`](ACCEPTANCE_82.md). The complete machine is not accepted; README §F.8 is open.
+The Author accepted PROJECT-02 through PROJECT-10, version 1.0.0, on 2027-01-01 and authorized the publication of their source: [`ACCEPTANCE_82.md`](ACCEPTANCE_82.md). It was published as commit `74563fc44241837c67680a9398f4195b74182698`. The Author accepted the complete abstract machine under README §F.8 on 2027-01-02: [`COMPLETION_84.md`](COMPLETION_84.md).
 
 ## Records that keep their original wording
 
@@ -36,6 +36,7 @@ These records say that a publication, a commit, or an acceptance is still open. 
 |---|---|
 | The `design/` folders of PROJECT-02 to PROJECT-09 and of `project10_full_machine/` | Design documents as ChatGPT reviewed them. They call version 1.0.0 provisional. [`ACCEPTANCE_82.md`](ACCEPTANCE_82.md) gives the current state |
 | `RELEASE_80.md`, `CHECKPOINTS_80.md`, `VERIFICATION_81.md`, and the older `CANDIDATE_*` and `AMENDMENTS_*` files here | Reports of each assignment, written before the acceptance |
+| `ACCEPTANCE_82.md` | The acceptance of the nine components, written before the formal checkpoints. [`COMPLETION_84.md`](COMPLETION_84.md) gives the current state |
 | `machine_sorter/evidence/ACCEPTANCE.md`, `project10_integration/evidence/ACCEPTANCE.md` | Acceptance evidence, written before the publication commit |
 | `machine_sorter/design/amendments/ed-25/APPROVAL.md` | Design approval |
 | `docs/PUBLICATION_PROPOSAL.md`, `docs/INFRA_01_PUBLICATION.md`, `docs/INFRA_02_PUBLICATION.md`, `docs/INFRA_03_PUBLICATION.md`, `docs/PROJECT_10_PUBLICATION.md` | File lists of each publication proposal |

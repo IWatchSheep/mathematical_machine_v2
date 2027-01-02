@@ -1,0 +1,260 @@
+{
+ "cases": [
+  {
+   "case": "f1_bound: fixture Mprime, fit-rows",
+   "command": "fit-rows",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "97c2fe6c4e12630473eb8bf69e5ff61eeceedb461440b4e77d5138d42d1ebdcd",
+   "named": [
+    "M-C5"
+   ],
+   "output_sha256": "759456f3d5257d92142b084e512fce226f900c9c713727a5c997f2784750cb00",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.22
+  },
+  {
+   "case": "f1_m: fixture M, fit-rows",
+   "command": "fit-rows",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "fed7e9c673acf18e0741703946b5ff2be2af043fa3c15e71276a34a6fb2e4609",
+   "named": [
+    "M-A1",
+    "M-A2",
+    "M-A3"
+   ],
+   "output_sha256": "a8d60d29861dff6066d77e42024963dca59d0779e18a6bfc7eb327c81a65822a",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.22
+  },
+  {
+   "case": "f1_m: fixture M, skeleton",
+   "command": "skeleton",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "a7a1e41f8a6850cf54facfb82ab17ce42ed4951de2fc6ae6c534a92c1f4fa0e7",
+   "named": [
+    "M-A4"
+   ],
+   "output_sha256": "9fd4203a0120d9e349251cafab9777bc741c27a0ed9ff74761f962023f268408",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.16
+  },
+  {
+   "case": "N-2 empty and singleton",
+   "command": "fit-set",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "be5055ec37ba61036aec41be54a14019bf64d09c275415ea4bfcf5cc0424c09c",
+   "named": [
+    "N-2"
+   ],
+   "output_sha256": "f54c33e5d120c4c644ee1ea58a7feca4de6e607ff6c5cecc32a10d7bcd13f707",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.14
+  },
+  {
+   "case": "fit-set of three sets",
+   "command": "fit-set",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "f9af73d414aeb5a24efd1c95f969f41aaa40e0a3d8979aaded2e568457785728",
+   "named": [],
+   "output_sha256": "02861e451e0449714168f5a1a92c67f5e565834d65e5cdfa67e85ccd2fac0154",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.15
+  },
+  {
+   "case": "points not increasing",
+   "command": "fit-set",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "af4141e608c5dc6dabc676f88891462e5000cdb1f53585d0065c4ad5ca6fc460",
+   "named": [],
+   "output_sha256": "db78bd89aa84e9b392e9bacb64134f4d20d8a27c32f9cba1c4423a24b64c4113",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.14
+  },
+  {
+   "case": "N-3 a float",
+   "command": "fit-rows",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "76c01d27a8cec1ae69b8d51f4c57dcab95cf4620b9422b3b653d4cb3cd03e634",
+   "named": [
+    "N-3"
+   ],
+   "output_sha256": "74f6c609fe166693b9c9397edc7ae7697faff50756a6b65df5053e94b37da624",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.14
+  },
+  {
+   "case": "skeleton with a gap",
+   "command": "skeleton",
+   "exit": 0,
+   "expected_exit": 0,
+   "files": [
+    "input.json",
+    "output.json.partial"
+   ],
+   "input_sha256": "bfe11a3294cf0aed7f8849e4fe80d9eb98fbdf3820993d3f31992edc6f6fa081",
+   "named": [],
+   "output_sha256": "e7ffb51575510c79b58760d9399fa7b4ab36a5a119b921e409ac7d3871502fc6",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.15
+  },
+  {
+   "case": "P02.E1 sound indices with a gap",
+   "command": "fit-rows",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "605acebd2ca3cbfb33e3cb794f65ab0afb8ea6f6fcddaa905cce8234fbe4796e",
+   "named": [],
+   "output_sha256": "6f2e0d52e466f2b4ef1750b51768a860c5e028f6f50ceef6bda8826622419e9e",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.14
+  },
+  {
+   "case": "N-3 a float as the start of a sound",
+   "command": "fit-rows",
+   "exit": 2,
+   "expected_exit": 2,
+   "files": [
+    "input.json",
+    "output.json.partial",
+    "problems.csv"
+   ],
+   "input_sha256": "efdbe1de2871506eb2563f005efc6b013daad79d26aba142f1cd655a6c348a28",
+   "named": [
+    "N-3"
+   ],
+   "output_sha256": "351c1bb8856ea53bf4858da4fa3653afee206b406b86c7932a31487e5b794895",
+   "passed": true,
+   "program": "project02",
+   "program_sha256": "2c053efa679873d0ed10a919abd96de1448131647c5f793d356bb0d2de62c082",
+   "quiet": true,
+   "seconds": 0.14
+  }
+ ],
+ "groups": [
+  "checkpoint"
+ ],
+ "label": "ck_direct_A",
+ "programs": {
+  "project01": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "d54a4ec3c7194a44894a948c9fc1e88ac00073ba5d9f99c0b4e780d3f405fc14",
+   "source": "11b833aafa791f8319bce4f56d585b0a54fb7cda83c12d4a09454e60789cd9ce"
+  },
+  "project02": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "674a84883c13f2970a891a583e598df18645ac94e5d8a768cce450287c749cfd",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project03": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "fa1ca312419949a9a7ed29b0f72a093eb75efd975bbe97bae5d9a30c1aa8cb38",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project04": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "39a7e6977ef71c012adb31fafed85b7ef4141f26f0f2ba2bdf2e0d644a298d19",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project05": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "a7b51cb73e35a1e8c6c23a7e2e3b31e1c3b0e632a7442cd51d72a3bfc51424cc",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project06": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "37299869ec89984342c5163b433ff99e142942d6c1851c21cc90ac5bd13057d9",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project07": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "50453d6731d08e2f0029325283833f13dd81fc745322c79f5f9c60ca5fa76b09",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project08": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "a51e9866523f5691342a4aa125ae730f0f6e7b92f6c612a31347129f9934dc51",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project09": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "d95ded9fbf3d3c17c787b8e8efd2130ece0d0ac9fbd7f98fee3eade19e650c9d",
+   "source": "bc447e245402fcfc1eb187a45cab9070c609286fd3e69ed2407800f8d78a1e97"
+  },
+  "project10": {
+   "artifact_version": "1.0.0",
+   "manifest_sha256": "e6af24ee5190b88bb33afe14641fd0d6bc018439dae33e908431dc678680b59f",
+   "source": "914056c0343d939396d359764867bf7af14eb8532af6435161d2c79f2dfe6728"
+  }
+ },
+ "system": "Windows-11-10.0.26300-SP0",
+ "utc": "2027-01-02T05:12:33Z"
+}

@@ -1,5 +1,7 @@
 # Acceptance of PROJECT-02 to PROJECT-10, version 1.0.0
 
+**Note of 2027-01-02:** the text below is from 2027-01-01, before the formal checkpoints. They have passed since, and the Author accepted the complete abstract machine: [`COMPLETION_84.md`](COMPLETION_84.md).
+
 **The Author accepted these nine components on 2027-01-01.** ChatGPT had recommended each of them in its independent review of Assignment 81. **The complete abstract machine is not accepted, and README §F.8 is not met.**
 
 The Author's words:

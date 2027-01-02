@@ -13,7 +13,7 @@
 | `fingerprint.py` | the results of M and its twin with the components in one process, as one digest. Not native evidence |
 | `traceability.py` | the ID table of README §G.12, `docs/TRACEABILITY_80.csv`: the code and the tests of each ID, and whether that code ran in those tests |
 | `tests/` | each comparison of `expected.py` must be able to fail, and each kind of contradiction in a kept set must be named |
-| `evidence/` | records of native runs, `native_*.json` and `direct_*.json`, with the failed ones |
+| `evidence/` | records of native runs, `native_*.json` and `direct_*.json`, with the failed ones. Labels with `ck_` are the formal checkpoints |
 
 `m.py` and `fixtures.py` have no expected answer, and `expected.py` has no computation of one.
 
