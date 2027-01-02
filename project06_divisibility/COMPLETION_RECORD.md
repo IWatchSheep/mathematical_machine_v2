@@ -1,6 +1,6 @@
 # PROJECT-06 completion record — Divisibility and counting identities
 
-**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
+**Status: version 1.0.0, provisional. Not accepted, not published.** ChatGPT recommended technical acceptance in its review of Assignment 80, on the condition that the corrected evidence of Assignment 81 passes its last check. The Author's decision is open. This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
 
 ## 1. Identity
 
@@ -21,8 +21,8 @@
 ## 3. Design
 
 - Five documents in [`design/`](design/). They were written in the same assignment as the code; the code was not started from an approved design. The Author allowed this for Assignments 77 to 79
-- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79. A separate approval of this design: **none yet**
-- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 79, in the review archive
+- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79, and approved Assignment 81. A separate approval of this design: **none yet**
+- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 80, in the review archive
 - Expected results: from README §F.5, §G.7, §G.8 and by hand. None was taken from the program
 
 ## 4. Interface
@@ -38,7 +38,7 @@
 - Independent oracle: described in [`design/EXPECTED_RESULTS.md`](design/EXPECTED_RESULTS.md)
 - Mutation test of `core.py`, `component.py`, `verify.py`: 157 changed programs were noticed, 10 were not. Each of those is judged in `review/MUTATION_JUDGEMENT_78.md`, `_79.md`, and `_80.md`, which are in the review archive and not in the repository
 - Failures kept in the record: `review/FAULTS_77.txt` to `review/FAULTS_80.txt` of the review archive
-- ChatGPT ran the 1,480 tests of version 0.3.0 twice on Linux: none failed, 5 skipped. For version 1.0.0 Linux is **open**. A second Windows computer: not run
+- ChatGPT ran the 1,511 tests of version 1.0.0, as it stood in Assignment 80, twice on Linux: 1,506 passed, 5 skipped, none failed, with the fingerprints of Windows. After the correction of the evidence checker in Assignment 81 this is to be repeated. A second Windows computer: not run
 
 ## 6. Program
 
@@ -51,7 +51,7 @@
 
 ## 7. Requirements, code, tests, and native evidence
 
-Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
+Read from [`../docs/EVIDENCE_LINKS_81.csv`](../docs/EVIDENCE_LINKS_81.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Native* means that the exit and the values or the refusal of this ID were compared with an expectation that does not come from the program. An error ID can have several forms; the evidence names the one that was seen. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
 
 | ID | Code | Tests | Code ran in the tests | Native evidence |
 |---|---|---|---|---|
@@ -61,17 +61,17 @@ Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Cod
 | P06.V4 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_false_prime_and_a_false_pair` | yes | checked inside each answer, **indirect**: 19 completed stages of P06 in 7 sets |
 | P06.V5 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_false_prime_and_a_false_pair` | yes | checked inside each answer, **indirect**: 19 completed stages of P06 in 7 sets |
 | P06.V6 | `Arithmetic.factor_pairs`, `verify.py` | `test_v6_affine_structures_are_the_affine_census_of_project_05`, `test_each_check_refuses_damage`, `test_checks_refuse_a_false_prime_and_a_false_pair` | yes | checked inside each answer, **indirect**: 19 completed stages of P06 in 7 sets |
-| P06.E1 | `positive` | `test_e_malformed`, `test_limits_and_types` | yes | case: f1_groups: case "a value over the limit", exit 2 |
+| P06.E1 | `positive` | `test_e_malformed`, `test_limits_and_types` | yes | **native**, this case compared: f1_groups: case "a value over the limit", exit 2 |
 | P06.OP.ARITHMETIC | `analyse` | `test_every_value_up_to_600_by_direct_search` | yes | command answered, **indirect**: P06.arithmetic completed 19 times |
-| M-E1 | `analyse` | `test_m_e1_six` | yes | value compared: f1_m: M-E1 |
-| M-E2 | `Arithmetic.factor_pairs` | `test_m_e2_affine_structures` | yes | value compared: f1_m: M-E2 |
-| M-E3 | `analyse` | `test_m_e3_twelve` | yes | value compared: f1_m: M-E3, M-E3 pairs, M-E3 squares |
-| M-E4 | `pair_check` | `test_m_e4_row_pair` | yes | value compared: f1_m: M-E4 |
+| M-E1 | `analyse` | `test_m_e1_six` | yes | **native**, values compared with the README: f1_m: fixture M, P06.arithmetic |
+| M-E2 | `Arithmetic.factor_pairs` | `test_m_e2_affine_structures` | yes | **native**, values compared with the README: f1_m: fixture M, P06.arithmetic |
+| M-E3 | `analyse` | `test_m_e3_twelve` | yes | **native**, values compared with the README: f1_m: fixture M, P06.arithmetic |
+| M-E4 | `pair_check` | `test_m_e4_row_pair` | yes | **native**, values compared with the README: f1_m: fixture M, P06.arithmetic |
 
 ## 8. Limits and review
 
 - Values up to 10¹² with at most 240 divisors. Trial division of a prime near 10¹² takes about a third of a second.
 - Dependencies: none; `machine_component` 1.0.0; the accepted exchange, runner, and sorter
-- Independent review: **open**
+- Independent review: ChatGPT recommends technical acceptance of this component in its review of Assignment 80. Its check of Assignment 81 is **open**
 - Author's decision: **open**
-- Commits: local only, authorized in Assignment 80. Publication: **not authorized**
+- Commits: local only, authorized in Assignment 80. This record is part of a proposed fifth commit. Publication: **not authorized**

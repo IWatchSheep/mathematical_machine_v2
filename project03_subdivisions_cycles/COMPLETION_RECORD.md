@@ -1,6 +1,6 @@
 # PROJECT-03 completion record — Common subdivisions and cycles
 
-**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
+**Status: version 1.0.0, provisional. Not accepted, not published.** ChatGPT recommended technical acceptance in its review of Assignment 80, on the condition that the corrected evidence of Assignment 81 passes its last check. The Author's decision is open. This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
 
 ## 1. Identity
 
@@ -21,8 +21,8 @@
 ## 3. Design
 
 - Five documents in [`design/`](design/). They were written in the same assignment as the code; the code was not started from an approved design. The Author allowed this for Assignments 77 to 79
-- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79. A separate approval of this design: **none yet**
-- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 79, in the review archive
+- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79, and approved Assignment 81. A separate approval of this design: **none yet**
+- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 80, in the review archive
 - Expected results: from README §F.5, §G.7, §G.8 and by hand. None was taken from the program
 
 ## 4. Interface
@@ -38,7 +38,7 @@
 - Independent oracle: described in [`design/EXPECTED_RESULTS.md`](design/EXPECTED_RESULTS.md)
 - Mutation test of `core.py`, `component.py`, `verify.py`: 159 changed programs were noticed, 9 were not. Each of those is judged in `review/MUTATION_JUDGEMENT_78.md`, `_79.md`, and `_80.md`, which are in the review archive and not in the repository
 - Failures kept in the record: `review/FAULTS_77.txt` to `review/FAULTS_80.txt` of the review archive
-- ChatGPT ran the 1,480 tests of version 0.3.0 twice on Linux: none failed, 5 skipped. For version 1.0.0 Linux is **open**. A second Windows computer: not run
+- ChatGPT ran the 1,511 tests of version 1.0.0, as it stood in Assignment 80, twice on Linux: 1,506 passed, 5 skipped, none failed, with the fingerprints of Windows. After the correction of the evidence checker in Assignment 81 this is to be repeated. A second Windows computer: not run
 
 ## 6. Program
 
@@ -51,7 +51,7 @@
 
 ## 7. Requirements, code, tests, and native evidence
 
-Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
+Read from [`../docs/EVIDENCE_LINKS_81.csv`](../docs/EVIDENCE_LINKS_81.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Native* means that the exit and the values or the refusal of this ID were compared with an expectation that does not come from the program. An error ID can have several forms; the evidence names the one that was seen. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
 
 | ID | Code | Tests | Code ran in the tests | Native evidence |
 |---|---|---|---|---|
@@ -62,27 +62,27 @@ Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Cod
 | P03.V5 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_wrong_cycle`, `test_checks_accept_every_right_answer` | yes | checked inside each answer, **indirect**: 19 completed stages of P03 in 7 sets |
 | P03.V6 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_refuse_a_wrong_cycle`, `test_checks_accept_every_right_answer` | yes | checked inside each answer, **indirect**: 19 completed stages of P03 in 7 sets |
 | P03.V7 | `CycleCheck`, `verify.py` | `test_v7_cycle_start`, `test_cycle_start_when_no_cycle_exists`, `test_each_check_refuses_damage`, `test_checks_refuse_a_wrong_cycle`, `test_checks_accept_every_right_answer` | yes | checked inside each answer, **indirect**: 19 completed stages of P03 in 7 sets |
-| P03.E1 | `component.py` | `test_e_malformed` | yes | case: f1_groups: case "the same lattice twice", exit 2 |
-| P03.N1 | `NoCommonCycle` | `test_n_1_no_common_cycle` | yes | case: f1_groups: case "N-1 no common cycle", exit 0 |
-| P03.N2 | `CycleCheck` | `test_v7_cycle_start` | yes | case: f1_groups: case "a start that is not shared", exit 0 |
+| P03.E1 | `component.py` | `test_e_malformed` | yes | **native**, this case compared: f1_groups: case "the same lattice twice", exit 2 |
+| P03.N1 | `NoCommonCycle` | `test_n_1_no_common_cycle` | yes | **native**, this case compared: f1_groups: case "N-1 no common cycle", exit 0 |
+| P03.N2 | `CycleCheck` | `test_v7_cycle_start` | yes | **native**, this case compared: f1_groups: case "a start that is not shared", exit 0 |
 | P03.OP.M1 | `common_subdivision` | `test_prop_7_m1_is_the_coarsest` | yes | command answered, **indirect**: P03.merge completed 19 times |
 | P03.OP.PERIOD | `common_period` | `test_lcm_is_the_least_common_multiple` | yes | command answered, **indirect**: P03.merge completed 19 times |
 | P03.OP.M2 | `common_cycle` | `test_prop_7_8_9_against_a_scan` | yes | command answered, **indirect**: P03.merge completed 19 times |
 | P03.OP.CYCLE | `CycleCheck` | `test_v7_cycle_start` | yes | command answered, **indirect**: P03.merge completed 19 times |
 | P03.OP.UNION | `union_on_cycle` | `test_05_prop_6_1_union_and_when_it_is_uniform` | yes | command answered, **indirect**: P03.merge completed 19 times |
-| M-B1 | `common_subdivision` | `test_m_b1_m1` | yes | value compared: f1_m: M-B1 |
-| M-B2 | `merge` | `test_m_b2_row_units` | yes | value compared: f1_m: M-B2 |
-| M-B3 | `common_cycle` | `test_m_b3_m2` | yes | value compared: f1_m: M-B3 lcm, M-B3 |
-| M-B4 | `merge` | `test_m_b4_identities` | yes | value compared: f1_m: M-B4 |
-| M-B5 | `union_on_cycle` | `test_m_b5_union_is_not_row_1` | yes | value compared: f1_m: M-B5 |
-| N-1 | `merge` | `test_n_1_no_common_cycle` | yes | case: f1_groups: case "N-1 no common cycle", exit 0; f1_groups: case "N-1 eight and six", exit 0 |
-| N-12 | `union_on_cycle` | `test_n_12_uniform_union`, `test_05_prop_6_1_union_and_when_it_is_uniform` | yes | case: f1_groups: case "N-12 uniform union", exit 0 |
-| M-0 | `merge` | `test_m_0_common_origin` | yes | case: f1_groups: case "M-0", exit 0 |
+| M-B1 | `common_subdivision` | `test_m_b1_m1` | yes | **native**, values compared with the README: f1_m: fixture M, P03.merge |
+| M-B2 | `merge` | `test_m_b2_row_units` | yes | **native**, values compared with the README: f1_m: fixture M, P03.merge |
+| M-B3 | `common_cycle` | `test_m_b3_m2` | yes | **native**, values compared with the README: f1_m: fixture M, P03.merge |
+| M-B4 | `merge` | `test_m_b4_identities` | yes | **native**, values compared with the README: f1_m: fixture M, P03.merge |
+| M-B5 | `union_on_cycle` | `test_m_b5_union_is_not_row_1` | yes | **native**, values compared with the README: f1_m: fixture M, P03.merge |
+| N-1 | `merge` | `test_n_1_no_common_cycle` | yes | **native**, values compared with the README: f1_groups: case "N-1 no common cycle", exit 0 |
+| N-12 | `union_on_cycle` | `test_n_12_uniform_union`, `test_05_prop_6_1_union_and_when_it_is_uniform` | yes | **native**, values compared with the README: f1_groups: case "N-12 uniform union", exit 0 |
+| M-0 | `merge` | `test_m_0_common_origin` | yes | **native**, values compared with the README: f1_groups: case "M-0", exit 0 |
 
 ## 8. Limits and review
 
 - A union with m′ + n′ above 10,000 is an unsupported size (exit 2), not a mathematical absence.
 - Dependencies: PROJECT-01 core, PROJECT-02 core 1.0.0; `machine_component` 1.0.0; the accepted exchange, runner, and sorter
-- Independent review: **open**
+- Independent review: ChatGPT recommends technical acceptance of this component in its review of Assignment 80. Its check of Assignment 81 is **open**
 - Author's decision: **open**
-- Commits: local only, authorized in Assignment 80. Publication: **not authorized**
+- Commits: local only, authorized in Assignment 80. This record is part of a proposed fifth commit. Publication: **not authorized**

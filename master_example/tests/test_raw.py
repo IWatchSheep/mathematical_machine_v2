@@ -459,6 +459,86 @@ class Evidence(unittest.TestCase):
                 (kept / "MANIFEST.json").write_text(json.dumps({"label": label, "files": [], "cases": []}), encoding="utf-8")
                 self.assertTrue(raw.record_problems(kept), label)
 
+    def test_d80_01_types_of_a_direct_case(self):
+        """False is not 0, 1 is not True, and a digest is text of 64 lowercase hexadecimal digits."""
+
+        files = {"a/input.json": b"1", "a/output.json.partial": b"2"}
+        row = {"case": "a", "exit": 0, "expected_exit": 0, "passed": True, "input_sha256": sha(b"1"), "output_sha256": sha(b"2"), "program_sha256": "a" * 64}
+        self.assertEqual(problems(files, cases=[row]), [])
+        where = "cases of the manifest: %s of a is not "
+        for name in ("exit", "expected_exit"):
+            for value in (False, 0.0, "0", None, [0]):
+                self.assertEqual(problems(files, cases=[dict(row, **{name: value})]), [where % name + "of type int"], value)
+        for value in (1, 1.0, "true", None, [True]):
+            self.assertEqual(problems(files, cases=[dict(row, passed=value)]), [where % "passed" + "of type bool"], value)
+        for name in ("input_sha256", "output_sha256", "program_sha256"):
+            for value in ([], {}, None, 7, True, "", "0" * 63, "0" * 65, "A" * 64, "g" * 64, " " + "0" * 63):
+                self.assertEqual(problems(files, cases=[dict(row, **{name: value})]), [where % name + "a SHA-256 digest"], value)
+        self.assertEqual(problems(files, cases=[row, row]), ["cases of the manifest: a case stands there twice"])
+        self.assertEqual(len(problems(files, cases=[dict(row, exit=False, expected_exit=False, passed=1)])), 3)
+
+    def test_d80_01_types_of_a_process(self):
+        good = {"command": "plan", "exit": 0, "stdout": "", "stderr": ""}
+        self.assertEqual(problems(self.files, processes=[good]), [])
+        for name, kind, values in (("exit", "int", (False, 0.0, "0", None)), ("stdout", "str", (None, 0, False, [])), ("stderr", "str", (None, 0, False, {}))):
+            for value in values:
+                self.assertEqual(problems(self.files, processes=[dict(good, **{name: value})]), ["processes of the manifest: %s of plan is not of type %s" % (name, kind)], value)
+
+    def test_d80_01_types_in_the_ledger_and_the_report(self):
+        """The same confusion of 1 and true in the files of a machine run."""
+
+        name = "w/store/ledger/1.json"
+        entry = json.loads(self.files[name])
+        for cells in ({"seq": True}, {"seq": 1.0}, {"size": float(entry["payload"]["size"])}):
+            self.assertIn("ledger entry 1", problems(dict(self.files, **{name: packed({"payload": dict(entry["payload"], **cells)})})), cells)
+        for table, column, value, text in (("edge_items", "passed", 1, "seven passed checks of M"), ("contributions", "checks_passed", 7.0, "seven passed checks of source")):
+            report = copy.deepcopy(self.report)
+            next(row for row in report["payload"][table] if row["fixture_id"] == "M" and column in row)[column] = value
+            found = problems(dict(self.files, **{REPORT: packed(report)}))
+            self.assertEqual([line for line in found if line.startswith(text)], found, table)
+            self.assertEqual(len(found), 1, table)
+
+    def test_d80_01_numbers_that_are_not_finite(self):
+        for text in (b"NaN", b"Infinity", b"-Infinity", b"1e999", b'{"a":[-1e999]}'):
+            with self.assertRaises(ValueError, msg=text):
+                raw._read(text)
+        self.assertEqual(raw._read(b'{"a":[1,0.5,true]}'), {"a": [1, 0.5, True]})
+        self.assertTrue(raw._same({"b": 1, "a": [2]}, {"a": [2], "b": 1}) and raw._same({"a": [2], "b": 1}, {"b": 1, "a": [2]}))  # the order of the cells does not count
+        self.assertTrue(any("is not finite" in line for line in problems(dict(self.files, **{REPORT: b'{"payload":1e999}'}))))
+
+    def test_d80_01_the_record_and_the_command_line(self):
+        """The two counterexamples of the review, the same damage in the published record, and controls, by the real command."""
+
+        rows = [{"case": "a", "exit": 0, "expected_exit": 0, "passed": True, "input_sha256": sha(b"1")}, {"case": "b", "exit": 2, "expected_exit": 2, "passed": True}]
+        about = {"label": "x", "files": [{"path": "a/input.json", "sha256": sha(b"1"), "size": 1}], "cases": rows}
+        def text(**cells):
+            return json.dumps(dict(about, cases=[dict(rows[0], **cells), rows[1]]))
+        good, bad = json.dumps(about), dict(exit=False, expected_exit=False, passed=1)
+        sets = {  # name -> (manifest, record, exit status, sentence)
+            "good": (good, good, 0, "0 problems"),
+            "list-digest": (text(input_sha256=[]), good, 1, "input_sha256 of a is not a SHA-256 digest"),
+            "list-digest-in-both": (text(input_sha256=[]), text(input_sha256=[]), 1, "input_sha256 of a is not a SHA-256 digest"),
+            "booleans-in-both": (text(**bad), text(**bad), 1, "exit of a is not of type int"),
+            "false-in-the-record": (good, text(exit=False), 1, "the record has other cases"),
+            "one-in-the-record": (good, text(passed=1), 1, "the record has other cases"),
+            "float-in-the-record": (good, text(expected_exit=0.0), 1, "the record has other cases"),
+            "nan-in-the-record": (good, good.replace('"exit": 0', '"exit": NaN', 1), 1, "the record direct_x.json: cannot be read"),
+            "nan-in-the-manifest": (good.replace('"exit": 0', '"exit": NaN', 1), good, 1, "NaN is not a JSON number"),
+            "too-large": (good.replace('"exit": 0', '"exit": 1e999', 1), good, 1, "is not finite"),
+        }
+        program = "import sys; from pathlib import Path; from master_example import raw; raw.ROOT = Path(sys.argv[1]); raise SystemExit(raw.main(sys.argv[2:]))"
+        with tempfile.TemporaryDirectory(prefix="raw") as top:
+            for name, (manifest, record, status, sentence) in sets.items():
+                place = Path(top, name)
+                (place / "kept/a").mkdir(parents=True)
+                (place / "master_example/evidence").mkdir(parents=True)
+                (place / "kept/a/input.json").write_bytes(b"1")
+                (place / "kept/MANIFEST.json").write_text(manifest, encoding="utf-8")
+                (place / "master_example/evidence/direct_x.json").write_text(record, encoding="utf-8")
+                done = subprocess.run([sys.executable, "-B", "-c", program, str(place), "verify", str(place / "kept")], cwd=ROOT, capture_output=True, text=True)
+                self.assertEqual((done.returncode, done.stderr), (status, ""), name)
+                self.assertIn(sentence, done.stdout, name)
+
     def test_on_the_disk(self):
         """``keep`` and ``verify``: a byte, a file, and the manifest itself."""
 

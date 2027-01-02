@@ -1,0 +1,107 @@
+checkpoint,number,program,command,SHA-256 of the request,request kept in,expected exit
+A,1,project02.exe,fit-rows,97c2fe6c4e12630473eb8bf69e5ff61eeceedb461440b4e77d5138d42d1ebdcd,f1_bound: fixture Mprime,0
+A,2,project02.exe,fit-rows,fed7e9c673acf18e0741703946b5ff2be2af043fa3c15e71276a34a6fb2e4609,f1_m: fixture M,0
+A,3,project02.exe,skeleton,a7a1e41f8a6850cf54facfb82ab17ce42ed4951de2fc6ae6c534a92c1f4fa0e7,f1_m: fixture M,0
+A,4,project02.exe,fit-set,be5055ec37ba61036aec41be54a14019bf64d09c275415ea4bfcf5cc0424c09c,"f1_groups: case ""N-2 empty and singleton""",0
+A,5,project02.exe,fit-set,f9af73d414aeb5a24efd1c95f969f41aaa40e0a3d8979aaded2e568457785728,"f1_groups: case ""fit-set of three sets""",0
+A,6,project02.exe,fit-set,af4141e608c5dc6dabc676f88891462e5000cdb1f53585d0065c4ad5ca6fc460,"f1_groups: case ""points not increasing""",2
+A,7,project02.exe,fit-rows,76c01d27a8cec1ae69b8d51f4c57dcab95cf4620b9422b3b653d4cb3cd03e634,"f1_groups: case ""N-3 a float""",2
+A,8,project02.exe,skeleton,bfe11a3294cf0aed7f8849e4fe80d9eb98fbdf3820993d3f31992edc6f6fa081,"f1_groups: case ""skeleton with a gap""",0
+A,9,project02.exe,fit-rows,605acebd2ca3cbfb33e3cb794f65ab0afb8ea6f6fcddaa905cce8234fbe4796e,"g1_supplement: case ""P02.E1 sound indices with a gap""",2
+A,10,project02.exe,fit-rows,efdbe1de2871506eb2563f005efc6b013daad79d26aba142f1cd655a6c348a28,"new: case ""N-3 a float as the start of a sound""",2
+B,1,project04.exe,row1,35b4d67f28d2a5c48b76a6d9db35e3e3ebd5111b6838818b84873d3731a88fe1,f1_bound: fixture Gap,0
+B,2,project04.exe,row1,c628b237b429bbc5e10e28dc8c3aa23ff24d6027d6116c60dc78f8de70532555,f1_bound: fixture Mprime,0
+B,3,project03.exe,merge,55768463e3aeeb45378045bf64d1ac4b161732f70db23340cc5f2aca6ca0af4a,f1_m: fixture M,0
+B,4,project04.exe,row1,f3689921b5f6987a3e2bf9556cc5acaadabe4b0d614e1d0416627fc62657c4ea,f1_m: fixture M,0
+B,5,project03.exe,merge,3e96fa803d174987940674e1336ca5ae7f62811ce6ec224480253d8580f4db11,f1_m: fixture Twin,0
+B,6,project04.exe,row1,3f5130f4b6caeb6ec1d1cb0771dda0fbd9600417895612957882e8794b8878d2,f1_noterm: fixture N4,0
+B,7,project04.exe,row1,65c6467468753224a3751962121171dc0741165a43c08d270660efa7e3bb83e9,f1_noterm: fixture N5a,0
+B,8,project04.exe,row1,ac85c234906cc26bc8ea9b12fd66ea3fb90d9a16ebdd5b5020f9cf0619480b05,f1_noterm: fixture N5b,0
+B,9,project03.exe,merge,b8d7b4bad7145be659c92391990268275e4c9ddfec492e36732e8d4052b22826,f1_shift: fixture S1,0
+B,10,project04.exe,row1,8f5e22953c44ac6b910e6aede29662e595225dd12f0824218b4b313ba66dcde8,f1_shift: fixture S1,0
+B,11,project03.exe,merge,2d734635222d214580f56566c5a786d8a120999a1e1d4c9f7102b9e1a943f459,f1_shift: fixture S2,0
+B,12,project04.exe,row1,ae9336f85da05f3bd8434581c573bd376f0feeefc4a360fb32f26e8224839fe4,f1_shift: fixture S2,0
+B,13,project03.exe,merge,860144ab17c646c4f9855376ba3e89ebe850c5d68de872f0a969ad091815f20e,"f1_groups: case ""M-0""",0
+B,14,project03.exe,merge,37f44e6b0d1adec58ea62da0c99a09b8386467582d3f3b86e952506d4d5ca97d,"f1_groups: case ""N-1 no common cycle""",0
+B,15,project03.exe,merge,6ac173dd92665aae9f77581dbe0603ac6b786e59c7f82a2d5c83567cca5362b9,"f1_groups: case ""N-12 uniform union""",0
+B,16,project03.exe,merge,1559797a26c67bd4336e47d727a8dba49ccbf53ee5c3d72acf8a40020ac2c5bb,"f1_groups: case ""a start that is not shared""",0
+B,17,project03.exe,merge,b806bbf92168f7b33b0d26cb5334b510ec28a8b6e9249fad09370317b3b5c67c,"f1_groups: case ""the same lattice twice""",2
+B,18,project04.exe,row1,291d26236e300ccd9488207c9a80875256720c380f2163e20fcc60a9132a2e99,"f1_groups: case ""row 1 alone, M""",0
+B,19,project04.exe,row1,04a058f5dcb64ed7f368e27101ba2ad89060d79aed90c89905e19f26469cb6be,"g1_supplement: case ""P04.E1 piece start off the lattice""",2
+B,20,project04.exe,row1,da6cb33780ff0d66fc4d19bee6e5de522a248ba1815413c0ff9e394e67e5edf2,"g1_supplement: case ""P04.E1 finish off the lattice""",2
+B,21,project04.exe,row1,3cb5394e8da9d11bb78e7000a0d3a2134fcaa87eec2b7cf05facc6849c7ae3d9,"g1_supplement: case ""P04.E1 sound outside the piece""",2
+B,22,project04.exe,row1,8382586e84450d8bca2b19db47c16a4dff4fb6dfd18af2d76c4292e909d5e137,"g1_supplement: case ""P04.E1 piece ends where it starts""",2
+B,23,project04.exe,row1,2875ffdff4e4e14cface86cd002a9bf553f99c8c69a30e4dde07f97556201c45,"g1_supplement: case ""P04.N1 no terminal end""",0
+B,24,project04.exe,row1,0da92d8b169572536b8ec74e974f4f7381e760cc19000710cfdfb3448464b276,"g1_supplement: case ""P04.N5 terminal outside the piece""",0
+C,1,project05.exe,census,89f7994ed0d8c6e02fa7efde9fb8dfbe63b7e209e4ef83863360024bf120263e,f1_m: fixture M,0
+C,2,project05.exe,trajectory,53c2edc7bc341070d00d5d89e8545ee5ffface3072181d6a80db227db155e7b7,f1_m: fixture M,0
+C,3,project06.exe,arithmetic,eafddae91c4cbd757b96a33bead94fbacdd755b5f49108763ed37100f3e335bb,f1_m: fixture M,0
+C,4,project05.exe,trajectory,a937eec46cae8b0c0700e32f0f537d9ace4123a8d3dcb1ccd1f78a4001ee405e,f1_other: fixture Other,0
+C,5,project05.exe,trajectory,e26266dfd0d672762d5e530662948be011230449ba544f52de6f66aea0f13dea,f1_story: fixture E2,0
+C,6,project05.exe,trajectory,e35ac594b5d15cd6543bd8a365ebef22f5e61f9741c931bd47664925d3b10e03,f1_story: fixture E4,0
+C,7,project05.exe,trajectory,a57a78eb20ba2b28e58b4d96692967f3c1432f5f827535f8f24542f47267cc8d,"f1_groups: case ""N-8 (3, 2)""",0
+C,8,project05.exe,trajectory,ef251571cebbcba2657e4c1ca851d954ec1f51ae20c44ce215689aaa29d722e5,"f1_groups: case ""M-D5 (2, 1, 3)""",0
+C,9,project05.exe,refine,7df950fe9bc431900ab358f59e41a1689ae2ba78ca47f42d209916af8ed00402,"f1_groups: case ""M-D6 (2, 2, 2)""",0
+C,10,project05.exe,refine,a7eda9e1087cd51454e8de5a0f4e1c0a24f69cd841bf8f6ef7d7c80bbb8b26bb,"f1_groups: case ""M-D6 (1, 1, 1, 1, 1, 1)""",0
+C,11,project05.exe,census,e6852e73f44b9cc47e406853ec476c3893189fd1fc11b02490987d80f5da9ff5,"f1_groups: case ""census of 16""",0
+C,12,project05.exe,census,219bd1d67fc59e6b5c7f0a5e7bc40b865dd9aa7b240d1435bb8557fd993cb8b6,"f1_groups: case ""census of 17""",2
+C,13,project05.exe,trajectory,67fbef2314171595075cdd7593f7da6299bdf151c83a9c3dcfd007dd357f82a2,"f1_groups: case ""sum is not n1""",2
+C,14,project06.exe,arithmetic,14a36e5267a1db05edaac82561fee6d553a29bbc046dbd91d05c338e9b47777f,"f1_groups: case ""N-8 five, one, 36""",0
+C,15,project06.exe,arithmetic,60d73f4fbde9eb214419ed4fff14c4be6a8ee2ab8bd6dde0135c5f90d09e5d52,"f1_groups: case ""N-1 eight and six""",0
+C,16,project06.exe,arithmetic,f68bf16aabda76e5649430c8708f39b4b954605fc697827ce536360af0e6b7dc,"f1_groups: case ""a value over the limit""",2
+C,17,project05.exe,trajectory,b2acb7b399bcadad77ab616761e46c691fc27f5153c59c83c348073ce33d5e84,"g1_supplement: case ""M-D4 (1, 2, 3)""",0
+D,1,project07.exe,journey,f19a86e7077246b1b2928e5e5a39dd3eca78a7acedba45ed91008935abd6983a,f1_bound: fixture E5,0
+D,2,project08.exe,outcome,0d33fd0bafc128931df5f99a29ce603a6f7bf92a6da0da6d7e7baaf10e708c43,f1_bound: fixture E5,0
+D,3,project07.exe,journey,6caf3395d81ecc7d09e32feb52df6a8a20208c441f90ac86f6a3fba54e639228,f1_m: fixture M,0
+D,4,project08.exe,catalogue,4fcdbc7ed1ffeb6a5b58be7659d18dcf6fae8e21fcda34191d6cccc518141b53,f1_m: fixture M,0
+D,5,project08.exe,outcome,924dbdef639d213d12ecc44486957d88144278ba85b6ea0cbe91943baaa09042,f1_m: fixture M,0
+D,6,project07.exe,journey,01cafb7dda08729059820fe62e02b666018b9bfed09b13b0208a7d3aa9d19e57,f1_m: fixture Twin,0
+D,7,project07.exe,journey,e85f7156a36fe32ad1740c1b56b7a7c2a87a0a8526c788ecf9e39057a10070a2,f1_noterm: fixture N4,0
+D,8,project08.exe,outcome,8f2d3cd75965314decf4315bc75f4d5931dc7f1474cf8edda1cdcde4e67c3e2d,f1_path: fixture N10,2
+D,9,project07.exe,journey,fbd0cae2c83908a4b002c357a75c8086eecfbf5767b3f5adcdd17fa570fc88e1,f1_path: fixture N6,0
+D,10,project07.exe,journey,6bdcd7a854fea18b25f424ad240a2a7248e150a5a32743581db3e0f0889ea4f8,f1_path: fixture N7,2
+D,11,project08.exe,outcome,23f6dee42e96df867b4e9753c08c5d6cf3c9f838dbab4bc526adcd6675b50ec3,f1_story: fixture E2,0
+D,12,project07.exe,journey,295f322f77d6630ed7c787605e870c56cff9c7fbd1be41faed0d49a662b0abaa,f1_story: fixture E3,0
+D,13,project08.exe,outcome,566625bfc1041266c3a56fee53d8e54b0c42a34ea002c1b1c3f65271f59d257a,f1_story: fixture E3,0
+D,14,project08.exe,outcome,11b95e206801ec26309057762cd533b3ae2bcf6fa73cab099ced2c8a9457f832,f1_story: fixture E4,0
+D,15,project08.exe,outcome,a7cfb56442dffdfb98d3ac81ac106885a3f1f178c9efb8376e878dbf91aead14,"f1_groups: case ""N-9 affine without a match""",0
+D,16,project08.exe,outcome,d7d63137456cf2096b61652eb788e4279da1d25f77aac5270f60937d39381379,"f1_groups: case ""N-10 no valence""",2
+D,17,project08.exe,outcome,3f3e3e50661fc2d236432cf30e69dff1a89f87f687e147f7250c1205c6264bae,"f1_groups: case ""a shape that contradicts the composition""",2
+D,18,project08.exe,outcome,a073c1317920fa51b96ae8e8af05f7243e3de19a43ba105f9b2b25875dbd3ef7,"f1_groups: case ""the right shape of (3, 2, 1)""",0
+D,19,project08.exe,outcome,a2d404edbedbcb988489ff52ba81eddbe5713c415fd914f1604d7ba1024a2b85,"f1_groups: case ""a valuation of another episode""",2
+D,20,project07.exe,journey,e4d0828f7310a7f4a21d17231f463c5cebd4b18bf6f57e09785e3955e733e312,"f1_groups: case ""M's journey""",0
+D,21,project07.exe,journey,5ae6dcd960b7e45df8df0dbd849e2f08be9e2199a17ae42ea9a3186932d9741d,"f1_groups: case ""a knot at another height""",2
+D,22,project07.exe,journey,8ba8c60e73ba091c7e665cdb1d714e59b5ba91bd9805a41c684e6d9f853c330d,"f1_groups: case ""a terminal at other columns""",2
+D,23,project07.exe,journey,fb355c102408bea267f5c6e19b9e445919e7a8a8ba9b1d7610aca73d2bc1cfba,"f1_groups: case ""a group of another width""",2
+D,24,project08.exe,outcomes,3f3c1299d91a26662f8029535af68bae2f9bc4839ba840789016beeb744a983a,"f1_groups: case ""unknown command""",2
+D,25,project08.exe,outcome,4774d8b8dcf8464f14904be62269ac832d15b9c5be4c418dd0acce48fbd68936,"g1_supplement: case ""M-G4 (1, 1, 1, 1, 1, 1)""",0
+D,26,project08.exe,outcome,e2eb81d90d4bd0f0feb1916c66d62df228d2831e32cf6c6c062d2e808d3d66ce,"g1_supplement: case ""N-10 a valence with the E5 journey""",2
+E,1,project09.exe,project,69d62077e75004fead4048ecf21241451186a990a6f789a6084389b93b57b811,f1_m: fixture M,0
+E,2,project09.exe,project,9835183c568f7d36caff5fa9396e1e3947180ad6223285b865c783631d466872,f1_m: fixture M-Twin,0
+E,3,project09.exe,losses,843184b5e10085cc67bb5f96b8d7465909e469dcbe7ac9e24e56a55174b8d55b,f1_other: fixture M-Other,0
+E,4,project09.exe,correspond,783c00fefdfadd18b0466160bf3eb1c193ccc13180c16df1e2b4d5cdc120a646,"f1_groups: case ""the five equalities of 6""",0
+E,5,project09.exe,correspond,559b2c911025848101e461bf77425d38954e7eb8a93906cdd655689ea0e63516,"f1_groups: case ""counts of 99""",2
+E,6,project09.exe,correspond,d772b647213be005d4369d0a25d9ca3d21075b80ac47fb09175b992da2424771,"f1_groups: case ""factor pairs are missing""",2
+F,1,project10.exe,"plan, then machine",726ecf4db474138fe10fbae3dbf719ccf34716c9dee3fc27c4a693f3cd8e1efb,"f1_bound: Mprime, Gap, E5; starts 26 component programs, 0 of them project01.exe",0
+F,2,project10.exe,"plan, then machine",d42366d47e89ba87880f569fd9772853a89b0169f3d706b3ef11df36c74168eb,"f1_m: M, Twin, M-Twin; starts 24 component programs, 1 of them project01.exe",0
+F,3,project10.exe,"plan, then machine",a8b8b4ded32189a7c4c9fd5e3048523b5404753957870616f9a228d54ec12c5b,"f1_noterm: N4, N5a, N5b; starts 21 component programs, 0 of them project01.exe",0
+F,4,project10.exe,"plan, then machine",c301fbb2f2de457b58953c4a2e9f6a2b5176dd9618767553ddf2fca81bea2bf1,"f1_other: M, Other, M-Other; starts 24 component programs, 1 of them project01.exe",0
+F,5,project10.exe,"plan, then machine",1b129e14190ac57d39965a7f14ebcdda7d3d4af50e43ed8e970bdf3a4b989a9c,"f1_path: N6, N7, N10; starts 24 component programs, 0 of them project01.exe",0
+F,6,project10.exe,"plan, then machine",0a1d81308e2631a8bd9b5ddb36aae1f4084bed8207da7c29cc7f2583ad8586ba,"f1_shift: S1, S2, S1c; starts 27 component programs, 0 of them project01.exe",0
+F,7,project10.exe,"plan, then machine",baa790124c2891a31a0c154880016030af614741ca94cfcac5c6e8b6a5cbb624,"f1_story: E2, E3, E4; starts 27 component programs, 0 of them project01.exe",0
+F,8,project10.exe,call,,"f1_machine: case ""no words""",1
+F,9,project10.exe,call,,"f1_machine: case ""plan M""",0
+F,10,project10.exe,call,,"f1_machine: case ""PROJECT-01 has no n = 5""",2
+F,11,project10.exe,call,,"f1_machine: case ""changed-byte""",1
+F,12,project10.exe,call,,"f1_machine: case ""changed-manifest""",1
+F,13,project10.exe,call,,"f1_machine: case ""file-added""",1
+F,14,project10.exe,call,,"f1_machine: case ""file-missing""",1
+F,15,project10.exe,call,,"f1_machine: case ""program-missing""",1
+F,16,project10.exe,call,,"f1_machine: case ""plan through an alias""",1
+F,17,project10.exe,call,,"f1_machine: case ""fixture through an alias""",1
+F,18,project10.exe,call,,"f1_machine: case ""work root through an alias""",1
+F,19,project10.exe,call,,"f1_machine: case ""run folder through an alias""",1
+F,20,project10.exe,call,,"f1_machine: case ""programs through an alias""",1
+F,21,project10.exe,call,,"f1_machine: case ""work root in the run folder""",1
+F,22,project10.exe,call,,"f1_machine: case ""work root in the programs""",1
+F,23,project10.exe,call,,"f1_machine: case ""a stale file in the run folder""",1

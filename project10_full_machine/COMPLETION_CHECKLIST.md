@@ -1,6 +1,6 @@
 # The full machine — completion checklist
 
-**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** It continues [`../project10_integration/COMPLETION_CHECKLIST.md`](../project10_integration/COMPLETION_CHECKLIST.md), which describes the accepted coordinator with PROJECT-01 and is not changed.
+**Status: version 1.0.0, provisional. Not accepted, not published.** ChatGPT recommended technical acceptance in its review of Assignment 80, on the condition that the corrected evidence of Assignment 81 passes its last check. The Author's decision is open. It continues [`../project10_integration/COMPLETION_CHECKLIST.md`](../project10_integration/COMPLETION_CHECKLIST.md), which describes the accepted coordinator with PROJECT-01 and is not changed.
 
 | State | Meaning |
 |---|---|
@@ -54,7 +54,7 @@ I-01 to I-15 and I-17 to I-21 are **native**, each with the seven checks. I-16, 
 
 ## 5. §F.6, the checkpoints
 
-The values of A to F pass natively, and every earlier suite was run again: [`../docs/CHECKPOINTS_80.md`](../docs/CHECKPOINTS_80.md). These are **not formal checkpoints**: rule 1 wants accepted and published components first, and rule 2 an independent review.
+The values of A to F pass natively, and every earlier suite was run again: [`../docs/CHECKPOINTS_80.md`](../docs/CHECKPOINTS_80.md). The plan for the formal ones, which wait for publication, is in [`../docs/VERIFICATION_81.md`](../docs/VERIFICATION_81.md). The values here are **not formal checkpoints**: rule 1 wants accepted and published components first, and rule 2 an independent review.
 
 | Checkpoint | Values | Negative examples |
 |---|---|---|
@@ -67,7 +67,7 @@ The values of A to F pass natively, and every earlier suite was run again: [`../
 
 ## 6. §F.8
 
-Each gate with its evidence is in [`../docs/RELEASE_80.md`](../docs/RELEASE_80.md). Criteria 1, 1a, 2, 3, 4, and 5 are **open**.
+Each gate with its evidence is in [`../docs/VERIFICATION_81.md`](../docs/VERIFICATION_81.md). Criteria 1, 1a, 2, 3, 4, and 5 are **open**.
 
 ## 7. Earlier observations
 

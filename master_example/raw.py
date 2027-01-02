@@ -16,12 +16,15 @@ expected values together is found only by a digest kept elsewhere; the record in
 master_example/evidence/ holds the digests of the request and the report.
 
 A file, a row, or a record of a wrong shape is a problem with a name. The checks
-go on where they can, and the exit status is 1 (R79-02). This is a check of
-consistency. It does not authenticate who made a set.
+go on where they can, and the exit status is 1 (R79-02). Types count: false is
+not 0, true is not 1, and 0.0 is not 0, and a digest is 64 lowercase hexadecimal
+digits (D80-01). This is a check of consistency. It does not authenticate who
+made a set.
 """
 
 import hashlib
 import json
+import math
 import sys
 from collections import Counter
 from functools import lru_cache
@@ -35,6 +38,33 @@ CHECKS = ("X.V1", "X.V2", "X.V3", "X.V4", "version", "units", "assumptions")
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def _finite(text):
+    value = float(text)
+    if not math.isfinite(value):
+        raise ValueError("the number %s is not finite" % text[:20])
+    return value
+
+
+def _no_constant(name):
+    raise ValueError("%s is not a JSON number" % name)
+
+
+def _read(text):
+    """JSON without NaN, Infinity, or a number too large to be finite."""
+
+    return json.loads(text, parse_float=_finite, parse_constant=_no_constant)
+
+
+def _same(one, other):
+    """Equal values of equal types. Python alone says that False == 0 == 0.0. D80-01."""
+
+    return json.dumps(one, sort_keys=True) == json.dumps(other, sort_keys=True)
+
+
+def _is_digest(value):
+    return type(value) is str and len(value) == 64 and not set(value) - set("0123456789abcdef")
 
 
 def hidden(text, folders):
@@ -102,13 +132,27 @@ def _shape(about):
     if len({row["path"] for row in files}) != len(files):
         wrong.append("files of the manifest: a path stands there twice")
     if "cases" in about:
-        for row in _rows(about["cases"], "cases of the manifest", ("case",), wrong.append):
+        cases = _rows(about["cases"], "cases of the manifest", ("case",), wrong.append)
+        if len({row["case"] for row in cases}) != len(cases):
+            wrong.append("cases of the manifest: a case stands there twice")
+        for row in cases:
             if not {"exit", "expected_exit", "passed"} <= set(row):
                 wrong.append("cases of the manifest: %s has no exit, expected_exit, or passed" % row["case"])
+                continue
+            for name, kind in (("exit", int), ("expected_exit", int), ("passed", bool)):
+                if type(row[name]) is not kind:
+                    wrong.append("cases of the manifest: %s of %s is not of type %s" % (name, row["case"], kind.__name__))
+            for name in ("input_sha256", "output_sha256", "program_sha256"):
+                if name in row and not _is_digest(row[name]):
+                    wrong.append("cases of the manifest: %s of %s is not a SHA-256 digest" % (name, row["case"]))
         return wrong
     for row in _rows(about.get("processes"), "processes of the manifest", ("command",), wrong.append):
         if not {"exit", "stdout", "stderr"} <= set(row):
             wrong.append("processes of the manifest: %s has no exit, stdout, or stderr" % row["command"])
+            continue
+        for name, kind in (("exit", int), ("stdout", str), ("stderr", str)):
+            if type(row[name]) is not kind:
+                wrong.append("processes of the manifest: %s of %s is not of type %s" % (name, row["command"], kind.__name__))
     for name in ("fixtures", "pairs"):
         if type(about.get(name)) is not list or any(type(item) is not str for item in about[name]):
             wrong.append("%s of the manifest: not a list of names" % name)
@@ -167,7 +211,7 @@ def _since_0_2_0(version, report, results, check):
     ran = {(row["fixture_id"], row["stage_id"]) for row in report["stages"] if "run_id" in row}
     for row in report["contributions"]:
         if row["outcome"] == "routed" and (row["fixture_id"], row["to_stage"]) in ran:
-            check(row.get("checks_passed") == 7, "seven passed checks of source %s of %s %s" % (row["contribution_id"], row["fixture_id"], row["to_stage"]))
+            check(_same(row.get("checks_passed"), 7), "seven passed checks of source %s of %s %s" % (row["contribution_id"], row["fixture_id"], row["to_stage"]))
     for (_fixture, stage), payload in results.items():
         if stage == "P09.correspond":
             check(all(row["method"].endswith(scope) for row in payload["correspondences"]), "scope of correspond")
@@ -196,7 +240,7 @@ class Kept:
     def __init__(self, files, about, check):
         self.files, self.about, self.check = files, about, check
         self.keys, self.rules = key_columns()
-        self.report, self.request = json.loads(files["run/output.json"]), json.loads(files["run/input.json"])
+        self.report, self.request = _read(files["run/output.json"]), _read(files["run/input.json"])
         payload, say = self.report["payload"], lambda text: check(False, "report, " + text)
         self.stages = _rows(payload.get("stages"), "stages", ("fixture_id", "stage_id", "schedule"), say)
         for row in [row for row in self.stages if "run_id" in row and type(row["run_id"]) is not str]:
@@ -229,7 +273,7 @@ class Kept:
     def whole(self):
         files, check, request, report = self.files, self.check, self.request, self.report
         given = {sha(data): data for name, data in files.items() if name.startswith("given/")}
-        self.documents.update({digest: (None, "P10", json.loads(data)) for digest, data in given.items()})
+        self.documents.update({digest: (None, "P10", _read(data)) for digest, data in given.items()})
         check({name: sha(data) for name, data in files.items() if name.startswith("run/fixtures/")} == {"run/fixtures/%s.json" % d: d for d in given}, "the fixtures of the run are the given ones")
         check({row["document_sha256"] for row in request["payload"]["fixtures"]} == set(given), "the request names the given fixtures")
         check([row["sha256"] for row in report["provenance"]["inputs"]] == [sha(files["run/input.json"])] + [row["document_sha256"] for row in request["payload"]["fixtures"]], "inputs of the report")
@@ -248,9 +292,9 @@ class Kept:
         check(sorted(entries) == list(range(1, len(completed) + 1)), "the ledger has one entry for each result, 1, 2, 3, ...")
         before, runs, paths = None, [], []
         for k in sorted(entries):
-            entry = json.loads(entries[k])["payload"]
+            entry = _read(entries[k])["payload"]
             data = files.get("w/store/" + entry["path"], b"")
-            check(entry["seq"] == k and entry.get("previous_entry_sha256") == before and (entry["sha256"], entry["size"]) == (sha(data), len(data)), "ledger entry %d" % k)
+            check(_same([entry["seq"], entry.get("previous_entry_sha256"), entry["sha256"], entry["size"]], [k, before, sha(data), len(data)]), "ledger entry %d" % k)
             before = sha(entries[k])
             runs.append(entry["run_id"])
             paths.append("w/store/" + entry["path"])
@@ -276,7 +320,7 @@ class Kept:
             return
         check(state == ("completed", "ok", "accepted"), name + ": a completed stage ran and was accepted")
         output = files["w/%s/output.json" % run]
-        found = json.loads(output)
+        found = _read(output)
         check(sha(output) == row["output_sha256"], name + ": the output is the reported one")
         check([(r["name"], r["sha256"]) for r in found["provenance"]["inputs"]] == [("input.json", sha(entry))], name + ": the output names its request")
         # The accepted PROJECT-01 release writes no producer header; see docs/CANDIDATE_78.md.
@@ -295,7 +339,7 @@ class Kept:
         own = self.keys[row["stage_id"][:3]]
         places = [("request", "w/requests/%s.json")] + ([("output", "w/%s/output.json")] if row["schedule"] == "completed" else [])
         for kind, place in places:
-            document = json.loads(self.files[place % row["run_id"]])
+            document = _read(self.files[place % row["run_id"]])
             self.read.append(document)  # Held, so that its id stays its own.
             for ref in document["payload"].get("sources", ()):
                 run, component, source = self.documents.get(ref["source_document_sha256"], ("unknown", None, None))
@@ -313,7 +357,7 @@ class Kept:
         for row in self.tables["edges"]:
             if row["outcome"] == "routed" and "to_run" in row:
                 key = tuple(row[k] for k in ("fixture_id", "to_stage", "from_fixture", "edge_id"))
-                self.check(judged.get(key) == dict.fromkeys(CHECKS, True), "seven passed checks of %s %s %s %s" % key)
+                self.check(_same(judged.get(key), dict.fromkeys(CHECKS, True)), "seven passed checks of %s %s %s %s" % key)
 
     def additions(self):
         if self.about["artifact_version"] != "0.1.0":
@@ -325,7 +369,7 @@ def record_problems(folder):
 
     folder = Path(folder)
     try:
-        about = json.loads((folder / "MANIFEST.json").read_text(encoding="utf-8"))
+        about = _read((folder / "MANIFEST.json").read_text(encoding="utf-8"))
         kind = "direct" if "cases" in about else "native"
         label = about["label"]
     except (OSError, KeyError, ValueError, TypeError, RecursionError):
@@ -336,13 +380,13 @@ def record_problems(folder):
     if not path.is_file():
         return ["the record %s is missing" % path.name]
     try:
-        record = json.loads(path.read_text(encoding="utf-8"))
+        record = _read(path.read_text(encoding="utf-8"))
     except (OSError, ValueError, RecursionError) as broken:
         return ["the record %s: %s" % (path.name, _reason(broken))]
     if type(record) is not dict:
         return ["the record %s is not an object" % path.name]
     if kind == "direct":
-        return [] if type(record.get("cases")) is list and record["cases"] == about["cases"] else ["the record has other cases"]
+        return [] if type(record.get("cases")) is list and _same(record["cases"], about["cases"]) else ["the record has other cases"]
     return ["the record names another %s" % name for name, place in (("request", "input"), ("report", "output"))
             if not (folder / ("run/%s.json" % place)).is_file() or record.get(name + "_sha256") != sha((folder / ("run/%s.json" % place)).read_bytes())]
 
@@ -352,7 +396,7 @@ def verify(folder):
 
     folder = Path(folder)
     try:
-        about = json.loads((folder / "MANIFEST.json").read_text(encoding="utf-8"))
+        about = _read((folder / "MANIFEST.json").read_text(encoding="utf-8"))
         files = {path.relative_to(folder).as_posix(): path.read_bytes() for path in folder.rglob("*") if path.is_file()}
         files.pop("MANIFEST.json")
     except (OSError, ValueError, RecursionError) as broken:

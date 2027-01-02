@@ -1,6 +1,6 @@
 # PROJECT-08 completion record — Goals, outcomes and catalogue logic
 
-**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
+**Status: version 1.0.0, provisional. Not accepted, not published.** ChatGPT recommended technical acceptance in its review of Assignment 80, on the condition that the corrected evidence of Assignment 81 passes its last check. The Author's decision is open. This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
 
 ## 1. Identity
 
@@ -21,8 +21,8 @@
 ## 3. Design
 
 - Five documents in [`design/`](design/). They were written in the same assignment as the code; the code was not started from an approved design. The Author allowed this for Assignments 77 to 79
-- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79. A separate approval of this design: **none yet**
-- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 79, in the review archive
+- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79, and approved Assignment 81. A separate approval of this design: **none yet**
+- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 80, in the review archive
 - Expected results: from README §F.5, §G.7, §G.8 and by hand. None was taken from the program
 
 ## 4. Interface
@@ -38,7 +38,7 @@
 - Independent oracle: described in [`design/EXPECTED_RESULTS.md`](design/EXPECTED_RESULTS.md)
 - Mutation test of `core.py`, `component.py`, `verify.py`: 180 changed programs were noticed, 0 were not. Each of those is judged in `review/MUTATION_JUDGEMENT_78.md`, `_79.md`, and `_80.md`, which are in the review archive and not in the repository
 - Failures kept in the record: `review/FAULTS_77.txt` to `review/FAULTS_80.txt` of the review archive
-- ChatGPT ran the 1,480 tests of version 0.3.0 twice on Linux: none failed, 5 skipped. For version 1.0.0 Linux is **open**. A second Windows computer: not run
+- ChatGPT ran the 1,511 tests of version 1.0.0, as it stood in Assignment 80, twice on Linux: 1,506 passed, 5 skipped, none failed, with the fingerprints of Windows. After the correction of the evidence checker in Assignment 81 this is to be repeated. A second Windows computer: not run
 
 ## 6. Program
 
@@ -51,7 +51,7 @@
 
 ## 7. Requirements, code, tests, and native evidence
 
-Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
+Read from [`../docs/EVIDENCE_LINKS_81.csv`](../docs/EVIDENCE_LINKS_81.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Native* means that the exit and the values or the refusal of this ID were compared with an expectation that does not come from the program. An error ID can have several forms; the evidence names the one that was seen. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
 
 | ID | Code | Tests | Code ran in the tests | Native evidence |
 |---|---|---|---|---|
@@ -60,19 +60,19 @@ Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Cod
 | P08.V3 | `verify.py` | `test_each_check_refuses_damage`, `test_v4_v5_are_about_the_request`, `test_checks_accept_every_right_answer`, `test_v2_refuses_a_shape_without_an_episode` | yes | checked inside each answer, **indirect**: 19 completed stages of P08 in 7 sets |
 | P08.V4 | `verify.py` | `test_each_check_refuses_damage`, `test_v4_v5_are_about_the_request`, `test_checks_accept_every_right_answer`, `test_v2_refuses_a_shape_without_an_episode` | yes | checked inside each answer, **indirect**: 19 completed stages of P08 in 7 sets |
 | P08.V5 | `component.py`, `verify.py` | `test_sources_of_two_documents_with_one_count`, `test_each_check_refuses_damage`, `test_v4_v5_are_about_the_request`, `test_checks_accept_every_right_answer`, `test_v2_refuses_a_shape_without_an_episode` | yes | checked inside each answer, **indirect**: 19 completed stages of P08 in 7 sets |
-| P08.E1 | `component.py` | `test_e_malformed`, `test_unknown_status`, `test_an_episode_needs_its_own_curve` | yes | case: f1_groups: case "N-10 no valence", exit 2 |
-| M-G1 | `outcome` | `test_m_g1` | yes | value compared: f1_m: M-G1 |
-| M-G2 | `outcome` | `test_m_g2_all_four_combinations` | yes | value compared: f1_story: E2, E3, E4 |
-| M-G3 | `outcome` | `test_m_g3_n_11_incomplete` | yes | value compared: f1_bound: E5 |
-| M-G4 | `outcome` | `test_m_g4_n_9_affine_without_training_match` | yes | case: f1_groups: case "N-9 affine without a match", exit 0 |
-| M-G5 | `shared`, `implication` | `test_m_g5` | yes | value compared: f1_m: M-G5 |
-| N-9 | `outcome` | `test_m_g4_n_9_affine_without_training_match` | yes | case: f1_groups: case "N-9 affine without a match", exit 0 |
-| N-10 | `outcome` | `test_n_10_valence_is_supplied_never_inferred` | yes | case: f1_groups: case "N-10 no valence", exit 2; f1_path: fixture N10 |
+| P08.E1 | `component.py` | `test_e_malformed`, `test_unknown_status`, `test_an_episode_needs_its_own_curve` | yes | **native**, this case compared: f1_groups: case "N-10 no valence", exit 2; g1_supplement: case "N-10 a valence with the E5 journey" |
+| M-G1 | `outcome` | `test_m_g1` | yes | **native**, values compared with the README: f1_m: fixture M, P08.outcome |
+| M-G2 | `outcome` | `test_m_g2_all_four_combinations` | yes | **native**, values compared with the README: f1_m: fixture M, P08.outcome; f1_story: fixture E2, P08.outcome; f1_story: fixture E3, P08.outcome; f1_story: fixture E4, P08.outcome |
+| M-G3 | `outcome` | `test_m_g3_n_11_incomplete` | yes | **native**, values compared with the README: f1_bound: fixture E5, P07.journey; f1_bound: fixture E5, P08.outcome |
+| M-G4 | `outcome` | `test_m_g4_n_9_affine_without_training_match` | yes | **native**, values compared with the README: g1_supplement: case "M-G4 (1, 1, 1, 1, 1, 1)", exit 0 |
+| M-G5 | `shared`, `implication` | `test_m_g5` | yes | **native**, values compared with the README: f1_m: fixture M, P08.catalogue |
+| N-9 | `outcome` | `test_m_g4_n_9_affine_without_training_match` | yes | **native**, values compared with the README: f1_groups: case "N-9 affine without a match", exit 0 |
+| N-10 | `outcome` | `test_n_10_valence_is_supplied_never_inferred` | yes | **native**, values compared with the README: f1_path: fixture N10, P08.outcome; g1_supplement: case "N-10 a valence with the E5 journey", exit 2 |
 
 ## 8. Limits and review
 
 - None beyond the 1 MiB document.
 - Dependencies: none; `machine_component` 1.0.0; the accepted exchange, runner, and sorter
-- Independent review: **open**
+- Independent review: ChatGPT recommends technical acceptance of this component in its review of Assignment 80. Its check of Assignment 81 is **open**
 - Author's decision: **open**
-- Commits: local only, authorized in Assignment 80. Publication: **not authorized**
+- Commits: local only, authorized in Assignment 80. This record is part of a proposed fifth commit. Publication: **not authorized**

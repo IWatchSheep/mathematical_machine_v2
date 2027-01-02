@@ -1,0 +1,80 @@
+id,what,kind,native place,SHA-256 of the native document,result
+M-0,"w1, lcm, union",output,"f1_groups: case ""M-0"", exit 0",4c88c453dfca9f96c2803d35e9b2541e1d9e401896d531d4be04322671ca8170,equal
+M-A1,row2.G,output,"f1_m: fixture M, P02.fit-rows",a8d60d29861dff6066d77e42024963dca59d0779e18a6bfc7eb327c81a65822a,equal
+M-A1,row3.G,output,"f1_m: fixture M, P02.fit-rows",a8d60d29861dff6066d77e42024963dca59d0779e18a6bfc7eb327c81a65822a,equal
+M-A2,G-fit,output,"f1_m: fixture M, P02.fit-rows",a8d60d29861dff6066d77e42024963dca59d0779e18a6bfc7eb327c81a65822a,equal
+M-A3,S-fit widths,output,"f1_m: fixture M, P02.fit-rows",a8d60d29861dff6066d77e42024963dca59d0779e18a6bfc7eb327c81a65822a,equal
+M-A3,ratios 4 and 3,derived,"f1_m: fixture M, P02.fit-rows",a8d60d29861dff6066d77e42024963dca59d0779e18a6bfc7eb327c81a65822a,equal
+M-A4,"skeletons (1,1) and (1,1,1,1)",output,"f1_m: fixture M, P02.skeleton",9fd4203a0120d9e349251cafab9777bc741c27a0ed9ff74761f962023f268408,equal
+M-B1,M1,output,"f1_m: fixture M, P03.merge",6b49e89f194df6db7629c21ebb20c36d61c898b4571c32aaff8caa9b8d01433d,equal
+M-B2,"4 and 3, coprime",output,"f1_m: fixture M, P03.merge",6b49e89f194df6db7629c21ebb20c36d61c898b4571c32aaff8caa9b8d01433d,equal
+M-B3,"4 + 6Z, lcm 6, 12 units",output,"f1_m: fixture M, P03.merge",6b49e89f194df6db7629c21ebb20c36d61c898b4571c32aaff8caa9b8d01433d,equal
+M-B3,"shared lines in [0, 13] are 4 and 10",derived,"f1_m: fixture M, P03.merge",6b49e89f194df6db7629c21ebb20c36d61c898b4571c32aaff8caa9b8d01433d,equal
+M-B4,product identities hold; 1/2 * 6 = 3 = 2 * 3/2,output,"f1_m: fixture M, P03.merge",6b49e89f194df6db7629c21ebb20c36d61c898b4571c32aaff8caa9b8d01433d,equal
+M-B5,"union from 4, not uniform",output,"f1_m: fixture M, P03.merge",6b49e89f194df6db7629c21ebb20c36d61c898b4571c32aaff8caa9b8d01433d,equal
+M-B5,meet (12): the two rows share no inner cut,derived,"f1_m: fixture M, P03.merge",6b49e89f194df6db7629c21ebb20c36d61c898b4571c32aaff8caa9b8d01433d,equal
+M-C1,26 columns,output,"f1_m: fixture M, P04.row1",c2db0d48bc1652cfd65fa66e5bf217db1393c3379b356700bb7ed70ea3eb09b0,equal
+M-C2,group indices,output,"f1_m: fixture M, P04.row1",c2db0d48bc1652cfd65fa66e5bf217db1393c3379b356700bb7ed70ea3eb09b0,equal
+M-C2s,"sound indices, all aligned, none required",output,"f1_m: fixture M, P04.row1",c2db0d48bc1652cfd65fa66e5bf217db1393c3379b356700bb7ed70ea3eb09b0,equal
+M-C3,finish 10 at 20,output,"f1_m: fixture M, P04.row1",c2db0d48bc1652cfd65fa66e5bf217db1393c3379b356700bb7ed70ea3eb09b0,equal
+M-C4,"[20, 26], 6",output,"f1_m: fixture M, P04.row1",c2db0d48bc1652cfd65fa66e5bf217db1393c3379b356700bb7ed70ea3eb09b0,equal
+M-C5,"5/4 not aligned, 26 columns",output,"f1_bound: fixture Mprime, P04.row1",427f80162f3da3cfe2d99010bbe1e1627856f0da4ceeea67c09a0dd423f2dc1e,equal
+M-C5,S-fit width 1/4,output,"f1_bound: fixture Mprime, P02.fit-rows",759456f3d5257d92142b084e512fce226f900c9c713727a5c997f2784750cb00,equal
+M-D1,samples and shapes,output,"f1_m: fixture M, P05.trajectory",abf8f21e0ed224298e0543c67b3bd53ed92e3dd61c98e4df7d93bfebe05aff05,equal
+M-D2,"the given curve (1,1,1,1,1,1): samples and shapes",output,"f1_groups: case ""M-D6 (1, 1, 1, 1, 1, 1)"", exit 0",e3adf633df9cb5edd2b890b7dfbe91af2082286a1c208815245d823d625d7241,equal
+M-D3,"(3,2,1): samples and shapes",output,"f1_other: fixture Other, P05.trajectory",0303da9dd6ded058dd86c70deaa43f6983ca1056bf74f8006839f3371dfc69bc,equal
+M-D3,"(3,2,1): samples and shapes",output,"f1_story: fixture E2, P05.trajectory",a6429aad90ba8ecae30d4d3a3d2ac0492034c849634c79eeaeda5707039f2002,equal
+M-D3,"(3,2,1): samples and shapes",output,"f1_story: fixture E4, P05.trajectory",9a3fa6c94f818f0b97d2f264b3519042d488d14479ddb89555be9521c2203bf0,equal
+M-D5,samples and shapes,output,"f1_groups: case ""M-D5 (2, 1, 3)"", exit 0",3940c4dc6eeba815258e9dec0b5d517ae0dd2c2ba05458d4f2b15fd37d989f90,equal
+M-D6,"(2,2,2) to (4,4,4) stays affine",output,"f1_groups: case ""M-D6 (2, 2, 2)"", exit 0",ca4a38847601507b81a005ef9709915a972fca2af507a393b91d6b151de575bf,equal
+M-D6,"(1,...,1) to (2,...,2): staircase affine to mixed",output,"f1_groups: case ""M-D6 (1, 1, 1, 1, 1, 1)"", exit 0",e3adf633df9cb5edd2b890b7dfbe91af2082286a1c208815245d823d625d7241,equal
+M-D7,"4, 7, 7, 14",output,"f1_m: fixture M, P05.census",6a21fc2af6f2485ef48d0cff3c69e5500fc0222c67d6001109839554af69436c,equal
+M-E1,6,output,"f1_m: fixture M, P06.arithmetic",1abdb1914528711f9047fed66cbf91d1716c4389b5c16880122a909700af8067,equal
+M-E2,four structures,output,"f1_m: fixture M, P06.arithmetic",1abdb1914528711f9047fed66cbf91d1716c4389b5c16880122a909700af8067,equal
+M-E3,"12: tau 6, B 4, A 6, not squarefree",output,"f1_m: fixture M, P06.arithmetic",1abdb1914528711f9047fed66cbf91d1716c4389b5c16880122a909700af8067,equal
+M-E4,"(4, 3) is a coprime pair of 12",output,"f1_m: fixture M, P06.arithmetic",1abdb1914528711f9047fed66cbf91d1716c4389b5c16880122a909700af8067,equal
+M-F1,arrival at 6,output,"f1_m: fixture M, P07.journey",7d6dc57245e35e3a32c55dd8db95e661bc37cff2956e1afa5d4ee497898ec319,equal
+M-F1,its state is B,derived,"f1_m: fixture M, P07.journey",7d6dc57245e35e3a32c55dd8db95e661bc37cff2956e1afa5d4ee497898ec319,equal
+M-F2,"A [0, 8], B [8, 20]: 8 and 12 columns",output,"f1_m: fixture M, P07.journey",7d6dc57245e35e3a32c55dd8db95e661bc37cff2956e1afa5d4ee497898ec319,equal
+M-F3,levels and knots,output,"f1_m: fixture M, P07.journey",7d6dc57245e35e3a32c55dd8db95e661bc37cff2956e1afa5d4ee497898ec319,equal
+M-F4,"(8, 12, 6)",output,"f1_m: fixture M, P07.journey",7d6dc57245e35e3a32c55dd8db95e661bc37cff2956e1afa5d4ee497898ec319,equal
+M-G1,"success, affine, match",output,"f1_m: fixture M, P08.outcome",febeff2c244239f349738318b0f3ec75bfe740e4a76cb2088ca922b232615ecc,equal
+M-G2,E1 = M,output,"f1_m: fixture M, P08.outcome",febeff2c244239f349738318b0f3ec75bfe740e4a76cb2088ca922b232615ecc,equal
+M-G2,E2,output,"f1_story: fixture E2, P08.outcome",88989ed9dc483ea5be2a592a8c022d78a5da875475a4a6a7425d42f5a310a456,equal
+M-G2,E3,output,"f1_story: fixture E3, P08.outcome",9edec6e45104631ae54d3f64fb12b051aed83ad451cb256d155b78db9716e0ae,equal
+M-G2,E4,output,"f1_story: fixture E4, P08.outcome",e60bcb33d5590a6591a2b855cd5091e7f749d96c326ea524f58da86ab33758d1,equal
+M-G3,no eta,output,"f1_bound: fixture E5, P07.journey",4d154663f2b7aa08baff3e32a40798f9556411ce1f7a9d79ed16246cd968af6f,equal
+M-G3,"incomplete, no beta",output,"f1_bound: fixture E5, P08.outcome",6a6b90456d2abcecbc37f4b8147896ac570e3a0f8531cb349d8c89c86fdc82b7,equal
+M-G5,"shared, and three implications",output,"f1_m: fixture M, P08.catalogue",e806fdc029120645705ec6fc8fee33669a1a49f9ba2fdd6226487cc1c5072e1b,equal
+M-H1,"(8, 12, 6) on 26, two readings",output,"f1_m: fixture M, P09.project",a6539215a3ef79df18c0f948315124125da8f48d4fbe7c7f04a63581aef379a8,equal
+M-H2,"(2, 4) on 6, another chain",output,"f1_m: fixture M, P09.project",a6539215a3ef79df18c0f948315124125da8f48d4fbe7c7f04a63581aef379a8,equal
+M-H3,twin: the same skeleton,output,"f1_m: fixture M-Twin, P09.project",2575616880c89aeaefc450cb3e69e0f7cba804354dcb58ce9bf63f2fc718744d,equal
+M-H3,"twin: (8, 12, 6)",output,"f1_m: fixture Twin, P07.journey",766918707e1266295eae17d0e0eb145a387c202cba187ae26b7c63ea194da17e,equal
+M-H3,twin: w1 = 1,output,"f1_m: fixture Twin, P03.merge",0fb0a4fd17d7e24fcd2a29e1d395a9754292b26cc6f540f20a77e2d697994928,equal
+M-H3,E1 and E3: the same skeleton,output,"f1_story: fixture E3, P07.journey",3bef8d5790dc03c3c9dc00f6fc9ada0c7c5bea63f65d590f05cf53fe7cb8adc4,equal
+M-H3,E1 and E3: another beta,output,"f1_story: fixture E3, P08.outcome",9edec6e45104631ae54d3f64fb12b051aed83ad451cb256d155b78db9716e0ae,equal
+M-H4,forgotten and preserved,output,"f1_other: fixture M-Other, P09.losses",c3d7f3c36d1fa0ac4e4cbd18a69aec82f1ea06147f68569d457db962319d2a77,equal
+N-1,1/4; 8 and 6; no common cycle; only the width product; no union,output,"f1_groups: case ""N-1 no common cycle"", exit 0",9e81600792c5a3a6f43b5ff0a8baaaf15ad0482f9843b97ea120c2c0c5b3fa26,equal
+N-2,"both unconstrained, no lattice",output,"f1_groups: case ""N-2 empty and singleton"", exit 0",f54c33e5d120c4c644ee1ea58a7feca4de6e607ff6c5cecc32a10d7bcd13f707,equal
+N-3,UnsupportedInput with its place (a float as the end of a sound),output,"f1_groups: case ""N-3 a float"", exit 2",74f6c609fe166693b9c9397edc7ae7697faff50756a6b65df5053e94b37da624,equal
+N-4,off-grid,output,"f1_noterm: fixture N4, P04.row1",b853865a429c33c6013901e9baa6f02cfd1a29ed9b33211db525788dd89a0fb9,equal
+N-5a,invalid-span,output,"f1_noterm: fixture N5a, P04.row1",d3060926c8f776085e0c9d45c75a55a11a2fb10bafa69f8da069dcb89713645a,equal
+N-5b,not-at-finish,output,"f1_noterm: fixture N5b, P04.row1",bb7ccd38060f64c9a5fa2b14ee078a5099c38f134aaa3f31fb726b7fba1ecd2a,equal
+N-6,"(6, 8), prefix A to B, no episode",output,"f1_path: fixture N6, P07.journey",8da943a8db1bf15686e924a7c2d0a494e72e829d9196ef7b458d324069160028,equal
+N-7,missing edge A to M,output,"f1_path: fixture N7, P07.journey",b458e71c382719028a916f507deb08d983a592ec824b6d47bdcd2e0a39aba384,equal
+N-8,"prime 5, convex",output,"f1_groups: case ""N-8 (3, 2)"", exit 0",48578ac99a5d804a804e2a27fa38d434f1b734860a278b3ce09c7547bb6100c0,equal
+N-9,"affine, no match",output,"f1_groups: case ""N-9 affine without a match"", exit 0",ac64119f6ffc3bde524c281e775749a14f7050aa6b4177ff7a4a4b6b3d43f292,equal
+N-10,no valence on a completed episode,output,"f1_path: fixture N10, P08.outcome",2e2d765a518ff640188674f8165cd86be74662eea1dc1c8ba940d68b526d7f80,equal
+N-11,"path A, A1, M, B1",output,"f1_bound: fixture E5, P07.journey",4d154663f2b7aa08baff3e32a40798f9556411ce1f7a9d79ed16246cd968af6f,equal
+N-11,outcome incomplete,output,"f1_bound: fixture E5, P08.outcome",6a6b90456d2abcecbc37f4b8147896ac570e3a0f8531cb349d8c89c86fdc82b7,equal
+N-12,"1/2; 1 and 3; (1,1,1) uniform",output,"f1_groups: case ""N-12 uniform union"", exit 0",fcb74f44256220e96bf9ccdff81582afe6c4b3be81b4d6012d4466e2cafd90d2,equal
+S-1,"start, groups, finish, terminal",output,"f1_shift: fixture S1, P04.row1",ec87de023f5f648835e8c6b7bedcfe5918257b8ce5d068616bbdd06051667083,equal
+S-1,"M1, M2 base, 12 units",output,"f1_shift: fixture S1, P03.merge",6e6e2454387f50f1f3fcfd7fda61a4387f2cbd46f1473abcd75b73f4afc5fe36,equal
+S-2,"start, groups, finish, terminal",output,"f1_shift: fixture S2, P04.row1",824fd010e8044b6d62e353dd142fb2bec6648ba5c97134156fed16d4d40ec56a,equal
+S-2,"M1, M2 base, 12 units",output,"f1_shift: fixture S2, P03.merge",15eede8a924fdcb158877851204c70b4566e522e90523c21e56e41ffdc99b054,equal
+Gap-in-group,the group span is unchanged,output,"f1_bound: fixture Gap, P04.row1",28400df965767768850fadb3644aa02384cf15c778e22c45a16b81343a14c905,equal
+Blocked,"P05 blocked by P04, without a run",output,"f1_noterm: fixture N4, report",4c5a46169077e2a69cc39feb40e1feb079465a49707454df84670042191cc677,equal
+Blocked,episode terminal-not-valid,output,"f1_noterm: fixture N4, P07.journey",2d9364932cbb3b0fb19280cbf5ccef61ebc1ced6ac8f03720c987bea7d704b90,equal
+M-D4,samples and shapes,output,"g1_supplement: case ""M-D4 (1, 2, 3)"", exit 0",53e1dd7662e08353fcaba8f5e7a0c128f5604f1a4da1e17e7f2229ee8cd41634,equal
+M-G4,"affine, no match",output,"g1_supplement: case ""M-G4 (1, 1, 1, 1, 1, 1)"", exit 0",7c461ca79086c93a77a1b0832ee807393d1a62a6a86e77235875fed108ca3b05,equal
+N-10,a valence with the E5 journey,output,"g1_supplement: case ""N-10 a valence with the E5 journey"", exit 2",0025f964be479f6e663ce91a6a4ae09692fa8daa9ef995bb1fbbd49ec013fb18,equal

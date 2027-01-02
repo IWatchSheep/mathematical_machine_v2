@@ -1,6 +1,6 @@
 # PROJECT-04 completion record — Row 1 and boundary preservation
 
-**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
+**Status: version 1.0.0, provisional. Not accepted, not published.** ChatGPT recommended technical acceptance in its review of Assignment 80, on the condition that the corrected evidence of Assignment 81 passes its last check. The Author's decision is open. This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
 
 ## 1. Identity
 
@@ -21,8 +21,8 @@
 ## 3. Design
 
 - Five documents in [`design/`](design/). They were written in the same assignment as the code; the code was not started from an approved design. The Author allowed this for Assignments 77 to 79
-- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79. A separate approval of this design: **none yet**
-- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 79, in the review archive
+- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79, and approved Assignment 81. A separate approval of this design: **none yet**
+- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 80, in the review archive
 - Expected results: from README §F.5, §G.7, §G.8 and by hand. None was taken from the program
 
 ## 4. Interface
@@ -38,7 +38,7 @@
 - Independent oracle: described in [`design/EXPECTED_RESULTS.md`](design/EXPECTED_RESULTS.md)
 - Mutation test of `core.py`, `component.py`, `verify.py`: 153 changed programs were noticed, 4 were not. Each of those is judged in `review/MUTATION_JUDGEMENT_78.md`, `_79.md`, and `_80.md`, which are in the review archive and not in the repository
 - Failures kept in the record: `review/FAULTS_77.txt` to `review/FAULTS_80.txt` of the review archive
-- ChatGPT ran the 1,480 tests of version 0.3.0 twice on Linux: none failed, 5 skipped. For version 1.0.0 Linux is **open**. A second Windows computer: not run
+- ChatGPT ran the 1,511 tests of version 1.0.0, as it stood in Assignment 80, twice on Linux: 1,506 passed, 5 skipped, none failed, with the fingerprints of Windows. After the correction of the evidence checker in Assignment 81 this is to be repeated. A second Windows computer: not run
 
 ## 6. Program
 
@@ -51,7 +51,7 @@
 
 ## 7. Requirements, code, tests, and native evidence
 
-Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
+Read from [`../docs/EVIDENCE_LINKS_81.csv`](../docs/EVIDENCE_LINKS_81.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Native* means that the exit and the values or the refusal of this ID were compared with an expectation that does not come from the program. An error ID can have several forms; the evidence names the one that was seen. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
 
 | ID | Code | Tests | Code ran in the tests | Native evidence |
 |---|---|---|---|---|
@@ -62,28 +62,28 @@ Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Cod
 | P04.V5 | `verify.py` | `test_each_check_refuses_damage`, `test_v6_refuses_every_wrong_status`, `test_v5_v6_on_the_terminal`, `test_checks_accept_every_right_answer` | yes | checked inside each answer, **indirect**: 19 completed stages of P04 in 7 sets |
 | P04.V6 | `verify.py` | `test_each_check_refuses_damage`, `test_v6_refuses_every_wrong_status`, `test_v5_v6_on_the_terminal`, `test_checks_accept_every_right_answer` | yes | checked inside each answer, **indirect**: 19 completed stages of P04 in 7 sets |
 | P04.V7 | `verify.py` | `test_each_check_refuses_damage`, `test_v6_refuses_every_wrong_status`, `test_v5_v6_on_the_terminal`, `test_checks_accept_every_right_answer` | yes | checked inside each answer, **indirect**: 19 completed stages of P04 in 7 sets |
-| P04.E1 | `component.py`, `build_row1` | `test_e_malformed`, `test_types`, `test_exact_piece`, `test_a_sound_may_touch_both_ends_of_the_piece`, `test_gaps_in_the_numbering` | yes | **none: tests only** |
-| P04.N1 | `terminal` | `test_absent_and_outside_piece`, `test_a_terminal_before_the_piece_is_outside` | yes | **none: tests only** |
-| P04.N2 | `terminal` | `test_n_5b_not_at_finish` | yes | case: f1_noterm: fixture N5b |
-| P04.N3 | `terminal` | `test_n_4_off_grid` | yes | case: f1_noterm: fixture N4 |
-| P04.N4 | `terminal` | `test_n_5a_invalid_span` | yes | case: f1_noterm: fixture N5a |
-| P04.N5 | `terminal` | `test_absent_and_outside_piece`, `test_a_terminal_before_the_piece_is_outside` | yes | **none: tests only** |
+| P04.E1 | `component.py`, `build_row1` | `test_e_malformed`, `test_types`, `test_exact_piece`, `test_a_sound_may_touch_both_ends_of_the_piece`, `test_gaps_in_the_numbering` | yes | **native**, this case compared: g1_supplement: case "P04.E1 piece start off the lattice"; g1_supplement: case "P04.E1 finish off the lattice"; g1_supplement: case "P04.E1 sound outside the piece"; g1_supplement: case "P04.E1 piece ends where it starts" |
+| P04.N1 | `terminal` | `test_absent_and_outside_piece`, `test_a_terminal_before_the_piece_is_outside` | yes | **native**, this case compared: g1_supplement: case "P04.N1 no terminal end" |
+| P04.N2 | `terminal` | `test_n_5b_not_at_finish` | yes | **native**, this case compared: f1_noterm: fixture N5b |
+| P04.N3 | `terminal` | `test_n_4_off_grid` | yes | **native**, this case compared: f1_noterm: fixture N4 |
+| P04.N4 | `terminal` | `test_n_5a_invalid_span` | yes | **native**, this case compared: f1_noterm: fixture N5a |
+| P04.N5 | `terminal` | `test_absent_and_outside_piece`, `test_a_terminal_before_the_piece_is_outside` | yes | **native**, this case compared: g1_supplement: case "P04.N5 terminal outside the piece" |
 | P04.OP.ROW1 | `build_row1` | `test_m_c1_columns` | yes | command answered, **indirect**: P04.row1 completed 19 times |
 | P04.OP.TERMINAL | `terminal` | `test_terminal_status_against_its_definitions` | yes | command answered, **indirect**: P04.row1 completed 19 times |
-| M-C1 | `build_row1` | `test_m_c1_columns`, `test_columns_cover_the_piece_without_gap` | yes | value compared: f1_m: M-C1, M-C1 columns |
-| M-C2 | `build_row1` | `test_m_c2_required_boundaries` | yes | value compared: f1_m: M-C2 row2, M-C2 row3 |
-| M-C3 | `finish_line`, `terminal` | `test_m_c3_m_c4_terminal`, `test_a_given_finish_replaces_the_default` | yes | value compared: f1_m: M-C3 M-C4 |
-| M-C4 | `finish_line`, `terminal` | `test_m_c3_m_c4_terminal`, `test_a_given_finish_replaces_the_default` | yes | value compared: f1_m: M-C3 M-C4 |
-| M-C5 | `build_row1` | `test_m_c5_m_prime`, `test_an_off_grid_line_is_never_an_index` | yes | case: f1_bound: fixture Mprime |
-| N-4 | `terminal` | `test_n_4_off_grid` | yes | case: f1_noterm: fixture N4 |
-| N-5a | `terminal` | `test_n_5a_invalid_span` | yes | case: f1_noterm: fixture N5a |
-| N-5b | `terminal` | `test_n_5b_not_at_finish` | yes | case: f1_noterm: fixture N5b |
-| M-C2s | `build_row1` | `test_m_c2s_sound_boundaries` | yes | value compared: f1_m: M-C2s row2, M-C2s row3 |
+| M-C1 | `build_row1` | `test_m_c1_columns`, `test_columns_cover_the_piece_without_gap` | yes | **native**, values compared with the README: f1_m: fixture M, P04.row1 |
+| M-C2 | `build_row1` | `test_m_c2_required_boundaries` | yes | **native**, values compared with the README: f1_m: fixture M, P04.row1 |
+| M-C3 | `finish_line`, `terminal` | `test_m_c3_m_c4_terminal`, `test_a_given_finish_replaces_the_default` | yes | **native**, values compared with the README: f1_m: fixture M, P04.row1 |
+| M-C4 | `finish_line`, `terminal` | `test_m_c3_m_c4_terminal`, `test_a_given_finish_replaces_the_default` | yes | **native**, values compared with the README: f1_m: fixture M, P04.row1 |
+| M-C5 | `build_row1` | `test_m_c5_m_prime`, `test_an_off_grid_line_is_never_an_index` | yes | **native**, values compared with the README: f1_bound: fixture Mprime, P04.row1; f1_bound: fixture Mprime, P02.fit-rows |
+| N-4 | `terminal` | `test_n_4_off_grid` | yes | **native**, values compared with the README: f1_noterm: fixture N4, P04.row1 |
+| N-5a | `terminal` | `test_n_5a_invalid_span` | yes | **native**, values compared with the README: f1_noterm: fixture N5a, P04.row1 |
+| N-5b | `terminal` | `test_n_5b_not_at_finish` | yes | **native**, values compared with the README: f1_noterm: fixture N5b, P04.row1 |
+| M-C2s | `build_row1` | `test_m_c2s_sound_boundaries` | yes | **native**, values compared with the README: f1_m: fixture M, P04.row1 |
 
 ## 8. Limits and review
 
 - At most 5,000 columns.
 - Dependencies: PROJECT-02 core 1.0.0; `machine_component` 1.0.0; the accepted exchange, runner, and sorter
-- Independent review: **open**
+- Independent review: ChatGPT recommends technical acceptance of this component in its review of Assignment 80. Its check of Assignment 81 is **open**
 - Author's decision: **open**
-- Commits: local only, authorized in Assignment 80. Publication: **not authorized**
+- Commits: local only, authorized in Assignment 80. This record is part of a proposed fifth commit. Publication: **not authorized**

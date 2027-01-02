@@ -13,8 +13,8 @@
 | Native `P01.count` through the coordinator, `n = 6` | Accepted and published, `0b58b3299a796190ae7e795804c3b7eeecc9597d` |
 | Native `P01.count` through the coordinator, `n` = 1, 4, and 12 | Accepted and published, `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827` |
 | PROJECT-10 with PROJECT-01: all five commands, ten named inputs, and the command `machine` | Reviews and native results accepted on 2026-12-31. [`docs/PROJECT_10_WITH_PROJECT_01.md`](docs/PROJECT_10_WITH_PROJECT_01.md) |
-| PROJECT-02 through PROJECT-09 | **Version 1.0.0, provisional, not accepted, not published.** Built from local commits in Assignment 80. Waiting for ChatGPT's final review and the Author's decision |
-| Complete PROJECT-10 real-mode integration, all nine projects | **Version 1.0.0, provisional, not accepted, not published.** [`docs/RELEASE_80.md`](docs/RELEASE_80.md) |
+| PROJECT-02 through PROJECT-09 | **Version 1.0.0, provisional, not accepted, not published.** Built from local commits in Assignment 80. Assignment 81 corrected the evidence checker. Waiting for ChatGPT's last check and the Author's decision |
+| Complete PROJECT-10 real-mode integration, all nine projects | **Version 1.0.0, provisional, not accepted, not published.** [`docs/RELEASE_80.md`](docs/RELEASE_80.md), [`docs/VERIFICATION_81.md`](docs/VERIFICATION_81.md) |
 
 On 2026-12-28 Assignment 56 published commit `eb4ecde1e820e8c9dfe264dd77f6dcc47b089827` and its documentation correction, commit `4b600412dd95fb78eb8b0a1e8445abcba63b5cc0`, on `main`. The Git history shows every later publication.
 

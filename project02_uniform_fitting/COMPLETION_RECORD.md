@@ -1,6 +1,6 @@
 # PROJECT-02 completion record — Independent uniform column fitting
 
-**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
+**Status: version 1.0.0, provisional. Not accepted, not published.** ChatGPT recommended technical acceptance in its review of Assignment 80, on the condition that the corrected evidence of Assignment 81 passes its last check. The Author's decision is open. This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
 
 ## 1. Identity
 
@@ -21,8 +21,8 @@
 ## 3. Design
 
 - Five documents in [`design/`](design/). They were written in the same assignment as the code; the code was not started from an approved design. The Author allowed this for Assignments 77 to 79
-- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79. A separate approval of this design: **none yet**
-- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 79, in the review archive
+- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79, and approved Assignment 81. A separate approval of this design: **none yet**
+- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 80, in the review archive
 - Expected results: from README §F.5, §G.7, §G.8 and by hand. None was taken from the program
 
 ## 4. Interface
@@ -38,7 +38,7 @@
 - Independent oracle: described in [`design/EXPECTED_RESULTS.md`](design/EXPECTED_RESULTS.md)
 - Mutation test of `core.py`, `component.py`, `verify.py`: 137 changed programs were noticed, 1 were not. Each of those is judged in `review/MUTATION_JUDGEMENT_78.md`, `_79.md`, and `_80.md`, which are in the review archive and not in the repository
 - Failures kept in the record: `review/FAULTS_77.txt` to `review/FAULTS_80.txt` of the review archive
-- ChatGPT ran the 1,480 tests of version 0.3.0 twice on Linux: none failed, 5 skipped. For version 1.0.0 Linux is **open**. A second Windows computer: not run
+- ChatGPT ran the 1,511 tests of version 1.0.0, as it stood in Assignment 80, twice on Linux: 1,506 passed, 5 skipped, none failed, with the fingerprints of Windows. After the correction of the evidence checker in Assignment 81 this is to be repeated. A second Windows computer: not run
 
 ## 6. Program
 
@@ -51,7 +51,7 @@
 
 ## 7. Requirements, code, tests, and native evidence
 
-Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
+Read from [`../docs/EVIDENCE_LINKS_81.csv`](../docs/EVIDENCE_LINKS_81.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Native* means that the exit and the values or the refusal of this ID were compared with an expectation that does not come from the program. An error ID can have several forms; the evidence names the one that was seen. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
 
 | ID | Code | Tests | Code ran in the tests | Native evidence |
 |---|---|---|---|---|
@@ -63,25 +63,25 @@ Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Cod
 | P02.V6 | `verify.v2`, `verify.v3`, `verify.v4`, `verify.v5`, `verify.v6`, `verify.v7`, `verify.v8` | `test_each_check_accepts_the_answer_and_refuses_damage`, `test_v4_notices_a_width_that_is_not_the_coarsest`, `test_checks_accept_every_right_answer`, `test_v8_refuses_two_neighbouring_gap_blocks` | yes | checked inside each answer, **indirect**: 38 completed stages of P02 in 7 sets |
 | P02.V7 | `verify.v2`, `verify.v3`, `verify.v4`, `verify.v5`, `verify.v6`, `verify.v7`, `verify.v8` | `test_each_check_accepts_the_answer_and_refuses_damage`, `test_v4_notices_a_width_that_is_not_the_coarsest`, `test_checks_accept_every_right_answer`, `test_v8_refuses_two_neighbouring_gap_blocks` | yes | checked inside each answer, **indirect**: 38 completed stages of P02 in 7 sets |
 | P02.V8 | `verify.v2`, `verify.v3`, `verify.v4`, `verify.v5`, `verify.v6`, `verify.v7`, `verify.v8` | `test_each_check_accepts_the_answer_and_refuses_damage`, `test_v4_notices_a_width_that_is_not_the_coarsest`, `test_checks_accept_every_right_answer`, `test_v8_refuses_two_neighbouring_gap_blocks` | yes | checked inside each answer, **indirect**: 38 completed stages of P02 in 7 sets |
-| P02.E1 | `RowData`, `component.py` | `test_e_malformed_requests`, `test_rejected_structures`, `test_refusals_name_their_reason` | yes | case: f1_groups: case "points not increasing", exit 2 |
-| P02.E2 | `RowData`, `component.py` | `test_e_malformed_requests`, `test_rejected_structures`, `test_refusals_name_their_reason` | yes | **none: tests only** |
-| P02.N1 | `Unconstrained` | `test_n_2_unconstrained_is_an_answer` | yes | case: f1_groups: case "N-2 empty and singleton", exit 0 |
-| P02.E3 | `exact` | `test_n_3_float_is_refused_with_its_place`, `test_unsupported_numbers`, `test_integers_become_fractions` | yes | case: f1_groups: case "N-3 a float", exit 2 |
+| P02.E1 | `RowData`, `component.py` | `test_e_malformed_requests`, `test_rejected_structures`, `test_refusals_name_their_reason` | yes | **native**, this case compared: g1_supplement: case "P02.E1 sound indices with a gap" |
+| P02.E2 | `RowData`, `component.py` | `test_e_malformed_requests`, `test_rejected_structures`, `test_refusals_name_their_reason` | yes | **native**, this case compared: f1_groups: case "points not increasing", exit 2 |
+| P02.N1 | `Unconstrained` | `test_n_2_unconstrained_is_an_answer` | yes | **native**, this case compared: f1_groups: case "N-2 empty and singleton", exit 0 |
+| P02.E3 | `exact` | `test_n_3_float_is_refused_with_its_place`, `test_unsupported_numbers`, `test_integers_become_fractions` | yes | **native**, this case compared: f1_groups: case "N-3 a float", exit 2 |
 | P02.OP.BOUNDARIES | `boundaries` | `test_m_a1_boundaries` | yes | command answered, **indirect**: P02.fit-rows completed 19 times |
 | P02.OP.FIT | `fit` | `test_oracle_width_is_the_coarsest_over_many_sets` | yes | command answered, **indirect**: P02.fit-rows completed 19 times |
 | P02.OP.INDEX | `Lattice.index_of` | `test_index_of_never_rounds` | yes | command answered, **indirect**: P02.fit-rows completed 19 times |
 | P02.OP.SKELETON | `skeleton` | `test_m_a4_skeletons` | yes | command answered, **indirect**: P02.skeleton completed 19 times |
-| M-A1 | `boundaries` | `test_m_a1_boundaries` | yes | value compared: f1_m: M-A1 row2.G, M-A1 row2.S, M-A1 row3.G, M-A1 row3.S |
-| M-A2 | `fit` | `test_m_a2_m_a3_lattices` | yes | value compared: f1_m: M-A2 M-A3 |
-| M-A3 | `fit` | `test_m_a2_m_a3_lattices` | yes | value compared: f1_m: M-A2 M-A3 |
-| M-A4 | `skeleton` | `test_m_a4_skeletons` | yes | value compared: f1_m: M-A4 |
-| N-2 | `Unconstrained` | `test_n_2_unconstrained_is_an_answer`, `test_02_remark_2_3_degenerate_sets` | yes | case: f1_groups: case "N-2 empty and singleton", exit 0 |
-| N-3 | `exact` | `test_n_3_float_is_refused_with_its_place`, `test_unsupported_numbers`, `test_integers_become_fractions` | yes | case: f1_groups: case "N-3 a float", exit 2 |
+| M-A1 | `boundaries` | `test_m_a1_boundaries` | yes | **native**, values compared with the README: f1_m: fixture M, P02.fit-rows |
+| M-A2 | `fit` | `test_m_a2_m_a3_lattices` | yes | **native**, values compared with the README: f1_m: fixture M, P02.fit-rows |
+| M-A3 | `fit` | `test_m_a2_m_a3_lattices` | yes | **native**, values compared with the README: f1_m: fixture M, P02.fit-rows |
+| M-A4 | `skeleton` | `test_m_a4_skeletons` | yes | **native**, values compared with the README: f1_m: fixture M, P02.skeleton |
+| N-2 | `Unconstrained` | `test_n_2_unconstrained_is_an_answer`, `test_02_remark_2_3_degenerate_sets` | yes | **native**, values compared with the README: f1_groups: case "N-2 empty and singleton", exit 0 |
+| N-3 | `exact` | `test_n_3_float_is_refused_with_its_place`, `test_unsupported_numbers`, `test_integers_become_fractions` | yes | **native**, values compared with the README: f1_groups: case "N-3 a float", exit 2 |
 
 ## 8. Limits and review
 
 - Identifiers of at most 64 characters, because `<row_id>.<mode>` is one. A document has at most 1 MiB.
 - Dependencies: PROJECT-01 core; `machine_component` 1.0.0; the accepted exchange, runner, and sorter
-- Independent review: **open**
+- Independent review: ChatGPT recommends technical acceptance of this component in its review of Assignment 80. Its check of Assignment 81 is **open**
 - Author's decision: **open**
-- Commits: local only, authorized in Assignment 80. Publication: **not authorized**
+- Commits: local only, authorized in Assignment 80. This record is part of a proposed fifth commit. Publication: **not authorized**

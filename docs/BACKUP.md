@@ -41,7 +41,7 @@ Follow the restore guide in `MMV2-20270101-CANDIDATE79`, or the one in `MMV2-202
 
 The flawed folders are kept unchanged. The verification is in the local review records for Assignments 41, 42, 46, and 55. Assignment 56 only confirmed that both `C54` folders were present with their recorded manifest. It did not read their content again.
 
-**What these folders do not hold.** They end with the reviewed state of Assignment 79. Version 1.0.0 of Assignment 80 is in no folder listed here. Its backup, `MMV2-20270101-RELEASE80`, is made after this text, in the same assignment, and its own record and restore guide describe it. Intermediate files of the program builder were left out; the list is in the folder. The private review archives of Assignments 42, 43, and 44 are not in any of these backups. Their files are kept elsewhere, except their own versions of two local status records and of the archive's file list.
+**What these folders do not hold.** They end with the reviewed state of Assignment 79. Version 1.0.0 of Assignment 80 is in no folder listed here. Its backup, `MMV2-20270101-RELEASE80`, was made after that text, in the same assignment: 2,704 files, every byte read back, and the complete project restored from the disk. Its own restore guide describes it, and it needs the six folders above. Assignment 81 is in no backup. Intermediate files of the program builder were left out; the list is in the folder. The private review archives of Assignments 42, 43, and 44 are not in any of these backups. Their files are kept elsewhere, except their own versions of two local status records and of the archive's file list.
 
 An existing backup is not overwritten, changed, or deleted. A later state needs a new folder and the Author's authorization.
 

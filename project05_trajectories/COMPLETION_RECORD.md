@@ -1,6 +1,6 @@
 # PROJECT-05 completion record — Polygon and staircase trajectories
 
-**Status: version 1.0.0, provisional. ChatGPT's technical acceptance and the Author's acceptance are open. Not published.** This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
+**Status: version 1.0.0, provisional. Not accepted, not published.** ChatGPT recommended technical acceptance in its review of Assignment 80, on the condition that the corrected evidence of Assignment 81 passes its last check. The Author's decision is open. This record is not an acceptance. The design approval in section 3 and the review in section 8 are open.
 
 ## 1. Identity
 
@@ -21,8 +21,8 @@
 ## 3. Design
 
 - Five documents in [`design/`](design/). They were written in the same assignment as the code; the code was not started from an approved design. The Author allowed this for Assignments 77 to 79
-- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79. A separate approval of this design: **none yet**
-- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 79, in the review archive
+- The Author approved the amendments and accepted ChatGPT's reviews of Assignments 77 to 79, and approved Assignment 81. A separate approval of this design: **none yet**
+- Flowchart and consistency comparison: these are Claude's. ChatGPT's own ones are in its reviews of Assignments 77 to 80, in the review archive
 - Expected results: from README §F.5, §G.7, §G.8 and by hand. None was taken from the program
 
 ## 4. Interface
@@ -38,7 +38,7 @@
 - Independent oracle: described in [`design/EXPECTED_RESULTS.md`](design/EXPECTED_RESULTS.md)
 - Mutation test of `core.py`, `component.py`, `verify.py`: 190 changed programs were noticed, 2 were not. Each of those is judged in `review/MUTATION_JUDGEMENT_78.md`, `_79.md`, and `_80.md`, which are in the review archive and not in the repository
 - Failures kept in the record: `review/FAULTS_77.txt` to `review/FAULTS_80.txt` of the review archive
-- ChatGPT ran the 1,480 tests of version 0.3.0 twice on Linux: none failed, 5 skipped. For version 1.0.0 Linux is **open**. A second Windows computer: not run
+- ChatGPT ran the 1,511 tests of version 1.0.0, as it stood in Assignment 80, twice on Linux: 1,506 passed, 5 skipped, none failed, with the fingerprints of Windows. After the correction of the evidence checker in Assignment 81 this is to be repeated. A second Windows computer: not run
 
 ## 6. Program
 
@@ -51,7 +51,7 @@
 
 ## 7. Requirements, code, tests, and native evidence
 
-Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
+Read from [`../docs/EVIDENCE_LINKS_81.csv`](../docs/EVIDENCE_LINKS_81.csv). "Code ran" was measured: the named code unit was seen to run in the named tests, and these passed. It does not say that the tests notice every fault. *Native* means that the exit and the values or the refusal of this ID were compared with an expectation that does not come from the program. An error ID can have several forms; the evidence names the one that was seen. *Indirect* means that the program answered and the thing itself was not seen alone. None of this is a proof.
 
 | ID | Code | Tests | Code ran in the tests | Native evidence |
 |---|---|---|---|---|
@@ -60,25 +60,25 @@ Read from [`../docs/EVIDENCE_LINKS_80.csv`](../docs/EVIDENCE_LINKS_80.csv). "Cod
 | P05.V3 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_look_at_every_curve` | yes | checked inside each answer, **indirect**: 18 completed stages of P05 in 6 sets |
 | P05.V4 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_look_at_every_curve` | yes | checked inside each answer, **indirect**: 18 completed stages of P05 in 6 sets |
 | P05.V5 | `verify.py` | `test_each_check_refuses_damage`, `test_checks_look_at_every_curve` | yes | checked inside each answer, **indirect**: 18 completed stages of P05 in 6 sets |
-| P05.E1 | `composition`, `component.py` | `test_e_malformed`, `test_zero_is_not_positive`, `test_rejected_compositions`, `test_refused_numbers` | yes | case: f1_groups: case "sum is not n1", exit 2 |
+| P05.E1 | `composition`, `component.py` | `test_e_malformed`, `test_zero_is_not_positive`, `test_rejected_compositions`, `test_refused_numbers` | yes | **native**, this case compared: f1_groups: case "sum is not n1", exit 2 |
 | P05.OP.POLYGON | `polygon` | `test_both_agree_at_knots_and_the_staircase_is_never_above` | yes | command answered, **indirect**: P05.trajectory completed 16 times |
 | P05.OP.STAIRCASE | `staircase` | `test_the_staircase_classes` | yes | command answered, **indirect**: P05.trajectory completed 16 times |
 | P05.OP.CLASSIFY | `classify` | `test_prop_13_for_every_composition_up_to_10` | yes | command answered, **indirect**: P05.trajectory completed 16 times |
 | P05.OP.REFINE | `refine` | `test_m_d6_refine` | yes | command answered, **indirect**: f1_groups: case "M-D6 (2, 2, 2)"; f1_groups: case "M-D6 (1, 1, 1, 1, 1, 1)" |
 | P05.OP.CENSUS | `census` | `test_prop_5_4_census` | yes | command answered, **indirect**: P05.census completed 2 times |
-| M-D1 | `trajectory` | `test_m_d1` | yes | value compared: f1_m: M-D1 knots, M-D1 polygon, M-D1 staircase, M-D1 turns, M-D1 classes |
-| M-D2 | `trajectory` | `test_m_d2_to_m_d5` | yes | **none: tests only** |
-| M-D3 | `trajectory` | `test_m_d2_to_m_d5` | yes | **none: tests only** |
-| M-D4 | `trajectory` | `test_m_d2_to_m_d5` | yes | **none: tests only** |
-| M-D5 | `trajectory` | `test_m_d2_to_m_d5` | yes | case: f1_groups: case "M-D5 (2, 1, 3)", exit 0 |
-| M-D6 | `refine` | `test_m_d6_refine`, `test_prop_14_refinement` | yes | case: f1_groups: case "M-D6 (2, 2, 2)", exit 0; f1_groups: case "M-D6 (1, 1, 1, 1, 1, 1)", exit 0 |
-| M-D7 | `census` | `test_m_d7_census`, `test_prop_5_4_census` | yes | value compared: f1_m: M-D7 |
-| N-8 | `trajectory` | `test_n_8_prime_count_is_not_always_linear` | yes | case: f1_groups: case "N-8 (3, 2)", exit 0; f1_groups: case "N-8 five, one, 36", exit 0 |
+| M-D1 | `trajectory` | `test_m_d1` | yes | **native**, values compared with the README: f1_m: fixture M, P05.trajectory |
+| M-D2 | `trajectory` | `test_m_d2_to_m_d5` | yes | **native**, values compared with the README: f1_groups: case "M-D6 (1, 1, 1, 1, 1, 1)", exit 0 |
+| M-D3 | `trajectory` | `test_m_d2_to_m_d5` | yes | **native**, values compared with the README: f1_other: fixture Other, P05.trajectory; f1_story: fixture E2, P05.trajectory; f1_story: fixture E4, P05.trajectory |
+| M-D4 | `trajectory` | `test_m_d2_to_m_d5` | yes | **native**, values compared with the README: g1_supplement: case "M-D4 (1, 2, 3)", exit 0 |
+| M-D5 | `trajectory` | `test_m_d2_to_m_d5` | yes | **native**, values compared with the README: f1_groups: case "M-D5 (2, 1, 3)", exit 0 |
+| M-D6 | `refine` | `test_m_d6_refine`, `test_prop_14_refinement` | yes | **native**, values compared with the README: f1_groups: case "M-D6 (2, 2, 2)", exit 0; f1_groups: case "M-D6 (1, 1, 1, 1, 1, 1)", exit 0 |
+| M-D7 | `census` | `test_m_d7_census`, `test_prop_5_4_census` | yes | **native**, values compared with the README: f1_m: fixture M, P05.census |
+| N-8 | `trajectory` | `test_n_8_prime_count_is_not_always_linear` | yes | **native**, values compared with the README: f1_groups: case "N-8 (3, 2)", exit 0 |
 
 ## 8. Limits and review
 
 - A curve of at most 2,000 columns; a census of n up to 16, because it enumerates 2^(n−1) structures.
 - Dependencies: PROJECT-01 core; `machine_component` 1.0.0; the accepted exchange, runner, and sorter
-- Independent review: **open**
+- Independent review: ChatGPT recommends technical acceptance of this component in its review of Assignment 80. Its check of Assignment 81 is **open**
 - Author's decision: **open**
-- Commits: local only, authorized in Assignment 80. Publication: **not authorized**
+- Commits: local only, authorized in Assignment 80. This record is part of a proposed fifth commit. Publication: **not authorized**

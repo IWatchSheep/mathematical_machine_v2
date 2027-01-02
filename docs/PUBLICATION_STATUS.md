@@ -26,7 +26,7 @@ The checkpoint "PROJECT-10 with PROJECT-01" was prepared on 2026-12-31: [`PROJEC
 
 That checkpoint was published on 2027-01-01 as commit `9a660fea1c627eb8403b9cc99a68aa26ce2bc0ce`.
 
-PROJECT-10 is not complete. PROJECT-02 through PROJECT-09 and the full machine exist as a provisional version 1.0.0, not accepted and not published: [`RELEASE_80.md`](RELEASE_80.md).
+PROJECT-10 is not complete. PROJECT-02 through PROJECT-09 and the full machine exist as a provisional version 1.0.0, not accepted and not published: [`RELEASE_80.md`](RELEASE_80.md), [`VERIFICATION_81.md`](VERIFICATION_81.md).
 
 ## Records that keep their original wording
 
